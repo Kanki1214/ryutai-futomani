@@ -436,37 +436,57 @@ width: 11px; height: 11px; transform: translateX(-50%) rotate(45deg);
 background: var(--surface); border-left: 1px solid var(--gold); border-top: 1px solid var(--gold);
 }
 .sensei-bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
-.dragon-fly {
-position: fixed; inset: 0; z-index: 9000;
-pointer-events: none; overflow: hidden;
+/* ---------- 龍の動画シアター（タップで千龍図の龍動画を全画面再生） ---------- */
+.dragon-theater {
+position: fixed; inset: 0; z-index: 9600;
+background: #070c17;
+display: flex; align-items: center; justify-content: center;
+opacity: 0; visibility: hidden;
+transition: opacity 0.6s ease, visibility 0.6s ease;
+cursor: pointer;
 }
-.dragon-fly .fly-dragon {
-position: absolute; left: 0; top: 0;
-opacity: 0; will-change: transform, opacity;
-filter: drop-shadow(0 18px 42px rgba(27, 42, 74, 0.35));
+.dragon-theater.open { opacity: 1; visibility: visible; }
+.dragon-theater::after {
+content: ""; position: absolute; inset: 0;
+background: radial-gradient(ellipse 92% 74% at 50% 46%, transparent 58%, rgba(4, 7, 14, 0.6) 100%);
+pointer-events: none;
 }
-.dragon-fly .fly-dragon img {
-width: 100%; height: auto; display: block;
--webkit-mask-image: radial-gradient(ellipse 68% 84% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 88%);
-mask-image: radial-gradient(ellipse 68% 84% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 88%);
+.dragon-theater video {
+width: 100%; height: 100%; height: 100dvh;
+object-fit: contain; display: block; background: #070c17;
 }
-.dragon-fly .fly-aura {
-position: absolute; left: 0; top: 0; border-radius: 50%;
-background: radial-gradient(ellipse at 50% 50%, rgba(255, 233, 168, 0.8) 0%, rgba(217, 182, 74, 0.38) 46%, rgba(217, 182, 74, 0) 72%);
-filter: blur(8px);
-opacity: 0; will-change: transform, opacity;
+.theater-caption {
+position: absolute; left: 0; right: 0; bottom: 1.3rem; z-index: 2;
+text-align: center; color: #e9d9a8; pointer-events: none; padding: 0 1.25rem;
+font-size: 0.8rem; letter-spacing: 0.3em;
+text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
 }
-.dragon-fly .sparkle {
-position: absolute; border-radius: 50%;
-background: radial-gradient(circle, #ffe9a8 0%, #d9b64a 55%, rgba(217, 182, 74, 0) 100%);
-opacity: 0; animation-name: sparkleTwinkle; animation-timing-function: ease-in-out; animation-fill-mode: forwards;
+.theater-bubble {
+position: absolute; left: 50%; bottom: 4.4rem; z-index: 2;
+transform: translate(-50%, 8px);
+width: max-content; max-width: min(280px, 82vw);
+background: var(--surface); color: var(--navy);
+border: 1px solid var(--gold); border-radius: 10px;
+font-family: "Shippori Mincho B1", serif; font-size: 0.95rem; letter-spacing: 0.06em;
+padding: 0.55rem 1rem; text-align: center; line-height: 1.6;
+box-shadow: var(--shadow); pointer-events: none;
+opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease;
 }
-@keyframes sparkleTwinkle {
-0% { opacity: 0; transform: translateY(0) scale(0.4); }
-35% { opacity: 1; }
-100% { opacity: 0; transform: translateY(-18px) scale(1.15); }
+@media (prefers-color-scheme: dark) { .theater-bubble { color: var(--ink); } }
+.theater-bubble.show { opacity: 1; transform: translate(-50%, 0); }
+.theater-close {
+position: absolute; top: 1rem; right: 1rem; z-index: 3;
+appearance: none; cursor: pointer; font-family: inherit;
+min-height: 48px; padding: 0.65rem 1.3rem;
+background: rgba(10, 16, 29, 0.72); color: #f3ecd7;
+border: 1px solid rgba(233, 217, 168, 0.85); border-radius: 999px;
+font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em;
+backdrop-filter: blur(4px);
 }
+.theater-close:hover, .theater-close:focus { background: #1b2a4a; }
+body.theater-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
+.dragon-theater { transition: opacity 0.25s ease, visibility 0.25s ease; }
 .is-glowing { animation-duration: 1.2s; }
 }
 .story-lotus {
@@ -856,13 +876,13 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <h2>大坪與七郎ストーリー</h2>
 <div class="rule"></div>
 </div>
-<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="白龍の絵。タップすると、大きな白龍が画面いっぱいに舞います">
+<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="白龍の絵。タップすると、千龍図から龍が飛び出す動画が全画面で再生されます">
 <img src="assets/dragon-banner.webp" alt="雲の上を舞う、体に金の模様をまとった白龍の絵" />
 </figure>
 <div class="story-paper">
 <p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
 <div class="story-body">
-<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、龍が飛び出します">
+<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、千龍図から龍が飛び出す動画が全画面で再生されます">
 <img src="assets/otsubo-sensei.jpg" alt="大坪與七郎先生の紹介写真" loading="lazy" />
 <figcaption>大坪 與七郎</figcaption>
 <span class="sensei-bubble" id="senseiBubble" aria-hidden="true">実は、わたしが龍なのです</span>
@@ -2234,155 +2254,133 @@ else if (e.key === "ArrowRight") show(current + 1);
 })();
 </script>
 
-<!-- 龍のタップ演出：バナーの龍が画面を舞い、先生の写真から龍が飛び出す -->
-<div class="dragon-fly" id="dragonFly" aria-hidden="true"></div>
+<!-- 龍のタップ演出：バナー／先生の写真をタップすると、千龍図の龍動画が全画面で再生される -->
+<div class="dragon-theater" id="dragonTheater" role="dialog" aria-modal="true" aria-label="龍体フトマニ千龍図の動画" aria-hidden="true">
+<video id="theaterVideo" playsinline preload="none" poster="assets/senryu.jpg">
+<source src="assets/senryu-dragon.mp4" type="video/mp4" />
+</video>
+<p class="theater-bubble" id="theaterBubble" aria-hidden="true">実は、わたしが龍なのです</p>
+<p class="theater-caption">龍体フトマニ千龍図</p>
+<button class="theater-close" id="theaterClose" type="button">閉じる ✕</button>
+</div>
 <script>
 (function () {
-var layer = document.getElementById("dragonFly");
+var theater = document.getElementById("dragonTheater");
+var video = document.getElementById("theaterVideo");
+var tBubble = document.getElementById("theaterBubble");
 var banner = document.getElementById("storyBanner");
 var sensei = document.getElementById("senseiPhoto");
 var bubble = document.getElementById("senseiBubble");
-if (!layer) return;
+var heroVideo = document.getElementById("heroVideo");
+if (!theater || !video) return;
 var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var canAnimate = typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
-var flightEls = [];
-var activeAnims = [];
-var timers = [];
-var bannerCount = 0;
-var senseiCount = 0;
+var open = false;
+var loaded = false;
+var heroWasPlaying = false;
+var endTimer = null;
 var bubbleTimer = null;
+var bubbleInTimer = null;
 
-function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
-function clearFlight() {
-activeAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
-activeAnims = [];
-timers.forEach(function (t) { clearTimeout(t); });
-timers = [];
-layer.innerHTML = "";
-flightEls = [];
-}
-function makeDragon(w) {
-var aura = document.createElement("div");
-aura.className = "fly-aura";
-aura.style.width = (w * 1.3) + "px";
-aura.style.height = (w / 3 * 2.1) + "px";
-layer.appendChild(aura);
-var wrap = document.createElement("div");
-wrap.className = "fly-dragon";
-wrap.style.width = w + "px";
-var img = document.createElement("img");
-img.src = "assets/dragon-banner.webp";
-img.alt = "";
-wrap.appendChild(img);
-layer.appendChild(wrap);
-flightEls = [aura, wrap];
-return wrap;
-}
-function sparkles(cx, cy, spreadX, spreadY, count, dur) {
-for (var i = 0; i < count; i++) {
-var s = document.createElement("span");
-s.className = "sparkle";
-var sz = 4 + Math.random() * 6;
-s.style.width = sz + "px";
-s.style.height = sz + "px";
-s.style.left = (cx + (Math.random() - 0.5) * spreadX) + "px";
-s.style.top = (cy + (Math.random() - 0.5) * spreadY) + "px";
-s.style.animationDuration = (900 + Math.random() * 900) + "ms";
-s.style.animationDelay = (Math.random() * dur * 0.5) + "ms";
-layer.appendChild(s);
-(function (el) { later(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur + 600); })(s);
-}
-}
-function trC(cx, cy, w, h, scale, deg, flip) {
-return "translate(" + (cx - w / 2) + "px," + (cy - h / 2) + "px) scale(" + (scale * flip) + "," + scale + ") rotate(" + deg + "deg)";
-}
-/* 中心座標の軌跡（S字の弧）に沿って、大きな白龍と金の後光を舞わせる */
-function flyPath(points, duration, w, flip) {
-var h = w / 3;
-var auraW = w * 1.3, auraH = h * 2.1;
-var dk = [], ak = [];
-points.forEach(function (p) {
-dk.push({ transform: trC(p.cx, p.cy, w, h, p.s, p.r, flip), opacity: p.o, offset: p.t });
-ak.push({ transform: trC(p.cx, p.cy, auraW, auraH, p.s, 0, 1), opacity: p.o * 0.85, offset: p.t });
-});
-var opts = { duration: duration, easing: "cubic-bezier(0.33, 0.6, 0.35, 1)", fill: "forwards" };
-activeAnims.push(flightEls[1].animate(dk, opts));
-activeAnims.push(flightEls[0].animate(ak, opts));
-later(function () {
-flightEls.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
-flightEls = [];
-}, duration + 200);
-/* 軌跡に沿って金の粉をまく */
-points.forEach(function (p) {
-if (p.t === 0) return;
-later(function () { sparkles(p.cx, p.cy, w * 0.55, h * 1.6, 9, 1500); }, p.t * duration * 0.92);
-});
-}
 function glow(el, ms) {
 el.classList.remove("is-glowing");
 void el.offsetWidth;
 el.classList.add("is-glowing");
-later(function () { el.classList.remove("is-glowing"); }, ms);
+setTimeout(function () { el.classList.remove("is-glowing"); }, ms);
 }
-
-/* 上の龍の絵：絵の中から大きな白龍が現れ、S字の弧を描いて画面いっぱいに舞う */
-function bannerFlight() {
-clearFlight();
-if (banner) glow(banner, 3500);
-if (reduced || !canAnimate) return;
-var rect = banner.getBoundingClientRect();
-var vw = window.innerWidth, vh = window.innerHeight;
-var w = Math.min(vw * 0.92, 900);
-var dir = (bannerCount++ % 2 === 0) ? 1 : -1;
-function mx(cx) { return dir > 0 ? cx : vw - cx; }
-makeDragon(w);
-flyPath([
-{ cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2, s: 0.32, r: -4 * dir, o: 0, t: 0 },
-{ cx: mx(vw * 0.36), cy: vh * 0.36, s: 0.72, r: 3 * dir, o: 1, t: 0.2 },
-{ cx: mx(vw * 0.52), cy: vh * 0.55, s: 1, r: -3 * dir, o: 1, t: 0.45 },
-{ cx: mx(vw * 0.68), cy: vh * 0.30, s: 1.04, r: 3 * dir, o: 1, t: 0.7 },
-{ cx: mx(vw + w * 0.6), cy: vh * 0.14, s: 0.95, r: -2 * dir, o: 0, t: 1 }
-], 3500, w, dir > 0 ? -1 : 1);
-sparkles(vw / 2, vh * 0.42, vw * 0.9, vh * 0.4, 22, 3200);
-}
-
-/* 下の先生の顔：写真から大きな白龍が飛び出し、大きく弧を描いて天へ舞い上がる */
-function senseiFlight() {
-clearFlight();
-if (sensei) glow(sensei, 3500);
-if (bubble) {
+function showSenseiBubble(ms) {
+if (!bubble) return;
 bubble.classList.add("show");
 if (bubbleTimer) clearTimeout(bubbleTimer);
-bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, reduced ? 2200 : 3300);
+bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms);
 }
-if (reduced || !canAnimate) return;
-var rect = sensei.getBoundingClientRect();
-var vw = window.innerWidth, vh = window.innerHeight;
-var w = Math.min(vw * 0.92, 900);
-var h = w / 3;
-var dir = (senseiCount++ % 2 === 0) ? 1 : -1;
-var pcx = rect.left + rect.width / 2, pcy = rect.top + rect.height * 0.38;
-makeDragon(w);
-flyPath([
-{ cx: pcx, cy: pcy, s: 0.1, r: -5 * dir, o: 0, t: 0 },
-{ cx: pcx + dir * vw * 0.03, cy: pcy - vh * 0.10, s: 0.42, r: 4 * dir, o: 1, t: 0.18 },
-{ cx: vw * 0.5 + dir * vw * 0.07, cy: vh * 0.40, s: 0.95, r: -3 * dir, o: 1, t: 0.48 },
-{ cx: vw * 0.5 - dir * vw * 0.09, cy: vh * 0.20, s: 1.05, r: 3 * dir, o: 1, t: 0.74 },
-{ cx: vw * 0.5 + dir * vw * 0.14, cy: -h * 0.8, s: 1, r: -2 * dir, o: 0, t: 1 }
-], 3500, w, dir > 0 ? -1 : 1);
-sparkles(pcx, pcy, rect.width * 1.6, rect.height * 0.9, 16, 1800);
+function openTheater(fromSensei) {
+if (open) return;
+open = true;
+theater.setAttribute("aria-hidden", "false");
+theater.classList.add("open");
+document.body.classList.add("theater-lock");
+/* ヒーロー動画が再生中なら一時停止して、音が重ならないようにする */
+heroWasPlaying = false;
+if (heroVideo) {
+heroWasPlaying = !heroVideo.paused;
+if (heroWasPlaying) { try { heroVideo.pause(); } catch (e) {} }
 }
-
+if (!loaded) { loaded = true; try { video.load(); } catch (e) {} }
+try { video.currentTime = 0; } catch (e) {}
+video.muted = false;
+video.volume = 1;
+var p = video.play();
+if (p && typeof p.catch === "function") {
+p.catch(function () {
+/* 音あり再生が許可されなかった場合は、無音で再生する */
+video.muted = true;
+var p2 = video.play();
+if (p2 && typeof p2.catch === "function") { p2.catch(function () {}); }
+});
+}
+/* 先生の写真から開いたときだけ、吹き出しを控えめに添える */
+if (tBubble) {
+tBubble.classList.remove("show");
+if (bubbleInTimer) clearTimeout(bubbleInTimer);
+if (fromSensei) {
+bubbleInTimer = setTimeout(function () { if (open) tBubble.classList.add("show"); }, 900);
+}
+}
+/* ended が届かない場合の保険：動画の長さ＋余裕で閉じる */
+if (endTimer) clearTimeout(endTimer);
+var arm = function () {
+if (isFinite(video.duration) && video.duration > 0) {
+endTimer = setTimeout(closeTheater, video.duration * 1000 + 3000);
+}
+};
+if (isFinite(video.duration) && video.duration > 0) { arm(); }
+else { video.addEventListener("loadedmetadata", arm); }
+}
+function closeTheater() {
+if (!open) return;
+open = false;
+if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+if (bubbleInTimer) { clearTimeout(bubbleInTimer); bubbleInTimer = null; }
+if (tBubble) tBubble.classList.remove("show");
+theater.classList.remove("open");
+theater.setAttribute("aria-hidden", "true");
+document.body.classList.remove("theater-lock");
+setTimeout(function () {
+try { video.pause(); } catch (e) {}
+try { video.currentTime = 0; } catch (e) {}
+}, 650);
+if (heroVideo && heroWasPlaying) {
+var hp = heroVideo.play();
+if (hp && typeof hp.catch === "function") { hp.catch(function () {}); }
+heroWasPlaying = false;
+}
+}
+video.addEventListener("ended", closeTheater);
+/* 再生中にもう一度タップしたら閉じる */
+theater.addEventListener("click", function () { closeTheater(); });
+document.addEventListener("keydown", function (e) {
+if (open && e.key === "Escape") closeTheater();
+});
+function onBanner() {
+if (banner) glow(banner, 2600);
+if (reduced) return;
+openTheater(false);
+}
+function onSensei() {
+if (sensei) glow(sensei, 2600);
+if (reduced) { showSenseiBubble(2200); return; }
+openTheater(true);
+}
 if (banner) {
-banner.addEventListener("click", bannerFlight);
+banner.addEventListener("click", onBanner);
 banner.addEventListener("keydown", function (e) {
-if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bannerFlight(); }
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBanner(); }
 });
 }
 if (sensei) {
-sensei.addEventListener("click", senseiFlight);
+sensei.addEventListener("click", onSensei);
 sensei.addEventListener("keydown", function (e) {
-if (e.key === "Enter" || e.key === " ") { e.preventDefault(); senseiFlight(); }
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSensei(); }
 });
 }
 })();
