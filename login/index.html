@@ -416,6 +416,68 @@
     font-size:12px; color:var(--ecru-dim); letter-spacing:.05em; line-height:1.7;
   }
 
+  /* roster */
+  .roster{margin-top:30px}
+  .roster h3{
+    margin:0;
+    font-size:15px; font-weight:700; letter-spacing:.22em;
+    color:var(--gold-300);
+    display:flex; align-items:center; gap:12px;
+  }
+  .roster h3::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+  .roster-group{margin-top:20px}
+  .roster-group-title{
+    margin:0; text-align:center;
+    font-size:13px; font-weight:700; letter-spacing:.3em; text-indent:.3em;
+    color:var(--gold-400);
+  }
+  .roster-group-title .en{
+    display:block; margin-top:5px;
+    font-family:"Cinzel",serif; font-size:10px; letter-spacing:.34em; text-indent:.34em;
+    color:rgba(222,194,122,.65); font-weight:600;
+  }
+  /* grand: elevated gold frame */
+  .grand-frame{
+    margin-top:14px;
+    border:1px solid var(--gold-500);
+    outline:1px solid var(--line-soft);
+    outline-offset:5px;
+    background:linear-gradient(180deg, rgba(201,164,74,.13), rgba(201,164,74,.04));
+    box-shadow:0 0 26px rgba(201,164,74,.16), inset 0 0 22px rgba(201,164,74,.07);
+    padding:20px 16px 8px;
+  }
+  .grand-list{list-style:none; margin:0; padding:0}
+  .grand-list li{
+    text-align:center;
+    padding:10px 4px 12px;
+  }
+  .grand-list li + li{border-top:1px solid var(--line-soft)}
+  .grand-list .g-name{
+    display:block;
+    font-size:clamp(20px,5.6vw,24px); font-weight:800;
+    letter-spacing:.14em; text-indent:.14em; color:var(--gold-100); line-height:1.5;
+  }
+  .grand-list .g-meta{
+    display:block; margin-top:3px;
+    font-size:13px; letter-spacing:.16em; color:var(--gold-300);
+  }
+  /* regular members: two-column readable list */
+  .member-list{
+    list-style:none; margin:14px 0 0; padding:0;
+    display:grid; grid-template-columns:1fr 1fr; gap:0 18px;
+  }
+  .member-list li{
+    display:flex; align-items:baseline; gap:8px;
+    padding:9px 2px;
+    border-bottom:1px solid rgba(201,164,74,.14);
+    font-size:15px; letter-spacing:.05em; color:var(--ecru); line-height:1.6;
+  }
+  .member-list .m-name{font-weight:700; white-space:nowrap}
+  .member-list .m-region{font-size:12.5px; color:var(--ecru-dim); letter-spacing:.06em; white-space:nowrap}
+  @media (max-width:380px){
+    .member-list{grid-template-columns:1fr}
+  }
+
   @media (min-width:640px){
     .wrap{padding-top:36px}
     .panel-inner{padding:32px 34px 28px}
@@ -516,6 +578,39 @@
       <p>仕事や収入が保証されるものではありません。得られるのは、<span class="accent">「挑戦できる場」「仲間とつながる場」「自分の活動を人へ届ける機会」</span>です。</p>
 
       <p class="source">― Dragon Square 理念・発足趣意書より</p>
+
+      <div class="roster">
+        <h3>ドラゴンマイスター名簿</h3>
+
+        <div class="roster-group">
+          <p class="roster-group-title">グランドドラゴンマイスター<span class="en">GRAND DRAGON MEISTER</span></p>
+          <div class="grand-frame">
+            <ul class="grand-list">
+              <li><span class="g-name">奥住啓祐</span><span class="g-meta">副代表・福岡</span></li>
+              <li><span class="g-name">宮木珀鳳</span><span class="g-meta">兵庫</span></li>
+              <li><span class="g-name">垣内由実子</span><span class="g-meta">東京</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roster-group">
+          <p class="roster-group-title">ドラゴンマイスター<span class="en">DRAGON MEISTER</span></p>
+          <ul class="member-list">
+            <li><span class="m-name">大澤香里</span><span class="m-region">広島</span></li>
+            <li><span class="m-name">渡邊美香</span><span class="m-region">茨城</span></li>
+            <li><span class="m-name">横山友香</span><span class="m-region">岐阜</span></li>
+            <li><span class="m-name">松野裕美</span><span class="m-region">岐阜</span></li>
+            <li><span class="m-name">神吉弘子</span><span class="m-region">岡山</span></li>
+            <li><span class="m-name">右田くり</span><span class="m-region">長野</span></li>
+            <li><span class="m-name">藤井麻由美</span></li>
+            <li><span class="m-name">小笠原典子</span><span class="m-region">愛知</span></li>
+            <li><span class="m-name">律</span><span class="m-region">千葉</span></li>
+            <li><span class="m-name">佐藤翠清</span><span class="m-region">神奈川</span></li>
+            <li><span class="m-name">小鹿文恵</span><span class="m-region">愛知</span></li>
+            <li><span class="m-name">星野誉悠子</span><span class="m-region">沖縄</span></li>
+          </ul>
+        </div>
+      </div>
 
       <div class="doc-link">
         <a class="doc-btn" href="../shiryo/dragon-meister.pdf" target="_blank" rel="noopener noreferrer">資料全文を読む（PDF）</a>
