@@ -536,6 +536,18 @@ opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease;
 }
 @media (prefers-color-scheme: dark) { .theater-bubble { color: var(--ink); } }
 .theater-bubble.show { opacity: 1; transform: translate(-50%, 0); }
+.theater-title {
+position: absolute; left: 0; right: 0; bottom: 7.9rem; z-index: 2;
+text-align: center; pointer-events: none; padding: 0 1.25rem;
+font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+font-size: clamp(1.55rem, 6.2vw, 2.35rem); font-weight: 700;
+letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.5;
+color: #e3c565;
+text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(201, 162, 39, 0.35);
+opacity: 0; transform: translateY(10px);
+transition: opacity 1.1s ease, transform 1.1s ease;
+}
+.theater-title.show { opacity: 1; transform: translateY(0); }
 .theater-close {
 position: absolute; top: 1rem; right: 1rem; z-index: 3;
 appearance: none; cursor: pointer; font-family: inherit;
@@ -549,6 +561,8 @@ backdrop-filter: blur(4px);
 body.theater-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 .dragon-theater { transition: opacity 0.25s ease, visibility 0.25s ease; }
+.theater-title { transition: opacity 0.25s ease; transform: none; }
+.theater-title.show { transform: none; }
 .is-glowing { animation-duration: 1.2s; }
 }
 .story-lotus {
@@ -957,7 +971,7 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <div class="story-paper">
 <p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
 <div class="story-body">
-<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、先生が龍に変わる動画が全画面で再生されます">
+<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、先生が黒龍 天光黒龍大神に変わる動画が全画面で再生されます">
 <img src="assets/otsubo-sensei.jpg" alt="大坪與七郎先生の紹介写真" loading="lazy" />
 <figcaption>大坪 與七郎</figcaption>
 <span class="sensei-bubble" id="senseiBubble" aria-hidden="true">実は、わたしが龍なのです</span>
@@ -2371,6 +2385,7 @@ else if (e.key === "ArrowRight") show(current + 1);
 <video id="theaterVideo" playsinline preload="none" poster="assets/senryu.jpg">
 <source src="assets/dragon-single.mp4" type="video/mp4" />
 </video>
+<p class="theater-title" id="theaterTitle" aria-hidden="true">天光黒龍大神</p>
 <p class="theater-bubble" id="theaterBubble" aria-hidden="true">実は、わたしが龍なのです</p>
 <p class="theater-caption">龍体フトマニ千龍図</p>
 <button class="theater-close" id="theaterClose" type="button">閉じる ✕</button>
@@ -2380,6 +2395,7 @@ else if (e.key === "ArrowRight") show(current + 1);
 var theater = document.getElementById("dragonTheater");
 var video = document.getElementById("theaterVideo");
 var tBubble = document.getElementById("theaterBubble");
+var tTitle = document.getElementById("theaterTitle");
 var banner = document.getElementById("storyBanner");
 var sensei = document.getElementById("senseiPhoto");
 var lotus = document.getElementById("lotusPhoto");
@@ -2393,10 +2409,11 @@ var heroWasPlaying = false;
 var endTimer = null;
 var bubbleTimer = null;
 var bubbleInTimer = null;
+var titleTimer = null;
 var currentSrc = "assets/dragon-single.mp4";
 var posters = {
 "assets/dragon-single.mp4": "assets/senryu.jpg",
-"assets/otsubo-morph.mp4": "assets/otsubo-sensei.jpg",
+"assets/otsubo-morph-black.mp4": "assets/otsubo-sensei.jpg",
 "assets/lotus-dragon.mp4": "assets/dragon-lotus.webp"
 };
 
@@ -2452,6 +2469,32 @@ if (fromSensei) {
 bubbleInTimer = setTimeout(function () { if (open) tBubble.classList.add("show"); }, 900);
 }
 }
+/* 黒龍の動画のときだけ、後半で名前「天光黒龍大神」を金のタイトルとしてふわっと出す（吹き出しとは縦位置をずらして重ねない） */
+if (tTitle) {
+tTitle.classList.remove("show");
+if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+if (src === "assets/otsubo-morph-black.mp4") {
+var showTitle = function () {
+if (!open || currentSrc !== "assets/otsubo-morph-black.mp4") return;
+tTitle.classList.add("show");
+};
+var armTitle = function () {
+if (isFinite(video.duration) && video.duration > 0) {
+titleTimer = setTimeout(showTitle, Math.max(1200, video.duration * 450));
+} else {
+titleTimer = setTimeout(showTitle, 3000);
+}
+};
+if (isFinite(video.duration) && video.duration > 0) { armTitle(); }
+else {
+video.addEventListener("loadedmetadata", function onMeta() {
+video.removeEventListener("loadedmetadata", onMeta);
+armTitle();
+});
+titleTimer = setTimeout(showTitle, 3500);
+}
+}
+}
 /* ended が届かない場合の保険：動画の長さ＋余裕で閉じる */
 if (endTimer) clearTimeout(endTimer);
 var arm = function () {
@@ -2467,7 +2510,9 @@ if (!open) return;
 open = false;
 if (endTimer) { clearTimeout(endTimer); endTimer = null; }
 if (bubbleInTimer) { clearTimeout(bubbleInTimer); bubbleInTimer = null; }
+if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
 if (tBubble) tBubble.classList.remove("show");
+if (tTitle) tTitle.classList.remove("show");
 theater.classList.remove("open");
 theater.setAttribute("aria-hidden", "true");
 document.body.classList.remove("theater-lock");
@@ -2481,6 +2526,13 @@ if (hp && typeof hp.catch === "function") { hp.catch(function () {}); }
 heroWasPlaying = false;
 }
 }
+video.addEventListener("timeupdate", function () {
+if (!open || !tTitle) return;
+if (currentSrc !== "assets/otsubo-morph-black.mp4") return;
+if (isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration * 0.45) {
+tTitle.classList.add("show");
+}
+});
 video.addEventListener("ended", closeTheater);
 /* 再生中にもう一度タップしたら閉じる */
 theater.addEventListener("click", function () { closeTheater(); });
@@ -2495,7 +2547,7 @@ openTheater("assets/dragon-single.mp4", false);
 function onSensei() {
 if (sensei) glow(sensei, 2600);
 if (reduced) { showSenseiBubble(2200); return; }
-openTheater("assets/otsubo-morph.mp4", true);
+openTheater("assets/otsubo-morph-black.mp4", true);
 }
 function onLotus() {
 if (lotus) glow(lotus, 2600);
