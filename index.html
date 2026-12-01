@@ -190,6 +190,20 @@ font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em;
 backdrop-filter: blur(4px);
 }
 .opening-skip:hover, .opening-skip:focus { background: #1b2a4a; }
+.opening-sound {
+display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+min-height: 54px; margin-top: 1.15rem; padding: 0.7rem 2.1rem;
+appearance: none; cursor: pointer; font-family: inherit; pointer-events: auto;
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border: 1px solid rgba(233, 217, 168, 0.95); border-radius: 999px;
+font-size: 1.02rem; font-weight: 700; letter-spacing: 0.12em;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+.opening-sound:hover, .opening-sound:focus { filter: brightness(1.08); }
+.opening-sound svg { flex: 0 0 auto; }
+@media (max-width: 480px) {
+.opening-sound { font-size: 0.95rem; padding: 0.65rem 1.6rem; }
+}
 body.opening-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
 .opening { transition: opacity 0.25s ease, visibility 0.25s ease; }
@@ -775,6 +789,10 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <p class="op-kai">龍体フトマニ書の会</p>
 <p class="op-title">千龍図から、龍が舞い上がる</p>
 <p class="op-tap" id="openingTap" hidden>タップすると、龍が舞い上がります</p>
+<button class="opening-sound" id="openingSound" type="button" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+<span id="openingSoundLabel">♪ 音ありで見る</span>
+</button>
 </div>
 <button class="opening-skip" id="openingSkip" type="button">スキップ ›</button>
 </div>
@@ -2083,6 +2101,8 @@ var opening = document.getElementById("opening");
 var video = document.getElementById("openingVideo");
 var skipBtn = document.getElementById("openingSkip");
 var tapHint = document.getElementById("openingTap");
+var soundBtn = document.getElementById("openingSound");
+var soundLabel = document.getElementById("openingSoundLabel");
 if (!opening || !video) { window.dispatchEvent(new Event("opening-closed")); return; }
 document.body.classList.add("opening-lock");
 var closed = false;
@@ -2118,14 +2138,41 @@ setTimeout(function () { video.removeEventListener("canplay", retry); }, 6000);
 });
 }
 }
-video.addEventListener("playing", function () {
-started = true;
-if (tapHint) tapHint.hidden = true;
-/* 再生が始まってから本編の長さ＋余裕で閉じる（読み込み待ちで先に閉じない） */
+function armFallback() {
+/* 再生位置から本編の残り長さ＋余裕で閉じる（読み込み待ちで先に閉じない） */
 if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
 var remain = (isFinite(video.duration) && video.duration > 0) ? (video.duration - video.currentTime) * 1000 + 2500 : 13000;
 fallbackTimer = setTimeout(closeOpening, remain);
+}
+video.addEventListener("playing", function () {
+started = true;
+if (tapHint) tapHint.hidden = true;
+armFallback();
 });
+/* 金のボタン：タップで動画を最初から音声つきで再生する（スマホは音つき自動再生が
+   できないため、無音で始まったあとでもこのボタンで音を出せる）。もう一度押すと無音に戻る */
+if (soundBtn) {
+soundBtn.addEventListener("click", function (e) {
+e.stopPropagation();
+if (closed) return;
+if (video.muted) {
+video.muted = false;
+video.volume = 1;
+try { video.currentTime = 0; } catch (err) {}
+var p = video.play();
+if (p && typeof p.catch === "function") { p.catch(function () {}); }
+started = true;
+if (tapHint) tapHint.hidden = true;
+armFallback();
+soundBtn.setAttribute("aria-pressed", "true");
+if (soundLabel) soundLabel.textContent = "音を消す";
+} else {
+video.muted = true;
+soundBtn.setAttribute("aria-pressed", "false");
+if (soundLabel) soundLabel.textContent = "♪ 音ありで見る";
+}
+});
+}
 skipBtn.addEventListener("click", closeOpening);
 video.addEventListener("ended", closeOpening);
 video.addEventListener("error", function () {
