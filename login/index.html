@@ -392,6 +392,29 @@
     margin:24px 0 0; text-align:right;
     font-size:12px; color:var(--ecru-dim); letter-spacing:.06em;
   }
+  .about .doc-link{
+    margin-top:22px; padding-top:18px;
+    border-top:1px solid var(--line-soft);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 14px;
+    text-align:center;
+  }
+  .about .doc-btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:40px; padding:9px 16px;
+    border:1px solid rgba(222,194,122,.5); border-radius:2px;
+    background:rgba(6,13,29,.45);
+    color:var(--gold-300); text-decoration:none;
+    font-size:13px; font-weight:600; letter-spacing:.1em;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .about .doc-btn:hover{
+    border-color:var(--gold-400); color:var(--gold-100);
+    background:rgba(201,164,74,.1);
+  }
+  .about .doc-btn:focus-visible{outline:2px solid var(--gold-300); outline-offset:3px}
+  .about .doc-note{
+    font-size:12px; color:var(--ecru-dim); letter-spacing:.05em; line-height:1.7;
+  }
 
   @media (min-width:640px){
     .wrap{padding-top:36px}
@@ -493,6 +516,11 @@
       <p>仕事や収入が保証されるものではありません。得られるのは、<span class="accent">「挑戦できる場」「仲間とつながる場」「自分の活動を人へ届ける機会」</span>です。</p>
 
       <p class="source">― Dragon Square 理念・発足趣意書より</p>
+
+      <div class="doc-link">
+        <a class="doc-btn" href="../shiryo/dragon-meister.pdf" target="_blank" rel="noopener noreferrer">資料全文を読む（PDF）</a>
+        <span class="doc-note">会費などの金額も載っています</span>
+      </div>
     </div>
   </section>
 
