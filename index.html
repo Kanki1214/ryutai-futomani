@@ -406,6 +406,68 @@ margin: 0 auto 2.2rem; border: 1px solid var(--gold);
 padding: 7px; background: var(--surface); box-shadow: var(--shadow);
 }
 .story-banner img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover;}
+
+/* ---------- 龍のタップ演出（バナー・先生の写真） ---------- */
+.story-banner { cursor: pointer; }
+.story-banner:focus-visible, .sensei-photo:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+.tap-hint {
+text-align: center; font-size: 0.78rem; letter-spacing: 0.22em;
+color: var(--gold); margin: -1.35rem 0 1.35rem;
+}
+.sensei-photo { cursor: pointer; position: relative; }
+.sensei-photo .tap-hint-inline {
+display: block; font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+font-size: 0.68rem; letter-spacing: 0.16em; color: var(--gold); padding-top: 0.2rem;
+}
+@keyframes frameGlow {
+0%, 100% { box-shadow: var(--shadow); }
+30% { box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.55), 0 0 34px 10px rgba(201, 162, 39, 0.45); }
+60% { box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.38), 0 0 22px 6px rgba(201, 162, 39, 0.30); }
+}
+.is-glowing { animation: frameGlow 2.6s ease; }
+.sensei-bubble {
+position: absolute; left: 50%; top: calc(100% + 14px); z-index: 6;
+transform: translate(-50%, 6px) scale(0.92);
+width: max-content; max-width: min(250px, 78vw);
+background: var(--surface); color: var(--navy);
+border: 1px solid var(--gold); border-radius: 10px;
+font-family: "Shippori Mincho B1", serif; font-size: 0.92rem; letter-spacing: 0.06em;
+padding: 0.55rem 0.95rem; text-align: center; line-height: 1.6;
+box-shadow: var(--shadow);
+opacity: 0; pointer-events: none;
+transition: opacity 0.35s ease, transform 0.35s ease;
+}
+@media (prefers-color-scheme: dark) { .sensei-bubble { color: var(--ink); } }
+.sensei-bubble::before {
+content: ""; position: absolute; left: 50%; top: -6px;
+width: 11px; height: 11px; transform: translateX(-50%) rotate(45deg);
+background: var(--surface); border-left: 1px solid var(--gold); border-top: 1px solid var(--gold);
+}
+.sensei-bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.dragon-fly {
+position: fixed; inset: 0; z-index: 9000;
+pointer-events: none; overflow: hidden;
+}
+.dragon-fly img.fly-dragon {
+position: absolute; left: 0; top: 0;
+border-radius: 50%; border: 2px solid rgba(201, 162, 39, 0.85);
+background: #f7f2e4; padding: 3px;
+box-shadow: 0 12px 34px rgba(27, 42, 74, 0.28), 0 0 26px rgba(201, 162, 39, 0.40);
+opacity: 0; will-change: transform, opacity;
+}
+.dragon-fly .sparkle {
+position: absolute; border-radius: 50%;
+background: radial-gradient(circle, #ffe9a8 0%, #d9b64a 55%, rgba(217, 182, 74, 0) 100%);
+opacity: 0; animation-name: sparkleTwinkle; animation-timing-function: ease-in-out; animation-fill-mode: forwards;
+}
+@keyframes sparkleTwinkle {
+0% { opacity: 0; transform: translateY(0) scale(0.4); }
+35% { opacity: 1; }
+100% { opacity: 0; transform: translateY(-18px) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+.is-glowing { animation-duration: 1.2s; }
+}
 .story-lotus {
 max-width: 330px; margin: 2.4rem auto 0;
 border: 1px solid var(--gold); padding: 7px; background: var(--surface);
@@ -793,15 +855,17 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <h2>大坪與七郎ストーリー</h2>
 <div class="rule"></div>
 </div>
-<figure class="story-banner">
+<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="白龍の絵。タップすると、金の龍が画面を舞います">
 <img src="assets/dragon-banner.webp" alt="雲の上を舞う、体に金の模様をまとった白龍の絵" />
 </figure>
+<p class="tap-hint" aria-hidden="true">― 龍の絵をタップしてみてね ―</p>
 <div class="story-paper">
 <p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
 <div class="story-body">
-<figure class="sensei-photo">
+<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、龍が飛び出します">
 <img src="assets/otsubo-sensei.jpg" alt="大坪與七郎先生の紹介写真" loading="lazy" />
-<figcaption>大坪 與七郎</figcaption>
+<figcaption>大坪 與七郎<span class="tap-hint-inline">写真をタップしてみてね</span></figcaption>
+<span class="sensei-bubble" id="senseiBubble" aria-hidden="true">実は、わたしが龍なのです</span>
 </figure>
 <p>私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。</p>
 <p>明治43年、私の曾祖父である初代・與七郎は、岐阜県郡上市から名古屋へ移り、暖簾業を始めました。</p>
@@ -2167,6 +2231,141 @@ if (e.key === "Escape") closeLb();
 else if (e.key === "ArrowLeft") show(current - 1);
 else if (e.key === "ArrowRight") show(current + 1);
 });
+})();
+</script>
+
+<!-- 龍のタップ演出：バナーの龍が画面を舞い、先生の写真から龍が飛び出す -->
+<div class="dragon-fly" id="dragonFly" aria-hidden="true"></div>
+<script>
+(function () {
+var layer = document.getElementById("dragonFly");
+var banner = document.getElementById("storyBanner");
+var sensei = document.getElementById("senseiPhoto");
+var bubble = document.getElementById("senseiBubble");
+if (!layer) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var canAnimate = typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
+var flyImg = null;
+var activeAnims = [];
+var timers = [];
+var bannerCount = 0;
+var senseiCount = 0;
+var bubbleTimer = null;
+
+function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+function clearFlight() {
+activeAnims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+activeAnims = [];
+timers.forEach(function (t) { clearTimeout(t); });
+timers = [];
+layer.innerHTML = "";
+flyImg = null;
+}
+function makeDragon(size) {
+var img = document.createElement("img");
+img.src = "assets/dragon-emblem.webp";
+img.alt = "";
+img.className = "fly-dragon";
+img.style.width = size + "px";
+img.style.height = size + "px";
+layer.appendChild(img);
+return img;
+}
+function sparkles(cx, cy, spreadX, spreadY, count, dur) {
+for (var i = 0; i < count; i++) {
+var s = document.createElement("span");
+s.className = "sparkle";
+var sz = 4 + Math.random() * 6;
+s.style.width = sz + "px";
+s.style.height = sz + "px";
+s.style.left = (cx + (Math.random() - 0.5) * spreadX) + "px";
+s.style.top = (cy + (Math.random() - 0.5) * spreadY) + "px";
+s.style.animationDuration = (900 + Math.random() * 900) + "ms";
+s.style.animationDelay = (Math.random() * dur * 0.5) + "ms";
+layer.appendChild(s);
+(function (el) { later(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur + 600); })(s);
+}
+}
+function fly(keyframes, duration) {
+var anim = flyImg.animate(keyframes, { duration: duration, easing: "cubic-bezier(0.33, 0.6, 0.35, 1)", fill: "forwards" });
+activeAnims.push(anim);
+later(function () {
+if (flyImg && flyImg.parentNode) flyImg.parentNode.removeChild(flyImg);
+flyImg = null;
+}, duration + 150);
+}
+function glow(el, ms) {
+el.classList.remove("is-glowing");
+void el.offsetWidth;
+el.classList.add("is-glowing");
+later(function () { el.classList.remove("is-glowing"); }, ms);
+}
+function tr(x, y, scale, deg) {
+return "translate(" + x + "px," + y + "px) scale(" + scale + ") rotate(" + deg + "deg)";
+}
+
+/* 上の龍の絵：金の龍が画面を優雅に横切る */
+function bannerFlight() {
+clearFlight();
+if (banner) glow(banner, 2600);
+if (reduced || !canAnimate) return;
+var rect = banner.getBoundingClientRect();
+var vw = window.innerWidth, vh = window.innerHeight;
+var size = Math.min(vw * 0.42, 300);
+var dir = (bannerCount++ % 2 === 0) ? 1 : -1;
+var startX = rect.left + rect.width / 2 - size / 2;
+var baseY = Math.max(10, Math.min(rect.top - size * 0.1, vh * 0.42));
+var midX = vw / 2 - size / 2;
+var endX = dir > 0 ? vw + 40 : -size - 40;
+flyImg = makeDragon(size);
+fly([
+{ transform: tr(startX, baseY, 0.5, -8 * dir), opacity: 0 },
+{ transform: tr(startX + dir * vw * 0.18, baseY - vh * 0.10, 0.85, 4 * dir), opacity: 1, offset: 0.22 },
+{ transform: tr(midX, baseY - vh * 0.20, 1, -3 * dir), opacity: 1, offset: 0.55 },
+{ transform: tr(endX, baseY - vh * 0.34, 0.9, 6 * dir), opacity: 0 }
+], 2600);
+sparkles(vw / 2, baseY + size * 0.4, vw * 0.85, vh * 0.30, 16, 2600);
+}
+
+/* 下の先生の顔：写真から金の龍が飛び出し、天へ舞い上がる */
+function senseiFlight() {
+clearFlight();
+if (sensei) glow(sensei, 2800);
+if (bubble) {
+bubble.classList.add("show");
+if (bubbleTimer) clearTimeout(bubbleTimer);
+bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, reduced ? 2200 : 2700);
+}
+if (reduced || !canAnimate) return;
+var rect = sensei.getBoundingClientRect();
+var vw = window.innerWidth, vh = window.innerHeight;
+var size = Math.min(vw * 0.36, 210);
+var dir = (senseiCount++ % 2 === 0) ? 1 : -1;
+var startX = rect.left + rect.width / 2 - size / 2;
+var startY = rect.top + rect.height * 0.30 - size / 2;
+flyImg = makeDragon(size);
+fly([
+{ transform: tr(startX, startY, 0.3, -10 * dir), opacity: 0 },
+{ transform: tr(startX + dir * vw * 0.04, startY - vh * 0.10, 0.62, 5 * dir), opacity: 1, offset: 0.18 },
+{ transform: tr(startX + dir * vw * 0.10, startY - vh * 0.34, 0.95, -7 * dir), opacity: 1, offset: 0.55 },
+{ transform: tr(startX + dir * vw * 0.17, -size - 50, 1.05, 4 * dir), opacity: 0 }
+], 2800);
+sparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.3, rect.width * 1.5, rect.height * 0.8, 12, 1600);
+sparkles(vw / 2, vh * 0.35, vw * 0.55, vh * 0.35, 10, 2800);
+}
+
+if (banner) {
+banner.addEventListener("click", bannerFlight);
+banner.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); bannerFlight(); }
+});
+}
+if (sensei) {
+sensei.addEventListener("click", senseiFlight);
+sensei.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); senseiFlight(); }
+});
+}
 })();
 </script>
 </body>
