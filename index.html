@@ -410,15 +410,7 @@ padding: 7px; background: var(--surface); box-shadow: var(--shadow);
 /* ---------- 龍のタップ演出（バナー・先生の写真） ---------- */
 .story-banner { cursor: pointer; }
 .story-banner:focus-visible, .sensei-photo:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
-.tap-hint {
-text-align: center; font-size: 0.78rem; letter-spacing: 0.22em;
-color: var(--gold); margin: -1.35rem 0 1.35rem;
-}
 .sensei-photo { cursor: pointer; position: relative; }
-.sensei-photo .tap-hint-inline {
-display: block; font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
-font-size: 0.68rem; letter-spacing: 0.16em; color: var(--gold); padding-top: 0.2rem;
-}
 @keyframes frameGlow {
 0%, 100% { box-shadow: var(--shadow); }
 30% { box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.55), 0 0 34px 10px rgba(201, 162, 39, 0.45); }
@@ -448,11 +440,20 @@ background: var(--surface); border-left: 1px solid var(--gold); border-top: 1px 
 position: fixed; inset: 0; z-index: 9000;
 pointer-events: none; overflow: hidden;
 }
-.dragon-fly img.fly-dragon {
+.dragon-fly .fly-dragon {
 position: absolute; left: 0; top: 0;
-border-radius: 50%; border: 2px solid rgba(201, 162, 39, 0.85);
-background: #f7f2e4; padding: 3px;
-box-shadow: 0 12px 34px rgba(27, 42, 74, 0.28), 0 0 26px rgba(201, 162, 39, 0.40);
+opacity: 0; will-change: transform, opacity;
+filter: drop-shadow(0 18px 42px rgba(27, 42, 74, 0.35));
+}
+.dragon-fly .fly-dragon img {
+width: 100%; height: auto; display: block;
+-webkit-mask-image: radial-gradient(ellipse 68% 84% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 88%);
+mask-image: radial-gradient(ellipse 68% 84% at 50% 50%, #000 52%, rgba(0, 0, 0, 0.55) 70%, transparent 88%);
+}
+.dragon-fly .fly-aura {
+position: absolute; left: 0; top: 0; border-radius: 50%;
+background: radial-gradient(ellipse at 50% 50%, rgba(255, 233, 168, 0.8) 0%, rgba(217, 182, 74, 0.38) 46%, rgba(217, 182, 74, 0) 72%);
+filter: blur(8px);
 opacity: 0; will-change: transform, opacity;
 }
 .dragon-fly .sparkle {
@@ -855,16 +856,15 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <h2>大坪與七郎ストーリー</h2>
 <div class="rule"></div>
 </div>
-<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="白龍の絵。タップすると、金の龍が画面を舞います">
+<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="白龍の絵。タップすると、大きな白龍が画面いっぱいに舞います">
 <img src="assets/dragon-banner.webp" alt="雲の上を舞う、体に金の模様をまとった白龍の絵" />
 </figure>
-<p class="tap-hint" aria-hidden="true">― 龍の絵をタップしてみてね ―</p>
 <div class="story-paper">
 <p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
 <div class="story-body">
 <figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、龍が飛び出します">
 <img src="assets/otsubo-sensei.jpg" alt="大坪與七郎先生の紹介写真" loading="lazy" />
-<figcaption>大坪 與七郎<span class="tap-hint-inline">写真をタップしてみてね</span></figcaption>
+<figcaption>大坪 與七郎</figcaption>
 <span class="sensei-bubble" id="senseiBubble" aria-hidden="true">実は、わたしが龍なのです</span>
 </figure>
 <p>私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。</p>
@@ -2245,7 +2245,7 @@ var bubble = document.getElementById("senseiBubble");
 if (!layer) return;
 var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var canAnimate = typeof Element !== "undefined" && typeof Element.prototype.animate === "function";
-var flyImg = null;
+var flightEls = [];
 var activeAnims = [];
 var timers = [];
 var bannerCount = 0;
@@ -2259,17 +2259,24 @@ activeAnims = [];
 timers.forEach(function (t) { clearTimeout(t); });
 timers = [];
 layer.innerHTML = "";
-flyImg = null;
+flightEls = [];
 }
-function makeDragon(size) {
+function makeDragon(w) {
+var aura = document.createElement("div");
+aura.className = "fly-aura";
+aura.style.width = (w * 1.3) + "px";
+aura.style.height = (w / 3 * 2.1) + "px";
+layer.appendChild(aura);
+var wrap = document.createElement("div");
+wrap.className = "fly-dragon";
+wrap.style.width = w + "px";
 var img = document.createElement("img");
-img.src = "assets/dragon-emblem.webp";
+img.src = "assets/dragon-banner.webp";
 img.alt = "";
-img.className = "fly-dragon";
-img.style.width = size + "px";
-img.style.height = size + "px";
-layer.appendChild(img);
-return img;
+wrap.appendChild(img);
+layer.appendChild(wrap);
+flightEls = [aura, wrap];
+return wrap;
 }
 function sparkles(cx, cy, spreadX, spreadY, count, dur) {
 for (var i = 0; i < count; i++) {
@@ -2286,13 +2293,30 @@ layer.appendChild(s);
 (function (el) { later(function () { if (el.parentNode) el.parentNode.removeChild(el); }, dur + 600); })(s);
 }
 }
-function fly(keyframes, duration) {
-var anim = flyImg.animate(keyframes, { duration: duration, easing: "cubic-bezier(0.33, 0.6, 0.35, 1)", fill: "forwards" });
-activeAnims.push(anim);
+function trC(cx, cy, w, h, scale, deg, flip) {
+return "translate(" + (cx - w / 2) + "px," + (cy - h / 2) + "px) scale(" + (scale * flip) + "," + scale + ") rotate(" + deg + "deg)";
+}
+/* 中心座標の軌跡（S字の弧）に沿って、大きな白龍と金の後光を舞わせる */
+function flyPath(points, duration, w, flip) {
+var h = w / 3;
+var auraW = w * 1.3, auraH = h * 2.1;
+var dk = [], ak = [];
+points.forEach(function (p) {
+dk.push({ transform: trC(p.cx, p.cy, w, h, p.s, p.r, flip), opacity: p.o, offset: p.t });
+ak.push({ transform: trC(p.cx, p.cy, auraW, auraH, p.s, 0, 1), opacity: p.o * 0.85, offset: p.t });
+});
+var opts = { duration: duration, easing: "cubic-bezier(0.33, 0.6, 0.35, 1)", fill: "forwards" };
+activeAnims.push(flightEls[1].animate(dk, opts));
+activeAnims.push(flightEls[0].animate(ak, opts));
 later(function () {
-if (flyImg && flyImg.parentNode) flyImg.parentNode.removeChild(flyImg);
-flyImg = null;
-}, duration + 150);
+flightEls.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
+flightEls = [];
+}, duration + 200);
+/* 軌跡に沿って金の粉をまく */
+points.forEach(function (p) {
+if (p.t === 0) return;
+later(function () { sparkles(p.cx, p.cy, w * 0.55, h * 1.6, 9, 1500); }, p.t * duration * 0.92);
+});
 }
 function glow(el, ms) {
 el.classList.remove("is-glowing");
@@ -2300,58 +2324,53 @@ void el.offsetWidth;
 el.classList.add("is-glowing");
 later(function () { el.classList.remove("is-glowing"); }, ms);
 }
-function tr(x, y, scale, deg) {
-return "translate(" + x + "px," + y + "px) scale(" + scale + ") rotate(" + deg + "deg)";
-}
 
-/* 上の龍の絵：金の龍が画面を優雅に横切る */
+/* 上の龍の絵：絵の中から大きな白龍が現れ、S字の弧を描いて画面いっぱいに舞う */
 function bannerFlight() {
 clearFlight();
-if (banner) glow(banner, 2600);
+if (banner) glow(banner, 3500);
 if (reduced || !canAnimate) return;
 var rect = banner.getBoundingClientRect();
 var vw = window.innerWidth, vh = window.innerHeight;
-var size = Math.min(vw * 0.42, 300);
+var w = Math.min(vw * 0.92, 900);
 var dir = (bannerCount++ % 2 === 0) ? 1 : -1;
-var startX = rect.left + rect.width / 2 - size / 2;
-var baseY = Math.max(10, Math.min(rect.top - size * 0.1, vh * 0.42));
-var midX = vw / 2 - size / 2;
-var endX = dir > 0 ? vw + 40 : -size - 40;
-flyImg = makeDragon(size);
-fly([
-{ transform: tr(startX, baseY, 0.5, -8 * dir), opacity: 0 },
-{ transform: tr(startX + dir * vw * 0.18, baseY - vh * 0.10, 0.85, 4 * dir), opacity: 1, offset: 0.22 },
-{ transform: tr(midX, baseY - vh * 0.20, 1, -3 * dir), opacity: 1, offset: 0.55 },
-{ transform: tr(endX, baseY - vh * 0.34, 0.9, 6 * dir), opacity: 0 }
-], 2600);
-sparkles(vw / 2, baseY + size * 0.4, vw * 0.85, vh * 0.30, 16, 2600);
+function mx(cx) { return dir > 0 ? cx : vw - cx; }
+makeDragon(w);
+flyPath([
+{ cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2, s: 0.32, r: -4 * dir, o: 0, t: 0 },
+{ cx: mx(vw * 0.36), cy: vh * 0.36, s: 0.72, r: 3 * dir, o: 1, t: 0.2 },
+{ cx: mx(vw * 0.52), cy: vh * 0.55, s: 1, r: -3 * dir, o: 1, t: 0.45 },
+{ cx: mx(vw * 0.68), cy: vh * 0.30, s: 1.04, r: 3 * dir, o: 1, t: 0.7 },
+{ cx: mx(vw + w * 0.6), cy: vh * 0.14, s: 0.95, r: -2 * dir, o: 0, t: 1 }
+], 3500, w, dir > 0 ? -1 : 1);
+sparkles(vw / 2, vh * 0.42, vw * 0.9, vh * 0.4, 22, 3200);
 }
 
-/* 下の先生の顔：写真から金の龍が飛び出し、天へ舞い上がる */
+/* 下の先生の顔：写真から大きな白龍が飛び出し、大きく弧を描いて天へ舞い上がる */
 function senseiFlight() {
 clearFlight();
-if (sensei) glow(sensei, 2800);
+if (sensei) glow(sensei, 3500);
 if (bubble) {
 bubble.classList.add("show");
 if (bubbleTimer) clearTimeout(bubbleTimer);
-bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, reduced ? 2200 : 2700);
+bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, reduced ? 2200 : 3300);
 }
 if (reduced || !canAnimate) return;
 var rect = sensei.getBoundingClientRect();
 var vw = window.innerWidth, vh = window.innerHeight;
-var size = Math.min(vw * 0.36, 210);
+var w = Math.min(vw * 0.92, 900);
+var h = w / 3;
 var dir = (senseiCount++ % 2 === 0) ? 1 : -1;
-var startX = rect.left + rect.width / 2 - size / 2;
-var startY = rect.top + rect.height * 0.30 - size / 2;
-flyImg = makeDragon(size);
-fly([
-{ transform: tr(startX, startY, 0.3, -10 * dir), opacity: 0 },
-{ transform: tr(startX + dir * vw * 0.04, startY - vh * 0.10, 0.62, 5 * dir), opacity: 1, offset: 0.18 },
-{ transform: tr(startX + dir * vw * 0.10, startY - vh * 0.34, 0.95, -7 * dir), opacity: 1, offset: 0.55 },
-{ transform: tr(startX + dir * vw * 0.17, -size - 50, 1.05, 4 * dir), opacity: 0 }
-], 2800);
-sparkles(rect.left + rect.width / 2, rect.top + rect.height * 0.3, rect.width * 1.5, rect.height * 0.8, 12, 1600);
-sparkles(vw / 2, vh * 0.35, vw * 0.55, vh * 0.35, 10, 2800);
+var pcx = rect.left + rect.width / 2, pcy = rect.top + rect.height * 0.38;
+makeDragon(w);
+flyPath([
+{ cx: pcx, cy: pcy, s: 0.1, r: -5 * dir, o: 0, t: 0 },
+{ cx: pcx + dir * vw * 0.03, cy: pcy - vh * 0.10, s: 0.42, r: 4 * dir, o: 1, t: 0.18 },
+{ cx: vw * 0.5 + dir * vw * 0.07, cy: vh * 0.40, s: 0.95, r: -3 * dir, o: 1, t: 0.48 },
+{ cx: vw * 0.5 - dir * vw * 0.09, cy: vh * 0.20, s: 1.05, r: 3 * dir, o: 1, t: 0.74 },
+{ cx: vw * 0.5 + dir * vw * 0.14, cy: -h * 0.8, s: 1, r: -2 * dir, o: 0, t: 1 }
+], 3500, w, dir > 0 ? -1 : 1);
+sparkles(pcx, pcy, rect.width * 1.6, rect.height * 0.9, 16, 1800);
 }
 
 if (banner) {
