@@ -120,8 +120,9 @@ background: rgba(255, 255, 255, 0.04);
 
 /* ---------- メイン映像（千龍図から龍が飛び出す動画） ---------- */
 .hero-logos { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem;}
-.hero-logos .hero-emblem { margin-bottom: 0;}
-.kai-logo { background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px 9px;}
+.kai-logo { display: inline-block; line-height: 0; background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px 9px; transition: opacity 0.2s ease, box-shadow 0.2s ease;}
+.kai-logo:hover, .kai-logo:focus { opacity: 0.88; box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.55);}
+.kai-logo:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
 .kai-logo img { width: 50px; height: auto;}
 .hero-movie {
 margin: 0;
@@ -224,6 +225,9 @@ background: var(--surface); box-shadow: var(--shadow);
 width: min(230px, 72%); margin: 1.5rem auto 0;
 background: #ffffff; border: 1px solid var(--line); padding: 14px 18px;
 }
+.story-sign .sign-logo a { display: block; line-height: 0; transition: opacity 0.2s ease;}
+.story-sign .sign-logo a:hover, .story-sign .sign-logo a:focus { opacity: 0.82;}
+.story-sign .sign-logo a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
 .story-sign .sign-logo img { width: 100%; height: auto;}
 footer .f-logos {
 display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
@@ -233,6 +237,9 @@ footer .f-logos figure {
 margin: 0; background: #ffffff; border: 1px solid var(--line);
 padding: 12px 16px; display: flex; align-items: center;
 }
+footer .f-logos a { display: block; line-height: 0; transition: opacity 0.2s ease;}
+footer .f-logos a:hover, footer .f-logos a:focus { opacity: 0.82;}
+footer .f-logos a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
 footer .f-logos img.ds { width: 148px; height: auto;}
 footer .f-logos img.rt { width: 82px; height: auto;}
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem;}
@@ -399,20 +406,16 @@ font-size: 0.95rem; letter-spacing: 0.22em; color: var(--navy); padding: 0.55rem
 .story-sign .sign-academy { font-size: 0.82rem; letter-spacing: 0.42em; color: var(--ink-soft); margin: 0 0 0.35rem; }
 .story-sign .sign-name { font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; letter-spacing: 0.1em; margin: 0; }
 
-/* ---------- 龍の装飾 ---------- */
-.hero-emblem {
-width: 78px; height: 78px; border-radius: 50%;
-border: 1px solid rgba(201, 162, 39, 0.85);
-background: #f7f2e4; padding: 3px; margin-bottom: 1.1rem;
-}
+/* ---------- 区切り装飾 ---------- */
 .dragon-divider {
 display: flex; align-items: center; gap: 1rem;
 max-width: 440px; margin: 3rem auto 0; padding: 0 1.25rem;
 }
-.dragon-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);}
-.dragon-divider img {
-width: 58px; height: 58px; border-radius: 50%;
-border: 1px solid var(--gold-bright); background: #f7f2e4; padding: 2px;
+.dragon-divider .rule-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);}
+.dragon-divider .rule-mark {
+flex: 0 0 auto; width: 9px; height: 9px;
+background: var(--gold-bright); transform: rotate(45deg);
+box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--gold-bright);
 }
 .story-head h2 { font-size: clamp(1.45rem, 6.8vw, 2.6rem); letter-spacing: 0.05em; white-space: nowrap;}
 .story-banner {
@@ -508,12 +511,6 @@ max-width: 330px; margin: 2.4rem auto 0;
 border: 1px solid var(--gold); padding: 7px; background: var(--surface);
 }
 .story-lotus img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%;}
-footer .f-emblem {
-width: 66px; height: 66px; border-radius: 50%;
-border: 1px solid var(--gold-bright); background: #f7f2e4; padding: 2px;
-margin: 0 auto 0.9rem;
-}
-
 /* ---------- 元サイト素材の配置 ---------- */
 .story-bnr {
 margin: 1.8rem auto; width: min(330px, 100%);
@@ -805,8 +802,7 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <div class="hero-grid">
 <div>
 <div class="hero-logos">
-<img class="hero-emblem" src="assets/dragon-emblem.webp" alt="" />
-<span class="kai-logo"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ（龍の筆文字・RYUTAI FUTOMANI）" /></span>
+<a class="kai-logo" href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ書の会 ロゴ ― 講座一覧の「基本の講座」へ"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ（龍の筆文字・RYUTAI FUTOMANI）" /></a>
 </div>
 <p class="kai-name">龍体フトマニ書の会</p>
 <h1>神聖な文字にふれる、<br class="pc-br" />静かな創作の時間</h1>
@@ -946,13 +942,13 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <p class="sign-catch">〜龍とともに、世界をひとつに〜</p>
 <p class="sign-academy">DRAGON SQUARE ACADEMY</p>
 <p class="sign-name">創設者　大坪與七郎</p>
-<figure class="sign-logo"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></figure>
+<figure class="sign-logo"><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></a></figure>
 </div>
 </div>
 </section>
 
 
-<div class="dragon-divider" aria-hidden="true"><span></span><img src="assets/dragon-emblem.webp" alt="" loading="lazy" /><span></span></div>
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
 
 <!-- 講座一覧 -->
 <section class="block" id="courses">
@@ -1680,7 +1676,7 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <a href="#apply"><img src="assets/bnr-ryutama.png" alt="龍たま 講座お申込み" loading="lazy" /></a>
 </div>
 
-<div class="dragon-divider" aria-hidden="true"><span></span><img src="assets/dragon-emblem.webp" alt="" loading="lazy" /><span></span></div>
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
 
 <!-- オンラインショップ -->
 <section class="shop" id="shop">
@@ -1764,7 +1760,7 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 </div>
 </section>
 
-<div class="dragon-divider" aria-hidden="true"><span></span><img src="assets/dragon-emblem.webp" alt="" loading="lazy" /><span></span></div>
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
 
 <!-- 認定講師一覧 -->
 <section class="instructors" id="instructors">
@@ -2003,10 +1999,9 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 </section>
 
 <footer>
-<img class="f-emblem" src="assets/dragon-emblem.webp" alt="" loading="lazy" />
 <div class="f-logos">
-<figure><img class="ds" src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></figure>
-<figure><img class="rt" src="assets/ryutai-logo.jpg" alt="龍体フトマニ ロゴ（龍の筆文字）" loading="lazy" /></figure>
+<figure><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く"><img class="ds" src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></a></figure>
+<figure><a href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ ロゴ ― 講座一覧の「基本の講座」へ"><img class="rt" src="assets/ryutai-logo.jpg" alt="龍体フトマニ ロゴ（龍の筆文字）" loading="lazy" /></a></figure>
 </div>
 <p class="f-name">龍体フトマニ書の会｜リーベル書作会｜龍たまの会</p>
 <p class="f-sns"><a href="https://www.instagram.com/ryutaifutomani" target="_blank" rel="noopener">Instagram</a>｜<a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener">公式LINE</a>｜<a href="https://ryutaif.base.shop/" target="_blank" rel="noopener">オンラインショップ</a></p>
