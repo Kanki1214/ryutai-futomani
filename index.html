@@ -522,11 +522,27 @@ color: var(--navy); margin: 2.2rem 0 1rem; padding-bottom: 0.5rem; border-bottom
 @media (min-width: 900px) { .shi-grid { grid-template-columns: repeat(3, 1fr); } }
 .shi-card {
 background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
-padding: 0.95rem 1.1rem 1rem; box-shadow: var(--shadow);
+padding: 1rem 1.1rem; box-shadow: var(--shadow);
+display: grid; grid-template-columns: 136px minmax(0, 1fr);
+column-gap: 1.05rem; align-items: center;
 }
 .shi-photo {
-width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
-border: 2px solid var(--gold); background: var(--surface); display: block; margin: 0 0 0.65rem;
+grid-row: 1 / span 4; align-self: center;
+width: 136px; height: 136px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+border: 2px solid var(--gold); background: var(--surface); display: block; margin: 0;
+}
+.shi-rank, .shi-name, .shi-romaji, .shi-pref { grid-column: 2; min-width: 0; }
+@media (max-width: 359px) {
+.shi-card { grid-template-columns: 118px minmax(0, 1fr); column-gap: 0.85rem; padding: 0.9rem; }
+.shi-photo { width: 118px; height: 118px; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+.shi-card { grid-template-columns: 104px minmax(0, 1fr); column-gap: 0.85rem; padding: 0.9rem; }
+.shi-photo { width: 104px; height: 104px; }
+}
+@media (min-width: 900px) {
+.shi-card { grid-template-columns: 118px minmax(0, 1fr); column-gap: 0.95rem; }
+.shi-photo { width: 118px; height: 118px; }
 }
 .shi-rank { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.25rem; }
 .shi-name { font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; margin: 0; color: var(--navy); }
