@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kanki1214.github.io/ryutai-futomani/sitemap.xml
