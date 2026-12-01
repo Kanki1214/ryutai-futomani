@@ -453,6 +453,112 @@ background: var(--bg-soft); border: 1px solid var(--line); padding: 2rem 1.5rem 
 .shop-items { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0 0 1.6rem; padding: 0; list-style: none; }
 .shop-items li { font-size: 0.82rem; font-weight: 700; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 0.25rem 0.85rem; background: var(--surface); }
 
+/* ---------- ギャラリー ---------- */
+.gallery { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.gal-group { margin-bottom: 2.4rem; }
+.gal-group:last-child { margin-bottom: 0.6rem; }
+.gal-cat {
+font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; letter-spacing: 0.12em;
+color: var(--navy); margin: 0 0 0.9rem; display: flex; align-items: center; gap: 0.8rem;
+}
+@media (prefers-color-scheme: dark) { .gal-cat { color: var(--gold-bright); } }
+.gal-cat::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+@media (min-width: 760px) { .gal-grid { grid-template-columns: repeat(4, 1fr); gap: 0.7rem; } }
+.gal-item {
+appearance: none; border: 1px solid var(--line); background: var(--surface);
+padding: 4px; margin: 0; cursor: pointer; line-height: 0; width: 100%;
+}
+.gal-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.gal-item:hover, .gal-item:focus { border-color: var(--gold-bright); outline: none; }
+.gal-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+/* ライトボックス */
+.lightbox {
+position: fixed; inset: 0; z-index: 10000;
+background: rgba(8, 12, 22, 0.94);
+display: none; align-items: center; justify-content: center;
+padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox figure { margin: 0; max-width: min(920px, 100%); text-align: center; }
+.lightbox img {
+max-width: 100%; max-height: calc(100dvh - 9.5rem); width: auto; height: auto;
+border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px; background: #10182c;
+margin: 0 auto;
+}
+.lightbox figcaption {
+color: #e9d9a8; font-size: 0.88rem; letter-spacing: 0.12em; padding-top: 0.8rem;
+}
+.lb-btn {
+position: absolute; appearance: none; cursor: pointer; font-family: inherit;
+background: rgba(10, 16, 29, 0.75); color: #f3ecd7;
+border: 1px solid rgba(233, 217, 168, 0.85); border-radius: 999px;
+min-width: 48px; min-height: 48px; font-size: 1.05rem; line-height: 1;
+display: flex; align-items: center; justify-content: center;
+}
+.lb-btn:hover, .lb-btn:focus { background: #1b2a4a; }
+.lb-close { top: 1rem; right: 1rem; padding: 0 1.1rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; }
+.lb-prev { left: 0.7rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 0.7rem; top: 50%; transform: translateY(-50%); }
+body.lb-lock { overflow: hidden; }
+
+/* ---------- 認定講師 ---------- */
+.instructors { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.inst-sub {
+font-family: "Shippori Mincho B1", serif; font-size: 1.18rem; letter-spacing: 0.1em;
+color: var(--navy); margin: 2.2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line);
+}
+.inst-sub:first-of-type { margin-top: 0; }
+@media (prefers-color-scheme: dark) { .inst-sub { color: var(--gold-bright); } }
+.inst-note { font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 1.2rem; }
+.shi-grid { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .shi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .shi-grid { grid-template-columns: repeat(3, 1fr); } }
+.shi-card {
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+padding: 0.95rem 1.1rem 1rem; box-shadow: var(--shadow);
+}
+.shi-rank { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.25rem; }
+.shi-name { font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; margin: 0; color: var(--navy); }
+@media (prefers-color-scheme: dark) { .shi-name { color: var(--ink); } }
+.shi-romaji { font-size: 0.8rem; color: var(--ink-soft); margin: 0.1rem 0 0; letter-spacing: 0.04em; }
+.shi-pref { font-size: 0.85rem; margin: 0.45rem 0 0; color: var(--ink-soft); }
+.pref-list { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pref-list { grid-template-columns: repeat(2, 1fr); } }
+.pref-block { background: var(--surface); border: 1px solid var(--line); padding: 0.9rem 1.1rem 1rem; }
+.pref-block h4 {
+font-family: "Shippori Mincho B1", serif; font-size: 0.98rem; letter-spacing: 0.1em;
+color: var(--navy); margin: 0 0 0.5rem;
+}
+@media (prefers-color-scheme: dark) { .pref-block h4 { color: var(--gold-bright); } }
+.pref-block p { margin: 0; font-size: 0.92rem; line-height: 2; }
+.rank-mark {
+display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em;
+color: var(--gold); border: 1px solid var(--gold); border-radius: 2px;
+padding: 0 0.35rem; margin-left: 0.3rem; vertical-align: 0.18em; white-space: nowrap;
+}
+
+/* ---------- 本部情報・地図 ---------- */
+.office {
+margin-top: 2.2rem; padding-top: 1.8rem;
+border-top: 1px solid rgba(201, 162, 39, 0.35); text-align: left;
+}
+.office h3 {
+font-family: "Shippori Mincho B1", serif; font-size: 1.15rem; letter-spacing: 0.14em;
+margin: 0 0 1rem; text-align: center; color: #f3ecd7;
+}
+.office-grid { display: grid; gap: 1.2rem; }
+@media (min-width: 720px) { .office-grid { grid-template-columns: 0.9fr 1.1fr; align-items: stretch; } }
+.office-info { font-size: 0.94rem; color: #e6dfc9; }
+.office-info dl { margin: 0; }
+.office-info dt { font-weight: 700; color: var(--gold-bright); font-size: 0.8rem; letter-spacing: 0.18em; margin-top: 0.9rem; }
+.office-info dt:first-child { margin-top: 0; }
+.office-info dd { margin: 0.15rem 0 0; }
+.office-info a { color: var(--gold-bright); font-weight: 700; text-decoration: none; }
+.map-frame { border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px; background: rgba(255, 255, 255, 0.04); min-height: 280px; }
+.map-frame iframe { width: 100%; height: 100%; min-height: 268px; border: 0; display: block; }
+
 /* ---------- お申込み ---------- */
 .contact {
 margin-top: 3.6rem;
@@ -1313,6 +1419,161 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 </div>
 </section>
 
+<!-- ギャラリー -->
+<section class="gallery" id="gallery">
+<div class="sec-head">
+<p class="sec-label">ギ ャ ラ リ ー</p>
+<h2>ギャラリー</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">講座で生まれた作品や、会の活動の様子をご紹介します。写真をタップすると大きく表示されます。</p>
+<div class="gal-group">
+<h3 class="gal-cat">龍体フトマニ ギャラリー</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img01.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat01_thumb01.jpg" alt="龍体フトマニ ギャラリーの写真 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img02.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat01_thumb02.jpg" alt="龍体フトマニ ギャラリーの写真 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img03.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat01_thumb03.jpg" alt="龍体フトマニ ギャラリーの写真 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img04.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat01_thumb04.jpg" alt="龍体フトマニ ギャラリーの写真 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img05.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat01_thumb05.jpg" alt="龍体フトマニ ギャラリーの写真 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img06.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat01_thumb06.jpg" alt="龍体フトマニ ギャラリーの写真 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img07.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat01_thumb07.jpg" alt="龍体フトマニ ギャラリーの写真 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img08.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat01_thumb08.jpg" alt="龍体フトマニ ギャラリーの写真 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img09.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat01_thumb09.jpg" alt="龍体フトマニ ギャラリーの写真 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img10.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat01_thumb10.jpg" alt="龍体フトマニ ギャラリーの写真 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img11.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat01_thumb11.jpg" alt="龍体フトマニ ギャラリーの写真 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img12.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat01_thumb12.jpg" alt="龍体フトマニ ギャラリーの写真 12" loading="lazy" /></button>
+</div>
+</div>
+<div class="gal-group">
+<h3 class="gal-cat">リーベル書 ギャラリー</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img01.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat02_thumb01.jpg" alt="リーベル書 ギャラリーの写真 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img02.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat02_thumb02.jpg" alt="リーベル書 ギャラリーの写真 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img03.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat02_thumb03.jpg" alt="リーベル書 ギャラリーの写真 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img04.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat02_thumb04.jpg" alt="リーベル書 ギャラリーの写真 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img05.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat02_thumb05.jpg" alt="リーベル書 ギャラリーの写真 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img06.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat02_thumb06.jpg" alt="リーベル書 ギャラリーの写真 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img07.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat02_thumb07.jpg" alt="リーベル書 ギャラリーの写真 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img08.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat02_thumb08.jpg" alt="リーベル書 ギャラリーの写真 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img09.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat02_thumb09.jpg" alt="リーベル書 ギャラリーの写真 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img10.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat02_thumb10.jpg" alt="リーベル書 ギャラリーの写真 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img11.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat02_thumb11.jpg" alt="リーベル書 ギャラリーの写真 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img12.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat02_thumb12.jpg" alt="リーベル書 ギャラリーの写真 12" loading="lazy" /></button>
+</div>
+</div>
+<div class="gal-group">
+<h3 class="gal-cat">龍たまの会 ギャラリー</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img01.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat03_thumb01.jpg" alt="龍たまの会 ギャラリーの写真 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img02.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat03_thumb02.jpg" alt="龍たまの会 ギャラリーの写真 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img03.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat03_thumb03.jpg" alt="龍たまの会 ギャラリーの写真 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img04.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat03_thumb04.jpg" alt="龍たまの会 ギャラリーの写真 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img05.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat03_thumb05.jpg" alt="龍たまの会 ギャラリーの写真 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img06.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat03_thumb06.jpg" alt="龍たまの会 ギャラリーの写真 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img07.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat03_thumb07.jpg" alt="龍たまの会 ギャラリーの写真 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img08.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat03_thumb08.jpg" alt="龍たまの会 ギャラリーの写真 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img09.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat03_thumb09.jpg" alt="龍たまの会 ギャラリーの写真 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img10.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat03_thumb10.jpg" alt="龍たまの会 ギャラリーの写真 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img11.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat03_thumb11.jpg" alt="龍たまの会 ギャラリーの写真 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img12.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat03_thumb12.jpg" alt="龍たまの会 ギャラリーの写真 12" loading="lazy" /></button>
+</div>
+</div>
+</section>
+
+<div class="dragon-divider" aria-hidden="true"><span></span><img src="assets/dragon-emblem.webp" alt="" loading="lazy" /><span></span></div>
+
+<!-- 認定講師一覧 -->
+<section class="instructors" id="instructors">
+<div class="sec-head">
+<p class="sec-label">認 定 講 師</p>
+<h2>認定講師一覧</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">全国各地で講座を開いている認定講師の皆さまです。お近くの講師の講座については、本部までお気軽にお問合せください。</p>
+<h3 class="inst-sub">龍体フトマニ書 ― 大龍師・龍師</h3>
+<div class="shi-grid">
+<div class="shi-card"><p class="shi-rank">【大龍師】</p><p class="shi-name">奥住啓祐</p><p class="shi-romaji">Keisuke Okuzumi</p><p class="shi-pref">福岡県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">池内小百合</p><p class="shi-romaji">Sayuri Ikeuchi</p><p class="shi-pref">兵庫県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">渡邉明澄</p><p class="shi-romaji">Myouchou Watanabe</p><p class="shi-pref">大分県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">渡邊美香</p><p class="shi-romaji">Mika Watanabe</p><p class="shi-pref">茨城県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">大澤香里</p><p class="shi-romaji">Kaori Osawa</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">柴田真由美</p><p class="shi-romaji">Mayumi Shibata</p><p class="shi-pref">大分県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">高田桂帆</p><p class="shi-romaji">keihan Takada</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">玄山英子</p><p class="shi-romaji">Eiko Kuroyama</p><p class="shi-pref">大阪府</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">立花亜由美</p><p class="shi-romaji">Ayumi Tachibana</p><p class="shi-pref">大阪府</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">若本郁子</p><p class="shi-romaji">Ikuko Wakamoto</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">津川真由果</p><p class="shi-romaji">Mayuka Tsugawa</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">宮木ますみ</p><p class="shi-romaji">Masumi Miyaki</p><p class="shi-pref">兵庫県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">牧澤朋子</p><p class="shi-romaji">Tomoko Makizawa</p><p class="shi-pref">福井県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">吉田亜貴</p><p class="shi-romaji">Aki Yoshida</p><p class="shi-pref">熊本県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">藤本真由美</p><p class="shi-romaji">Mayumi Fujimoto</p><p class="shi-pref">熊本県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">中ノ瀬啓子</p><p class="shi-romaji">Keiko Nakanose</p><p class="shi-pref">福岡県</p></div>
+<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">田中早織</p><p class="shi-romaji">Saori Tanaka</p><p class="shi-pref">京都府</p></div>
+</div>
+<h3 class="inst-sub">龍体フトマニ書 ― 認定講師（地域別）</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>アメリカ</h4><p>木村牧古</p></div>
+<div class="pref-block"><h4>沖縄県</h4><p>星野洋子</p></div>
+<div class="pref-block"><h4>熊本県</h4><p>清田恵子 / 藤本真由美<span class="rank-mark">龍師</span> / 吉田亜貴<span class="rank-mark">龍師</span></p></div>
+<div class="pref-block"><h4>佐賀県</h4><p>碇浩子 / 天川さと美 / 中原菊恵 / 峯順子</p></div>
+<div class="pref-block"><h4>大分県</h4><p>今川奈緒美 / 柴田真由美<span class="rank-mark">龍師</span> / 田代裕子 / 渡邉明澄<span class="rank-mark">龍師</span> / 髙井千春</p></div>
+<div class="pref-block"><h4>長崎県</h4><p>栗原ひろみ / 澤登舞 / 仲原英 / 林田あゆみ</p></div>
+<div class="pref-block"><h4>福岡県</h4><p>大内田千恵三 / 奥住啓祐<span class="rank-mark">大龍師</span> / 白川さゆり / 髙村清子 / 塚崎ひとみ / 中ノ瀬啓子<span class="rank-mark">龍師</span> / 松田美由紀 / 東原敏江 / 酒見由香 / 池田小由里</p></div>
+<div class="pref-block"><h4>愛媛県</h4><p>市川万里子</p></div>
+<div class="pref-block"><h4>山口県</h4><p>岩崎俊美 / 佐田暁子 / 藤本礼子 / 原田礼子</p></div>
+<div class="pref-block"><h4>広島県</h4><p>浅野裕美 / 荒井弘道 / 伊勢坊雅子 / 小桜恵子 / 大澤香里<span class="rank-mark">龍師</span> / 高田桂帆<span class="rank-mark">龍師</span> / 津川真由果<span class="rank-mark">龍師</span> / 中村景子 / 松田市子 / 三木あかね / 吉村由美子 / 白土亜希子 / 若本郁子<span class="rank-mark">龍師</span> / 山根真有美</p></div>
+<div class="pref-block"><h4>岡山県</h4><p>大森恵子 / 武田美紀 / 難波江梨子 / 出射裕代 / 塩尻千夏</p></div>
+<div class="pref-block"><h4>兵庫県</h4><p>池内小百合<span class="rank-mark">龍師</span> / 長谷川遊子 / 宮木ますみ<span class="rank-mark">龍師</span> / 森田くるみ / 西村亜矢子</p></div>
+<div class="pref-block"><h4>滋賀県</h4><p>中島佳子</p></div>
+<div class="pref-block"><h4>和歌山県</h4><p>森玲子 / 塩路智佳子</p></div>
+<div class="pref-block"><h4>奈良県</h4><p>大北友子</p></div>
+<div class="pref-block"><h4>京都府</h4><p>田中早織<span class="rank-mark">龍師</span> / 藤井智佳子</p></div>
+<div class="pref-block"><h4>大阪府</h4><p>Atrio Luce 瑠羽 / 玄山英子<span class="rank-mark">龍師</span> / 立花亜由美<span class="rank-mark">龍師</span> / 花岡真美 / 松岡美香 / 道尾崇代 / 三原玉美 / 太田祐子</p></div>
+<div class="pref-block"><h4>福井県</h4><p>牧澤朋子<span class="rank-mark">龍師</span></p></div>
+<div class="pref-block"><h4>福島県</h4><p>遠藤栄子</p></div>
+<div class="pref-block"><h4>岐阜県</h4><p>翠渓院 / 山口香菜子</p></div>
+<div class="pref-block"><h4>愛知県</h4><p>麻野間宏衣 / 臼井君江 / 内柴清美 / 小倉有香子 / 尾畑清子 / 川澄明美 / 佐藤晶子 / 樽見加奈 / 平石東 / 藤井友子</p></div>
+<div class="pref-block"><h4>石川県</h4><p>三輪菜穂子</p></div>
+<div class="pref-block"><h4>静岡県</h4><p>加藤麻衣子</p></div>
+<div class="pref-block"><h4>群馬県</h4><p>小林里恵子</p></div>
+<div class="pref-block"><h4>茨城県</h4><p>石塚満子 / 太田ゆう子 / 鴨志田加代子 / 菊池智恵子 / 齋藤雅子 / 佐藤栄子 / 関口美紀 / 實川奈津江 / 戸塚恵美子 / 宮地玉美 / 渡邊美香<span class="rank-mark">龍師</span> / 市毛孝史 / 大津貴子</p></div>
+<div class="pref-block"><h4>神奈川県</h4><p>寺門智子 / 堀川幸子 / 脇田朱巳 / 湯山真理子</p></div>
+<div class="pref-block"><h4>千葉県</h4><p>小野﨑弥生 / 中山陽子</p></div>
+<div class="pref-block"><h4>埼玉県</h4><p>三好美夏</p></div>
+<div class="pref-block"><h4>東京都</h4><p>木村直子 / 久保美香 / 小松七重 / サマンサエミリ / 清水淑子 / 守随好美 / 仙波恵美子</p></div>
+<div class="pref-block"><h4>山形県</h4><p>本間恵里子</p></div>
+<div class="pref-block"><h4>宮城県</h4><p>ちはや真杜華</p></div>
+</div>
+<h3 class="inst-sub">リーベル書 ― 認定講師</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>愛知県</h4><p>尾畑清子 / 臼井君江</p></div>
+<div class="pref-block"><h4>岐阜県</h4><p>木股広珠 / 山口香菜子</p></div>
+<div class="pref-block"><h4>三重県</h4><p>浅香晴美</p></div>
+<div class="pref-block"><h4>兵庫県</h4><p>宮木ますみ</p></div>
+<div class="pref-block"><h4>広島県</h4><p>絹羽伊久美</p></div>
+<div class="pref-block"><h4>福岡県</h4><p>中ノ瀬啓子</p></div>
+</div>
+<h3 class="inst-sub">龍たま ― 認定講師</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>愛媛県</h4><p>市川万里子</p></div>
+<div class="pref-block"><h4>熊本県</h4><p>石黒直子</p></div>
+<div class="pref-block"><h4>佐賀県</h4><p>中原菊恵</p></div>
+<div class="pref-block"><h4>福岡県</h4><p>奥住啓祐 / 中ノ瀬啓子 / 池田小由里</p></div>
+<div class="pref-block"><h4>山口県</h4><p>原田礼子</p></div>
+<div class="pref-block"><h4>兵庫県</h4><p>土生田祐子 / 西村亜矢子 / 宮木ますみ</p></div>
+<div class="pref-block"><h4>大阪府</h4><p>玄山英子 / 立花亜由美</p></div>
+<div class="pref-block"><h4>奈良県</h4><p>大北友子</p></div>
+<div class="pref-block"><h4>滋賀県</h4><p>社納典子</p></div>
+<div class="pref-block"><h4>岐阜県</h4><p>木股広珠</p></div>
+<div class="pref-block"><h4>愛知県</h4><p>臼井君江</p></div>
+<div class="pref-block"><h4>千葉県</h4><p>神谷江身子 / 清水恵子</p></div>
+<div class="pref-block"><h4>東京都</h4><p>奥津千恵子 / 佐藤真紀 / 守随好美 / 山田なな</p></div>
+<div class="pref-block"><h4>宮城県</h4><p>稲辺敦子</p></div>
+<div class="pref-block"><h4>福島県</h4><p>蒼璃里星</p></div>
+</div>
+<p class="inst-note" style="margin-top:1.4rem;">※講師名・地域は、現行サイトの<a href="https://www.ryutai-f.com/instructor/" target="_blank" rel="noopener">認定講師一覧</a>の掲載内容をもとにしています。</p>
+</section>
+
 <!-- お申込み・お問合せ -->
 <div class="contact" id="contact">
 <div class="contact-inner">
@@ -1333,6 +1594,24 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <a class="btn btn-instagram" href="https://www.instagram.com/ryutaifutomani" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>Instagramを見る</a>
 <a class="btn btn-line" href="https://lin.ee/96I5RIv" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.34 8.03.32.07.77.21.88.49.09.22.06.57.03.8l-.13.79c-.04.24-.19.94.83.51 1.02-.43 5.5-3.24 7.5-5.54C21.36 14.6 22 12.93 22 11.13 22 6.64 17.52 3 12 3Z"/></svg>公式LINEで友だち追加</a>
 <a class="btn btn-ghost" href="https://ryutaif.base.shop/" target="_blank" rel="noopener">オンラインショップ</a>
+</div>
+</div>
+<div class="office" id="office">
+<h3>本部情報</h3>
+<div class="office-grid">
+<div class="office-info">
+<dl>
+<dt>所在地</dt>
+<dd>〒460-0012<br />名古屋市中区千代田2-10-23</dd>
+<dt>メール</dt>
+<dd><a href="mailto:ryu.y@ymail.ne.jp">ryu.y@ymail.ne.jp</a></dd>
+<dt>電話</dt>
+<dd><a href="tel:08036337885">080-3633-7885</a></dd>
+</dl>
+</div>
+<div class="map-frame">
+<iframe src="https://maps.google.com/maps?q=名古屋市中区千代田2-10-23&amp;z=16&amp;output=embed" title="龍体フトマニ書の会 本部の地図（〒460-0012 名古屋市中区千代田2-10-23）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
 </div>
 </div>
 </div>
@@ -1625,6 +1904,70 @@ video.muted = true;
 btn.setAttribute("aria-pressed", "false");
 if (label) label.textContent = "音ありで見る（和太鼓と篠笛の音楽）";
 }
+});
+})();
+</script>
+
+<!-- ギャラリー拡大表示 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ギャラリー写真の拡大表示">
+<figure>
+<img id="lbImg" alt="" />
+<figcaption id="lbCap"></figcaption>
+</figure>
+<button class="lb-btn lb-close" id="lbClose" type="button">閉じる ✕</button>
+<button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="前の写真">‹</button>
+<button class="lb-btn lb-next" id="lbNext" type="button" aria-label="次の写真">›</button>
+</div>
+<script>
+(function () {
+var items = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+var lb = document.getElementById("lightbox");
+var img = document.getElementById("lbImg");
+var cap = document.getElementById("lbCap");
+var closeBtn = document.getElementById("lbClose");
+var prevBtn = document.getElementById("lbPrev");
+var nextBtn = document.getElementById("lbNext");
+if (!items.length || !lb || !img) return;
+var current = 0;
+var lastFocus = null;
+function captionFor(i) {
+var cat = items[i].getAttribute("data-cat") || "ギャラリー";
+var siblings = items.filter(function (el) { return el.getAttribute("data-cat") === cat; });
+var n = siblings.indexOf(items[i]) + 1;
+return cat + "（" + n + " / " + siblings.length + "）";
+}
+function show(i) {
+current = (i + items.length) % items.length;
+var full = items[current].getAttribute("data-full");
+img.src = full;
+img.alt = items[current].getAttribute("aria-label") || "";
+cap.textContent = captionFor(current);
+}
+function openLb(i, el) {
+lastFocus = el || document.activeElement;
+show(i);
+lb.classList.add("open");
+document.body.classList.add("lb-lock");
+closeBtn.focus();
+}
+function closeLb() {
+lb.classList.remove("open");
+document.body.classList.remove("lb-lock");
+img.removeAttribute("src");
+if (lastFocus && typeof lastFocus.focus === "function") { lastFocus.focus(); }
+}
+items.forEach(function (el, i) {
+el.addEventListener("click", function () { openLb(i, el); });
+});
+closeBtn.addEventListener("click", closeLb);
+prevBtn.addEventListener("click", function () { show(current - 1); });
+nextBtn.addEventListener("click", function () { show(current + 1); });
+lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", function (e) {
+if (!lb.classList.contains("open")) return;
+if (e.key === "Escape") closeLb();
+else if (e.key === "ArrowLeft") show(current - 1);
+else if (e.key === "ArrowRight") show(current + 1);
 });
 })();
 </script>
