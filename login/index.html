@@ -243,6 +243,24 @@
   .welcome .again{
     margin-top:20px;
   }
+  .welcome .welcome-sub{
+    margin-top:18px; font-size:13.5px; line-height:1.9; color:var(--ecru-dim);
+  }
+  .line-btn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; margin-top:22px;
+    min-height:56px; padding:15px 16px;
+    border:1px solid #a8842f; border-radius:2px;
+    background:linear-gradient(180deg, #eed488 0%, #d9b453 38%, #b98f2e 100%);
+    color:var(--ink-on-gold);
+    font-family:inherit; font-weight:800;
+    font-size:16.5px; letter-spacing:.14em; text-indent:.14em;
+    text-decoration:none; text-align:center;
+    box-shadow:0 12px 28px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55), 0 0 22px rgba(201,164,74,.22);
+    transition:filter .2s, transform .15s;
+  }
+  .line-btn:hover{filter:brightness(1.07)}
+  .line-btn:active{transform:translateY(1px)}
 
   footer{
     margin-top:auto; padding-top:34px; text-align:center; width:100%;
@@ -359,7 +377,9 @@
       <div class="welcome" id="welcomeView" aria-live="polite">
         <div class="seal" aria-hidden="true"><span>龍</span></div>
         <h2>ようこそ、<br>ドラゴンマイスターの世界へ。</h2>
-        <p>門は開かれました。<br>メンバーページは準備中です。<br>公開まで、どうぞ楽しみにお待ちください。</p>
+        <p>認証ありがとうございます。<br>ドラゴンマイスターのグループLINEへご案内します。<br>下のボタンからご参加ください。</p>
+        <a class="line-btn" href="https://line.me/ti/g/UDSG3nZrGe" target="_blank" rel="noopener noreferrer">グループLINEに参加する</a>
+        <p class="welcome-sub">メンバーページは準備中です。<br>公開まで、どうぞ楽しみにお待ちください。</p>
         <button type="button" class="text-link again" id="backToLogin">ログイン画面に戻る</button>
       </div>
 
@@ -430,6 +450,12 @@
     if (!id || !pass) {
       msg.textContent = 'ログインIDとパスワードを入力してください。';
       (!id ? idInput : pw).focus();
+      return;
+    }
+    if (pass !== 'DRAGON2026122') {
+      msg.textContent = 'パスワードが違います。もう一度お試しください。';
+      pw.focus();
+      pw.select();
       return;
     }
     msg.textContent = '';
