@@ -236,9 +236,19 @@ border-radius: 3px; font-size: 0.95rem;
 .pillars-grid { display: grid; gap: 0.9rem;}
 @media (min-width: 760px) {.pillars-grid { grid-template-columns: repeat(3, 1fr);}}
 .pillar {
+display: block; text-decoration: none; color: inherit;
 background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
 padding: 0; overflow: hidden; box-shadow: var(--shadow);
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+.pillar:hover, .pillar:focus { border-color: var(--gold-bright); box-shadow: 0 14px 34px rgba(27, 42, 74, 0.16);}
+.pillar:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+.pillar p.pillar-go {
+margin: 0.75rem 0 0; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em;
+color: var(--gold); display: flex; align-items: center; gap: 0.4rem;
+}
+.pillar-go .pillar-arrow { transition: transform 0.2s ease;}
+.pillar:hover .pillar-arrow, .pillar:focus .pillar-arrow { transform: translateX(4px);}
 .pillar-photo { margin: 0; background: var(--bg-soft);}
 .pillar-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover;}
 .pillar-body { padding: 1rem 1.3rem 1.15rem;}
@@ -731,30 +741,33 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <!-- 3つの講座 -->
 <div class="pillars">
 <div class="pillars-grid">
-<div class="pillar">
+<a class="pillar" href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ書 講座 ― 講座一覧の「基本の講座」を開く">
 <figure class="pillar-photo"><img src="assets/main-futomani.jpg" alt="龍体フトマニ書の会の作品 ― 千の龍文字に囲まれたフトマニ図" loading="lazy" /></figure>
 <div class="pillar-body">
 <div class="pillar-logo"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ" loading="lazy" /></div>
 <h3>龍体フトマニ書 講座</h3>
 <p>古代の神聖文字「龍体文字」でフトマニ図を描く、会の中心となる講座です。</p>
+<p class="pillar-go">タップで講座一覧へ<span class="pillar-arrow" aria-hidden="true">→</span></p>
 </div>
-</div>
-<div class="pillar">
+</a>
+<a class="pillar" href="#courses" data-goto-tab="libell" aria-label="リーベル書 講座 ― 講座一覧の「リーベル書」を開く">
 <figure class="pillar-photo"><img src="assets/libell-work.jpg" alt="リーベル書の作品 ― 朱の麻布に描かれた書アート" loading="lazy" /></figure>
 <div class="pillar-body">
 <div class="pillar-logo"><img src="assets/libell-logo.png" alt="リーベル書作会 ロゴ" loading="lazy" /></div>
 <h3>リーベル書 講座</h3>
 <p>決まりにとらわれず、自由に描く書のアート。心のままに表現する時間です。</p>
+<p class="pillar-go">タップで講座一覧へ<span class="pillar-arrow" aria-hidden="true">→</span></p>
 </div>
-</div>
-<div class="pillar">
+</a>
+<a class="pillar" href="#courses" data-goto-tab="ryutama" aria-label="龍たま 講座 ― 講座一覧の「龍たま講座」を開く">
 <figure class="pillar-photo"><img src="assets/ryutama-photo1.jpg" alt="木箱に入った龍たま ― 龍たまの会の作品" loading="lazy" /></figure>
 <div class="pillar-body">
 <div class="pillar-logo"><img src="assets/ryutama-logo.png" alt="龍たまの会 ロゴ" loading="lazy" /></div>
 <h3>龍たま 講座</h3>
 <p>龍のエネルギーを詰め込んだ「龍たま」を作る講座と、セラピスト養成講座です。</p>
+<p class="pillar-go">タップで講座一覧へ<span class="pillar-arrow" aria-hidden="true">→</span></p>
 </div>
-</div>
+</a>
 </div>
 </div>
 
@@ -1908,6 +1921,14 @@ btns.forEach(function (b) { b.setAttribute("aria-selected", "false");});
 btn.setAttribute("aria-selected", "true");
 panels.forEach(function (p) { p.classList.remove("active");});
 document.getElementById("panel-" + btn.getAttribute("data-tab")).classList.add("active");
+});
+});
+
+/* 3つの会の紹介カード：タップで対応するタブに切り替え、講座一覧へ移動する */
+document.querySelectorAll("[data-goto-tab]").forEach(function (link) {
+link.addEventListener("click", function () {
+var target = document.querySelector('.tab-btn[data-tab="' + link.getAttribute("data-goto-tab") + '"]');
+if (target) target.click();
 });
 });
 
