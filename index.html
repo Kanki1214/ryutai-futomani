@@ -519,6 +519,10 @@ color: var(--navy); margin: 2.2rem 0 1rem; padding-bottom: 0.5rem; border-bottom
 background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
 padding: 0.95rem 1.1rem 1rem; box-shadow: var(--shadow);
 }
+.shi-photo {
+width: 92px; height: 92px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+border: 2px solid var(--gold); background: var(--surface); display: block; margin: 0 0 0.65rem;
+}
 .shi-rank { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.25rem; }
 .shi-name { font-family: "Shippori Mincho B1", serif; font-size: 1.12rem; margin: 0; color: var(--navy); }
 @media (prefers-color-scheme: dark) { .shi-name { color: var(--ink); } }
@@ -1492,23 +1496,23 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <p class="sec-desc">全国各地で講座を開いている認定講師の皆さまです。お近くの講師の講座については、本部までお気軽にお問合せください。</p>
 <h3 class="inst-sub">龍体フトマニ書 ― 大龍師・龍師</h3>
 <div class="shi-grid">
-<div class="shi-card"><p class="shi-rank">【大龍師】</p><p class="shi-name">奥住啓祐</p><p class="shi-romaji">Keisuke Okuzumi</p><p class="shi-pref">福岡県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">池内小百合</p><p class="shi-romaji">Sayuri Ikeuchi</p><p class="shi-pref">兵庫県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">渡邉明澄</p><p class="shi-romaji">Myouchou Watanabe</p><p class="shi-pref">大分県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">渡邊美香</p><p class="shi-romaji">Mika Watanabe</p><p class="shi-pref">茨城県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">大澤香里</p><p class="shi-romaji">Kaori Osawa</p><p class="shi-pref">広島県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">柴田真由美</p><p class="shi-romaji">Mayumi Shibata</p><p class="shi-pref">大分県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">高田桂帆</p><p class="shi-romaji">keihan Takada</p><p class="shi-pref">広島県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">玄山英子</p><p class="shi-romaji">Eiko Kuroyama</p><p class="shi-pref">大阪府</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">立花亜由美</p><p class="shi-romaji">Ayumi Tachibana</p><p class="shi-pref">大阪府</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">若本郁子</p><p class="shi-romaji">Ikuko Wakamoto</p><p class="shi-pref">広島県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">津川真由果</p><p class="shi-romaji">Mayuka Tsugawa</p><p class="shi-pref">広島県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">宮木ますみ</p><p class="shi-romaji">Masumi Miyaki</p><p class="shi-pref">兵庫県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">牧澤朋子</p><p class="shi-romaji">Tomoko Makizawa</p><p class="shi-pref">福井県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">吉田亜貴</p><p class="shi-romaji">Aki Yoshida</p><p class="shi-pref">熊本県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">藤本真由美</p><p class="shi-romaji">Mayumi Fujimoto</p><p class="shi-pref">熊本県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">中ノ瀬啓子</p><p class="shi-romaji">Keiko Nakanose</p><p class="shi-pref">福岡県</p></div>
-<div class="shi-card"><p class="shi-rank">【龍師】</p><p class="shi-name">田中早織</p><p class="shi-romaji">Saori Tanaka</p><p class="shi-pref">京都府</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/okuzumi.jpg" alt="奥住啓祐 講師の顔写真" loading="lazy" /><p class="shi-rank">【大龍師】</p><p class="shi-name">奥住啓祐</p><p class="shi-romaji">Keisuke Okuzumi</p><p class="shi-pref">福岡県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/ikeuchi.jpg" alt="池内小百合 講師の顔写真" loading="lazy" style="object-position:66% 18%" /><p class="shi-rank">【龍師】</p><p class="shi-name">池内小百合</p><p class="shi-romaji">Sayuri Ikeuchi</p><p class="shi-pref">兵庫県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/watanabe-myouchou.jpg" alt="渡邉明澄 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">渡邉明澄</p><p class="shi-romaji">Myouchou Watanabe</p><p class="shi-pref">大分県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/watanabe-mika.jpg" alt="渡邊美香 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">渡邊美香</p><p class="shi-romaji">Mika Watanabe</p><p class="shi-pref">茨城県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/osawa.jpg" alt="大澤香里 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">大澤香里</p><p class="shi-romaji">Kaori Osawa</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/shibata.jpg" alt="柴田真由美 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">柴田真由美</p><p class="shi-romaji">Mayumi Shibata</p><p class="shi-pref">大分県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/takada.jpg" alt="高田桂帆 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">高田桂帆</p><p class="shi-romaji">keihan Takada</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/kuroyama.jpg" alt="玄山英子 講師の顔写真" loading="lazy" style="object-position:68% 22%" /><p class="shi-rank">【龍師】</p><p class="shi-name">玄山英子</p><p class="shi-romaji">Eiko Kuroyama</p><p class="shi-pref">大阪府</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tachibana.jpg" alt="立花亜由美 講師の顔写真" loading="lazy" style="object-position:63% 18%" /><p class="shi-rank">【龍師】</p><p class="shi-name">立花亜由美</p><p class="shi-romaji">Ayumi Tachibana</p><p class="shi-pref">大阪府</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/wakamoto.jpg" alt="若本郁子 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">若本郁子</p><p class="shi-romaji">Ikuko Wakamoto</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tsugawa.jpg" alt="津川真由果 講師の顔写真" loading="lazy" style="object-position:79% 18%" /><p class="shi-rank">【龍師】</p><p class="shi-name">津川真由果</p><p class="shi-romaji">Mayuka Tsugawa</p><p class="shi-pref">広島県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/miyaki.jpg" alt="宮木ますみ 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">宮木ますみ</p><p class="shi-romaji">Masumi Miyaki</p><p class="shi-pref">兵庫県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/makizawa.jpg" alt="牧澤朋子 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">牧澤朋子</p><p class="shi-romaji">Tomoko Makizawa</p><p class="shi-pref">福井県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/yoshida.jpg" alt="吉田亜貴 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">吉田亜貴</p><p class="shi-romaji">Aki Yoshida</p><p class="shi-pref">熊本県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/fujimoto.jpg" alt="藤本真由美 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">藤本真由美</p><p class="shi-romaji">Mayumi Fujimoto</p><p class="shi-pref">熊本県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/nakanose.jpg" alt="中ノ瀬啓子 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">中ノ瀬啓子</p><p class="shi-romaji">Keiko Nakanose</p><p class="shi-pref">福岡県</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tanaka.jpg" alt="田中早織 講師の顔写真" loading="lazy" /><p class="shi-rank">【龍師】</p><p class="shi-name">田中早織</p><p class="shi-romaji">Saori Tanaka</p><p class="shi-pref">京都府</p></div>
 </div>
 <h3 class="inst-sub">龍体フトマニ書 ― 認定講師（地域別）</h3>
 <div class="pref-list">
@@ -1571,7 +1575,7 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <div class="pref-block"><h4>宮城県</h4><p>稲辺敦子</p></div>
 <div class="pref-block"><h4>福島県</h4><p>蒼璃里星</p></div>
 </div>
-<p class="inst-note" style="margin-top:1.4rem;">※講師名・地域は、現行サイトの<a href="https://www.ryutai-f.com/instructor/" target="_blank" rel="noopener">認定講師一覧</a>の掲載内容をもとにしています。</p>
+<p class="inst-note" style="margin-top:1.4rem;">※講師名・地域・顔写真は、現行サイトの<a href="https://www.ryutai-f.com/instructor/" target="_blank" rel="noopener">認定講師一覧</a>の掲載内容をもとにしています。</p>
 </section>
 
 <!-- お申込み・お問合せ -->
