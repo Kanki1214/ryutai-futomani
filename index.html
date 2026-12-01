@@ -265,8 +265,13 @@ margin: 0; letter-spacing: 0.1em; color: var(--navy);
 
 /* ---------- タブ ---------- */
 .tabs {
-display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
-margin-bottom: 2rem;
+display: grid; gap: 0.5rem; grid-template-columns: repeat(2, 1fr);
+max-width: 640px; margin: 0 auto 2rem;
+}
+@media (min-width: 620px) {.tabs { grid-template-columns: repeat(3, 1fr); max-width: 880px;}}
+@media (max-width: 619px) {
+.tabs .tab-btn:last-child { grid-column: 1 / -1;}
+.tab-btn { font-size: 0.85rem; padding: 0.55rem 0.4rem; letter-spacing: 0.02em;}
 }
 .tab-btn {
 font-family: inherit; cursor: pointer;
@@ -835,7 +840,10 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <button class="tab-btn" role="tab" aria-selected="true" data-tab="basic">基本の講座</button>
 <button class="tab-btn" role="tab" aria-selected="false" data-tab="small">小サイズで気軽に体験</button>
 <button class="tab-btn" role="tab" aria-selected="false" data-tab="design">デザイン講座</button>
-<button class="tab-btn" role="tab" aria-selected="false" data-tab="special">マンダラ・特別講座</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="special">特別・マンダラ講座</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="libell">リーベル書</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="senshoku">染色体験</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="nintei">認定講師講座</button>
 <button class="tab-btn" role="tab" aria-selected="false" data-tab="ryutama">龍たま講座</button>
 <button class="tab-btn" role="tab" aria-selected="false" data-tab="card">八大龍王カード</button>
 </div>
@@ -1321,6 +1329,147 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 </div>
 </div>
 
+<!-- リーベル書 -->
+<div class="tab-panel" id="panel-libell" role="tabpanel">
+<p class="cat-note">自由に描く書アート「リーベル書」の講座です。書作講座と特別講座、リーベル書作会への入会をご案内します。</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="assets/courses/libell-sakukoza.jpg" alt="リーベル書作講座 ― 朱の麻布に大きく書いた書アート作品" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">リーベル講座</span>
+<h3>リーベル書作講座</h3></div>
+<div class="story">
+<p>みなさんは麻布に描いた経験はありますか？リーベル書作講座では半紙で練習した後、A4サイズの麻布に書作します。もちろん文字も書き方も自由。自分だけの世界で唯一の作品が誕生します。講師の派遣も致します（交通費別途）。またクリエイターコースもありますのでお気軽にお問い合わせ下さい。</p>
+</div>
+<div class="price single">
+<p><span class="kind">講座代金（材料費込み）</span><span class="amount big">6,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-kai.jpg" alt="リーベル書作会 ― 朱の布に自由に描いた作品" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">リーベル書作会</span>
+<h3>リーベル書作会入会について</h3></div>
+<div class="story">
+<p>【書をもっと自由に楽しく】をモットーに既存の書にとらわれず心の赴くままに表現しませんか？手染め麻布をはじめ綿生地や和紙に様々な道具を使って描く。唯一のルールは「こころのままに」。</p>
+</div>
+<dl class="spec">
+<div><dt>入会の条件①：</dt><dd>当会クリエイターの講座を5回以上受講する</dd></div>
+<div><dt>入会の条件②：</dt><dd>代表作（写真）を本部に送る</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">入会金</span><span class="amount big">10,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-takarazukushi.jpg" alt="宝尽くし ― 宝珠の中に宝文字を描いた作品" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">リーベル特別講座</span>
+<h3>宝尽くし</h3></div>
+<div class="story">
+<p>縁起の良い「宝珠」の中に金で宝文字を描き、その上から“自分の宝”を自由に表現します。</p>
+</div>
+<dl class="spec">
+<div><dt>麻布サイズ：</dt><dd>29×29</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">純金泥</span><span class="amount">12,000<small>円</small></span></p>
+<p><span class="kind">パール金</span><span class="amount">9,500<small>円</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 染色体験 -->
+<div class="tab-panel" id="panel-senshoku" role="tabpanel">
+<p class="cat-note">染色家・大坪與七郎の直接指導で、麻布タペストリーを染め上げる体験講座です。</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="assets/courses/libell-senshoku.jpg" alt="リーベル染色体験講座 ― 大坪旗店の工房での染色体験の様子" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">染色体験講座</span>
+<h3>リーベル染色体験講座</h3></div>
+<div class="story">
+<p>名古屋、大坪旗店の工房での麻布タペストリー染色体験講座です。染色家・大坪與七郎の直接指導になります。</p>
+</div>
+<dl class="spec">
+<div><dt>工程①：</dt><dd>アトリエにて伊勢型紙に型を彫る（2時間）</dd></div>
+<div><dt>工程②：</dt><dd>大坪旗店で糊置き〜色作り〜染色（2時間）</dd></div>
+<div><dt>工程③：</dt><dd>後日43㎝×90㎝のタペストリーに仕立てて送ります</dd></div>
+<div><dt>受付：</dt><dd>3名から受け付けます</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">講座代金</span><span class="amount big">12,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 認定講師講座 -->
+<div class="tab-panel" id="panel-nintei" role="tabpanel">
+<p class="cat-note">講師・セラピストとして認定を受けるための講座です。龍体フトマニ書の講師を目指す方は千龍図を制作します。龍たまセラピスト講座は、受講後にセラピスト認定証が授けられます。</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1854-1024x801.jpeg" alt="龍体フトマニ千龍図" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">認定講師講座</span>
+<h3>龍体フトマニ千龍図</h3></div>
+<dl class="spec">
+<div><dt>フトマニ直径：</dt><dd>10㎝</dd></div>
+<div><dt>麻布サイズ：</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">フトマニの周りに1,000書体の龍文字を描きます。講師を目指す方はこちらを制作してください。</p>
+<div class="price">
+<p><span class="kind">純金</span><span class="amount">93,000<small>円</small></span></p>
+<p><span class="kind">パール金</span><span class="amount">57,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_8599-1024x793.jpeg" alt="龍たまセラピスト講座" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">認定講師講座</span>
+<h3>龍たまセラピスト講座</h3></div>
+<div class="story">
+<p>48の龍体文字、龍水晶、コイルなどを16個の龍たまに入れ込み、専用のセッションシートに基づいて龍のメッセージを伝えます。龍たま制作からセッション方法まで専任講師が指導します。受講後はセラピスト認定証を授けます。</p>
+</div>
+<dl class="spec">
+<div><dt>講座時間：</dt><dd>4〜5時間</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">講座代金</span><span class="amount big">88,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-kai.jpg" alt="リーベル書作会 ― 朱の布に自由に描いた作品" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">認定講師講座</span>
+<h3>リーベル書作会入会について</h3></div>
+<div class="story">
+<p>【書をもっと自由に楽しく】をモットーに既存の書にとらわれず心の赴くままに表現しませんか？手染め麻布をはじめ綿生地や和紙に様々な道具を使って描く。唯一のルールは「こころのままに」。</p>
+</div>
+<dl class="spec">
+<div><dt>入会の条件①：</dt><dd>当会クリエイターの講座を5回以上受講する</dd></div>
+<div><dt>入会の条件②：</dt><dd>代表作（写真）を本部に送る</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">入会金</span><span class="amount big">10,000<small>円</small></span></p>
+</div>
+</div>
+</article>
+</div>
+<p style="text-align:center; margin-top:1.6rem;"><a class="btn btn-gold" href="#instructors">認定講師一覧を見る</a></p>
+</div>
+
 <!-- 龍たま講座 -->
 <div class="tab-panel" id="panel-ryutama" role="tabpanel">
 <p class="cat-note">龍のエネルギーとつながる「龍たま」の講座です。制作講座と、セラピストを目指す養成講座があります。</p>
@@ -1673,6 +1822,14 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <optgroup label="マンダラ・特別講座">
 <option>龍体文字の太陽マンダラ</option>
 <option>龍体フトマニ千宝図</option>
+</optgroup>
+<optgroup label="リーベル書">
+<option>リーベル書作講座</option>
+<option>リーベル書作会入会について</option>
+<option>宝尽くし</option>
+</optgroup>
+<optgroup label="染色体験">
+<option>リーベル染色体験講座</option>
 </optgroup>
 <optgroup label="龍たま講座">
 <option>ホワイトエネルギー入り龍たま制作講座</option>
