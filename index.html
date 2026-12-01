@@ -119,11 +119,29 @@ background: rgba(255, 255, 255, 0.04);
 .hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 4.6;}
 
 /* ---------- メイン映像（千龍図から龍が飛び出す動画） ---------- */
-.hero-logos { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 1.1rem;}
-.kai-logo { display: inline-block; line-height: 0; background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px 9px; transition: opacity 0.2s ease, box-shadow 0.2s ease;}
-.kai-logo:hover, .kai-logo:focus { opacity: 0.88; box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.55);}
-.kai-logo:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
-.kai-logo img { width: 50px; height: auto;}
+.hero-logo-band {
+display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem;
+margin-bottom: 2rem;
+}
+@media (min-width: 820px) {
+.hero-logo-band { grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 2.4rem;}
+}
+.hero-logo-item {
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem;
+background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.65);
+padding: 0.75rem 0.6rem 0.6rem; text-decoration: none;
+box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.hero-logo-item:hover, .hero-logo-item:focus { transform: translateY(-2px); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.6), 0 12px 26px rgba(0, 0, 0, 0.28);}
+.hero-logo-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+.hero-logo-item .logo-img { height: 54px; display: flex; align-items: center; justify-content: center;}
+.hero-logo-item .logo-img img { max-height: 54px; width: auto; max-width: 100%;}
+.hero-logo-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #1b2a4a; white-space: nowrap; line-height: 1.4;}
+@media (max-width: 380px) {
+.hero-logo-name { font-size: 0.62rem; letter-spacing: 0.04em;}
+.hero-logo-item { padding: 0.65rem 0.4rem 0.55rem;}
+}
 .hero-movie {
 margin: 0;
 border: 1px solid rgba(201, 162, 39, 0.6);
@@ -799,11 +817,26 @@ footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
 <!-- ヒーロー -->
 <header class="hero">
 <div class="hero-inner">
+<div class="hero-logo-band" aria-label="会と関連ブランドのロゴ ― タップで各講座と公式LINEへ">
+<a class="hero-logo-item" href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ書の会 ロゴ ― 講座一覧の「基本の講座」へ">
+<span class="logo-img"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ（龍の筆文字・RYUTAI FUTOMANI）" /></span>
+<span class="hero-logo-name">龍体フトマニ書の会</span>
+</a>
+<a class="hero-logo-item" href="#courses" data-goto-tab="libell" aria-label="リーベル書作会 ロゴ ― 講座一覧の「リーベル書」へ">
+<span class="logo-img"><img src="assets/libell-logo.png" alt="リーベル書作会 ロゴ" /></span>
+<span class="hero-logo-name">リーベル書作会</span>
+</a>
+<a class="hero-logo-item" href="#courses" data-goto-tab="ryutama" aria-label="龍たまの会 ロゴ ― 講座一覧の「龍たま講座」へ">
+<span class="logo-img"><img src="assets/ryutama-logo.png" alt="龍たまの会 ロゴ" /></span>
+<span class="hero-logo-name">龍たまの会</span>
+</a>
+<a class="hero-logo-item" href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く">
+<span class="logo-img"><img src="assets/dragon-square-logo-trim.jpg" alt="DRAGON SQUARE ロゴ" /></span>
+<span class="hero-logo-name">DRAGON SQUARE</span>
+</a>
+</div>
 <div class="hero-grid">
 <div>
-<div class="hero-logos">
-<a class="kai-logo" href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ書の会 ロゴ ― 講座一覧の「基本の講座」へ"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ（龍の筆文字・RYUTAI FUTOMANI）" /></a>
-</div>
 <p class="kai-name">龍体フトマニ書の会</p>
 <h1>神聖な文字にふれる、<br class="pc-br" />静かな創作の時間</h1>
 <p class="hero-sub">― 講座のご案内 ―</p>
