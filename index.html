@@ -833,6 +833,54 @@ footer a { color: var(--gold);}
 footer .f-sns { margin: 0.9rem 0 0.6rem; font-size: 0.85rem;}
 footer .f-sns a { font-weight: 700; text-decoration: none; margin: 0 0.7rem; white-space: nowrap;}
 footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
+
+/* ---------- トップへ戻る龍ボタン（画面右下に常駐） ---------- */
+.top-dragon {
+position: fixed;
+right: 14px; right: max(14px, env(safe-area-inset-right));
+bottom: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
+z-index: 800;
+display: flex; flex-direction: column; align-items: center; gap: 5px;
+appearance: none; background: none; border: none; padding: 0; margin: 0;
+cursor: pointer; font-family: inherit;
+opacity: 0.42;
+transition: opacity 0.35s ease, transform 0.25s ease, visibility 0.35s ease;
+-webkit-tap-highlight-color: transparent;
+}
+.top-dragon.is-visible { opacity: 1; }
+.top-dragon:hover { transform: translateY(-2px); }
+.top-dragon:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 999px; }
+.top-dragon-img {
+display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+border: 2px solid var(--gold-bright);
+background: #f6f1e0;
+box-shadow: 0 8px 22px rgba(18, 30, 56, 0.35);
+}
+.top-dragon-img img { width: 100%; height: 100%; object-fit: cover; object-position: 14% 42%; }
+.top-dragon-label {
+display: inline-flex; align-items: center; gap: 0.3em;
+background: var(--navy-deep); color: #f3ecd7;
+border: 1px solid rgba(201, 162, 39, 0.85);
+border-radius: 999px; padding: 0.16rem 0.6rem;
+font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.5;
+box-shadow: 0 6px 16px rgba(18, 30, 56, 0.3);
+white-space: nowrap;
+}
+.top-dragon-label .td-arrow { color: var(--gold-bright); font-size: 0.58rem; }
+/* 龍の動画劇場・ギャラリー拡大の表示中は隠して誤タップを防ぐ
+   （オープニングは全画面オーバーレイ自体がボタンを覆うため、連動非表示はしない） */
+body.theater-lock .top-dragon,
+body.lb-lock .top-dragon {
+opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px);
+}
+@media (min-width: 820px) {
+.top-dragon { right: 22px; bottom: 22px; }
+.top-dragon-img { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.top-dragon { transition: opacity 0.15s ease, visibility 0.15s ease; }
+.top-dragon:hover { transform: none; }
+}
 </style>
 </head>
 <body>
@@ -2572,6 +2620,29 @@ lotus.addEventListener("keydown", function (e) {
 if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onLotus(); }
 });
 }
+})();
+</script>
+
+<!-- トップへ戻る龍ボタン（常駐）：龍をタップするとページの一番上へ戻ります -->
+<button class="top-dragon" id="topDragon" type="button" aria-label="トップページの一番上へ戻る">
+<span class="top-dragon-img" aria-hidden="true"><img src="assets/dragon-banner.webp" alt="" /></span>
+<span class="top-dragon-label"><span class="td-arrow" aria-hidden="true">▲</span>トップへ戻る</span>
+</button>
+<script>
+(function () {
+var btn = document.getElementById("topDragon");
+if (!btn) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll() {
+/* 最上部では控えめに、少しスクロールしたらはっきり表示する */
+if (window.scrollY > 260) { btn.classList.add("is-visible"); }
+else { btn.classList.remove("is-visible"); }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+btn.addEventListener("click", function () {
+window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
 })();
 </script>
 </body>
