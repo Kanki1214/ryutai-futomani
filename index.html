@@ -983,11 +983,51 @@ font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em;
 background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
 box-shadow: var(--shadow); padding: 1.9rem 1.2rem 2rem;
 }
-.numbers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 0.8rem; }
-@media (min-width: 760px) { .numbers-grid { grid-template-columns: repeat(4, 1fr); } }
+.numbers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+@media (min-width: 760px) { .numbers-grid { grid-template-columns: repeat(4, 1fr); gap: 1rem; } }
 .num-item { text-align: center; padding: 0 0.4rem; }
-.num-item + .num-item { border-left: 1px solid var(--line); }
-@media (max-width: 759px) { .num-item:nth-child(odd) { border-left: none; } }
+a.num-item {
+display: flex; flex-direction: column; align-items: center;
+text-decoration: none; color: inherit;
+padding: 1rem 0.6rem 0.85rem;
+border: 1px solid var(--line);
+border-top: 3px solid var(--gold);
+background: var(--surface);
+box-shadow: 0 4px 14px rgba(27,42,74,0.06);
+transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+-webkit-tap-highlight-color: transparent;
+}
+a.num-item:hover, a.num-item:focus {
+border-color: var(--gold-bright);
+border-top-color: var(--gold-bright);
+box-shadow: 0 0 0 1px rgba(201,162,39,0.35), 0 12px 26px rgba(27,42,74,0.14);
+transform: translateY(-2px);
+background: #fffef8;
+}
+@media (prefers-color-scheme: dark) {
+a.num-item:hover, a.num-item:focus { background: #1f2a44; }
+}
+a.num-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+a.num-item:active { transform: translateY(0); }
+.num-go {
+display: inline-flex; align-items: center; gap: 0.3em;
+margin-top: 0.65rem;
+font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+color: var(--gold);
+border: 1px solid rgba(163,127,34,0.45);
+border-radius: 999px;
+padding: 0.22rem 0.65rem 0.22rem 0.75rem;
+line-height: 1.5;
+white-space: nowrap;
+}
+.num-go .num-go-arrow { transition: transform 0.2s ease; font-size: 0.85em; }
+a.num-item:hover .num-go, a.num-item:focus .num-go { background: var(--navy); border-color: var(--navy); color: #f0e6c8; }
+a.num-item:hover .num-go-arrow, a.num-item:focus .num-go-arrow { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+a.num-item { transition: none; }
+a.num-item:hover { transform: none; }
+.num-go .num-go-arrow { transition: none; }
+}
 .num-value {
 font-family: "Shippori Mincho B1", serif; font-weight: 800;
 font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.15;
@@ -1257,26 +1297,30 @@ font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5
 </div>
 <div class="numbers-band">
 <div class="numbers-grid">
-<div class="num-item">
+<a class="num-item" href="#courses" aria-label="講座一覧へ移動：講座の数 35講座">
 <p class="num-value"><span class="count-up" data-target="35">0</span><span class="num-unit">講座</span></p>
 <p class="num-label">講座の数</p>
 <p class="num-sub">9つのカテゴリにわたる全講座</p>
-</div>
-<div class="num-item">
+<span class="num-go">タップで移動 <span class="num-go-arrow" aria-hidden="true">→</span></span>
+</a>
+<a class="num-item" href="#courses" aria-label="講座一覧へ移動：講座カテゴリ 9カテゴリ">
 <p class="num-value"><span class="count-up" data-target="9">0</span><span class="num-unit">カテゴリ</span></p>
 <p class="num-label">講座カテゴリ</p>
 <p class="num-sub">基本から認定講師講座まで</p>
-</div>
-<div class="num-item">
+<span class="num-go">タップで移動 <span class="num-go-arrow" aria-hidden="true">→</span></span>
+</a>
+<a class="num-item" href="#instructors" aria-label="認定講師一覧へ移動：認定講師 17名">
 <p class="num-value"><span class="count-up" data-target="17">0</span><span class="num-unit">名</span></p>
 <p class="num-label">認定講師</p>
 <p class="num-sub">大龍師・龍師の皆さま</p>
-</div>
-<div class="num-item">
+<span class="num-go">タップで移動 <span class="num-go-arrow" aria-hidden="true">→</span></span>
+</a>
+<a class="num-item" href="#gallery" aria-label="ギャラリーへ移動：ギャラリー作品 36点">
 <p class="num-value"><span class="count-up" data-target="36">0</span><span class="num-unit">点</span></p>
 <p class="num-label">ギャラリー作品</p>
 <p class="num-sub">3つのギャラリーに展示</p>
-</div>
+<span class="num-go">タップで移動 <span class="num-go-arrow" aria-hidden="true">→</span></span>
+</a>
 </div>
 </div>
 </section>
