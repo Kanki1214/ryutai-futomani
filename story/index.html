@@ -349,10 +349,14 @@
         color: var(--gold); font-weight: 700; font-size: .88rem;
       }
 
-      /* ---------- voice button (shown on the final page) ---------- */
-      .voice-btn[hidden] { display: none; }
-      .voice-btn {
+      /* ---------- voice (final page): custom button + native player ---------- */
+      .voice-panel[hidden] { display: none; }
+      .voice-panel {
         margin-top: 12px;
+        display: flex; flex-direction: column; align-items: center; gap: 10px;
+        max-width: 92vw;
+      }
+      .voice-btn {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;
         background: var(--indigo);
         color: var(--gold-pale);
@@ -370,6 +374,7 @@
       .voice-btn.playing .voice-play { display: none; }
       .voice-btn.playing .voice-stop { display: inline; }
       .voice-btn.playing { background: var(--indigo-soft); }
+      .voice-audio { width: min(320px, 88vw); height: 44px; }
 
       /* ---------- controls ---------- */
       .controls {
@@ -728,11 +733,13 @@
     </div>
     <div class="page-label" id="pageLabel" aria-live="polite"></div>
     <button class="restart" id="restartBtn" type="button" data-t="restartBtn" hidden>↺ 表紙にもどる</button>
-    <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false" hidden>
-      <span class="voice-play" data-t="voiceBtn">♪ 大坪先生の声を聞く</span>
-      <span class="voice-stop" data-t="voiceStop">■ とめる</span>
-    </button>
-    <audio id="voiceAudio" src="assets/otsubo-voice.m4a" preload="none"></audio>
+    <div class="voice-panel" id="voicePanel" hidden>
+      <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false">
+        <span class="voice-play" data-t="voiceBtn">♪ 大坪先生の声を聞く</span>
+        <span class="voice-stop" data-t="voiceStop">■ とめる</span>
+      </button>
+      <audio class="voice-audio" id="voiceAudio" src="assets/otsubo-voice.m4a" preload="metadata" controls></audio>
+    </div>
 
     <script>
       (function () {
@@ -750,7 +757,7 @@
         var prevBtn = document.getElementById('prevBtn');
         var nextBtn = document.getElementById('nextBtn');
         var restartBtn = document.getElementById('restartBtn');
-        var voiceBtnEl = document.getElementById('voiceBtn');
+        var voicePanelEl = document.getElementById('voicePanel');
         var label = document.getElementById('pageLabel');
         var dotsWrap = document.getElementById('dots');
 
@@ -778,7 +785,7 @@
           prevBtn.disabled = state === 0;
           nextBtn.disabled = state === maxState;
           restartBtn.hidden = state !== maxState;
-          if (voiceBtnEl) voiceBtnEl.hidden = state !== maxState;
+          if (voicePanelEl) voicePanelEl.hidden = state !== maxState;
           book.classList.toggle('done', state > 0);
           try { sessionStorage.setItem('ehon-page', String(state)); } catch (e) {}
         }
@@ -1178,15 +1185,20 @@
     </script>
 
     <script>
-      // 最終ページ：大坪先生本人の声（集まりの動画から切り出した音声）を再生する
+      // 最終ページ：大坪先生本人の声を再生する。
+      // カスタムボタンと、ブラウザ標準の audio コントロール（controls）の
+      // 両方から同じ音声を再生できる二重の仕組みにする。
+      // iPhone Safari ではユーザー操作（タップ）の流れの中で play() を
+      // 呼ぶ必要があるため、ボタンの click ハンドラ内で直接 play() する。
       (function () {
         var btn = document.getElementById('voiceBtn');
         var audio = document.getElementById('voiceAudio');
         if (!btn || !audio) return;
 
-        // ボタン上のタップが本のページめくり判定に届かないようにする
-        ['pointerdown', 'pointerup', 'click'].forEach(function (type) {
+        // パネル上のタップが本のページめくり判定に届かないようにする
+        ['pointerdown', 'pointerup'].forEach(function (type) {
           btn.addEventListener(type, function (e) { e.stopPropagation(); });
+          audio.addEventListener(type, function (e) { e.stopPropagation(); });
         });
 
         function sync() {
@@ -1196,6 +1208,7 @@
         }
         btn.addEventListener('click', function () {
           if (audio.paused || audio.ended) {
+            if (audio.ended) { try { audio.currentTime = 0; } catch (e) {} }
             var p = audio.play();
             if (p && typeof p.catch === 'function') p.catch(function () { sync(); });
           } else {
@@ -1206,6 +1219,7 @@
         audio.addEventListener('play', sync);
         audio.addEventListener('pause', sync);
         audio.addEventListener('ended', sync);
+        sync();
 
         // 最終ページから離れたら再生を止める
         setInterval(function () {
