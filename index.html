@@ -936,6 +936,92 @@ border-color: rgba(233, 217, 168, 0.9);
 .lang-bar { justify-content: center; margin-bottom: 1.3rem;}
 .lang-btn { font-size: 0.76rem; padding: 0.3rem 0.7rem;}
 }
+
+/* ---------- ③ 大坪先生の言葉 ---------- */
+.words-section { max-width: 1020px; margin: 0 auto; padding: 3.4rem 1.25rem 0.5rem; }
+.words-stage {
+position: relative;
+background:
+radial-gradient(ellipse 85% 70% at 50% 0%, rgba(201, 162, 39, 0.20), transparent 62%),
+linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+border: 1px solid var(--gold);
+color: #f3ecd7;
+text-align: center;
+padding: 2.6rem 1.4rem 2.2rem;
+overflow: hidden;
+}
+.words-stage::after { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(201, 162, 39, 0.45); pointer-events: none; }
+.words-stage-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+.words-mark { color: var(--gold-bright); font-size: 0.78rem; letter-spacing: 0.6em; margin: 0 0 1.2rem; }
+.words-quote {
+font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+font-weight: 700;
+font-size: clamp(1.45rem, 5.2vw, 2.35rem);
+line-height: 1.75; letter-spacing: 0.06em;
+margin: 0; min-height: 3.5em;
+display: flex; align-items: center; justify-content: center;
+transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.words-quote.is-fading { opacity: 0; transform: translateY(8px); }
+.words-source { font-size: 0.82rem; letter-spacing: 0.22em; color: var(--gold-pale); margin: 1.1rem 0 0; }
+.words-nav { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: center; margin-top: 1.7rem; position: relative; z-index: 1; }
+.words-btn {
+appearance: none; cursor: pointer; font-family: inherit;
+min-height: 44px; min-width: 44px; padding: 0.45rem 0.95rem;
+background: rgba(255,255,255,0.04); color: #e9d9a8;
+border: 1px solid rgba(201,162,39,0.75); border-radius: 999px;
+font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em;
+}
+.words-btn:hover, .words-btn:focus { background: rgba(233,217,168,0.16); }
+.words-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+.words-btn[aria-selected="true"] { background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440; border-color: rgba(233,217,168,0.9); }
+@media (prefers-reduced-motion: reduce) { .words-quote { transition: none; } }
+
+/* ---------- ⑤ 数字で見る会 ---------- */
+.numbers-section { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.numbers-band {
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+box-shadow: var(--shadow); padding: 1.9rem 1.2rem 2rem;
+}
+.numbers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.4rem 0.8rem; }
+@media (min-width: 760px) { .numbers-grid { grid-template-columns: repeat(4, 1fr); } }
+.num-item { text-align: center; padding: 0 0.4rem; }
+.num-item + .num-item { border-left: 1px solid var(--line); }
+@media (max-width: 759px) { .num-item:nth-child(odd) { border-left: none; } }
+.num-value {
+font-family: "Shippori Mincho B1", serif; font-weight: 800;
+font-size: clamp(2.3rem, 8vw, 3.2rem); line-height: 1.15;
+color: var(--navy); margin: 0;
+font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: dark) { .num-value { color: var(--gold-bright); } }
+.num-value .num-unit { font-size: 0.42em; font-weight: 700; letter-spacing: 0.08em; margin-left: 0.15em; }
+.num-label { font-size: 0.88rem; font-weight: 700; letter-spacing: 0.12em; margin: 0.35rem 0 0; }
+.num-sub { font-size: 0.76rem; color: var(--ink-soft); margin: 0.15rem 0 0; line-height: 1.6; }
+
+/* ---------- ④ 美術館風ギャラリー ---------- */
+.gallery .gal-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+@media (min-width: 760px) { .gallery .gal-grid { grid-template-columns: repeat(3, 1fr); gap: 1.3rem; } }
+.gallery .gal-item {
+border: 1px solid var(--gold); background: var(--surface);
+padding: 10px 10px 0; line-height: 1.5; text-align: center;
+box-shadow: var(--shadow);
+transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.gallery .gal-item:hover, .gallery .gal-item:focus { border-color: var(--gold-bright); box-shadow: 0 16px 36px rgba(27,42,74,0.18); transform: translateY(-2px); }
+.gallery .gal-item img {
+aspect-ratio: 4 / 3; border: 1px solid var(--line);
+box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04);
+}
+.gal-plate { display: block; padding: 0.65rem 0.3rem 0.8rem; }
+.gal-plate .gal-no { display: block; font-size: 0.66rem; letter-spacing: 0.34em; color: var(--gold); font-weight: 700; margin-bottom: 0.2rem; }
+.gal-plate .gal-title {
+display: block; font-family: "Shippori Mincho B1", serif; font-weight: 700;
+font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) { .gal-plate .gal-title { color: var(--ink); } }
+.gal-plate .gal-meta { display: block; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--ink-soft); margin-top: 0.15rem; }
+@media (prefers-reduced-motion: reduce) { .gallery .gal-item { transition: none; } .gallery .gal-item:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -1138,6 +1224,62 @@ border-color: rgba(233, 217, 168, 0.9);
 </div>
 </section>
 
+
+<!-- 大坪先生の言葉 -->
+<section class="words-section" id="words" aria-label="大坪先生の言葉">
+<div class="sec-head">
+<p class="sec-label">言　葉</p>
+<h2>大坪先生の言葉</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">大坪與七郎ストーリーの中にある、先生ご自身の言葉です。番号を選ぶと、言葉が切り替わります。</p>
+<div class="words-stage">
+<div class="words-stage-inner">
+<p class="words-mark" aria-hidden="true">◆ ◆ ◆</p>
+<blockquote class="words-quote" id="wordsQuote">龍に導かれ、龍とともに歩む</blockquote>
+<p class="words-source" id="wordsSource">― 大坪與七郎ストーリーより ―</p>
+<div class="words-nav" role="tablist" aria-label="言葉を選ぶ">
+<button class="words-btn" type="button" role="tab" aria-selected="true" data-quote="龍に導かれ、龍とともに歩む">言葉 1</button>
+<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。">言葉 2</button>
+<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。">言葉 3</button>
+<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。">言葉 4</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 数字で見る会 -->
+<section class="numbers-section" id="numbers" aria-label="数字で見る龍体フトマニ書の会">
+<div class="sec-head">
+<p class="sec-label">数　字</p>
+<h2>数字で見る会</h2>
+<div class="rule"></div>
+</div>
+<div class="numbers-band">
+<div class="numbers-grid">
+<div class="num-item">
+<p class="num-value"><span class="count-up" data-target="35">0</span><span class="num-unit">講座</span></p>
+<p class="num-label">講座の数</p>
+<p class="num-sub">9つのカテゴリにわたる全講座</p>
+</div>
+<div class="num-item">
+<p class="num-value"><span class="count-up" data-target="9">0</span><span class="num-unit">カテゴリ</span></p>
+<p class="num-label">講座カテゴリ</p>
+<p class="num-sub">基本から認定講師講座まで</p>
+</div>
+<div class="num-item">
+<p class="num-value"><span class="count-up" data-target="17">0</span><span class="num-unit">名</span></p>
+<p class="num-label">認定講師</p>
+<p class="num-sub">大龍師・龍師の皆さま</p>
+</div>
+<div class="num-item">
+<p class="num-value"><span class="count-up" data-target="36">0</span><span class="num-unit">点</span></p>
+<p class="num-label">ギャラリー作品</p>
+<p class="num-sub">3つのギャラリーに展示</p>
+</div>
+</div>
+</div>
+</section>
 
 <div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
 
@@ -1897,56 +2039,56 @@ border-color: rgba(233, 217, 168, 0.9);
 <h2>ギャラリー</h2>
 <div class="rule"></div>
 </div>
-<p class="sec-desc">講座で生まれた作品や、会の活動の様子をご紹介します。写真をタップすると大きく表示されます。</p>
+<p class="sec-desc">講座で生まれた作品を、額縁と作品プレートを付けて美術館のように展示しています。各作品のプレートには題名とカテゴリを記しました。作品をタップすると大きく表示されます。</p>
 <div class="gal-group">
 <h3 class="gal-cat">龍体フトマニ ギャラリー</h3>
 <div class="gal-grid">
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img01.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat01_thumb01.jpg" alt="龍体フトマニ ギャラリーの写真 1" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img02.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat01_thumb02.jpg" alt="龍体フトマニ ギャラリーの写真 2" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img03.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat01_thumb03.jpg" alt="龍体フトマニ ギャラリーの写真 3" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img04.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat01_thumb04.jpg" alt="龍体フトマニ ギャラリーの写真 4" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img05.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat01_thumb05.jpg" alt="龍体フトマニ ギャラリーの写真 5" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img06.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat01_thumb06.jpg" alt="龍体フトマニ ギャラリーの写真 6" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img07.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat01_thumb07.jpg" alt="龍体フトマニ ギャラリーの写真 7" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img08.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat01_thumb08.jpg" alt="龍体フトマニ ギャラリーの写真 8" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img09.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat01_thumb09.jpg" alt="龍体フトマニ ギャラリーの写真 9" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img10.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat01_thumb10.jpg" alt="龍体フトマニ ギャラリーの写真 10" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img11.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat01_thumb11.jpg" alt="龍体フトマニ ギャラリーの写真 11" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat01_img12.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat01_thumb12.jpg" alt="龍体フトマニ ギャラリーの写真 12" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img01.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat01_thumb01.jpg" alt="龍体フトマニ ギャラリーの写真 1" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 01</span><span class="gal-title">龍体フトマニ作品 1</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img02.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat01_thumb02.jpg" alt="龍体フトマニ ギャラリーの写真 2" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 02</span><span class="gal-title">龍体フトマニ作品 2</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img03.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat01_thumb03.jpg" alt="龍体フトマニ ギャラリーの写真 3" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 03</span><span class="gal-title">龍体フトマニ作品 3</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img04.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat01_thumb04.jpg" alt="龍体フトマニ ギャラリーの写真 4" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 04</span><span class="gal-title">龍体フトマニ作品 4</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img05.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat01_thumb05.jpg" alt="龍体フトマニ ギャラリーの写真 5" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 05</span><span class="gal-title">龍体フトマニ作品 5</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img06.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat01_thumb06.jpg" alt="龍体フトマニ ギャラリーの写真 6" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 06</span><span class="gal-title">龍体フトマニ作品 6</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img07.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat01_thumb07.jpg" alt="龍体フトマニ ギャラリーの写真 7" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 07</span><span class="gal-title">龍体フトマニ作品 7</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img08.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat01_thumb08.jpg" alt="龍体フトマニ ギャラリーの写真 8" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 08</span><span class="gal-title">龍体フトマニ作品 8</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img09.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat01_thumb09.jpg" alt="龍体フトマニ ギャラリーの写真 9" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 09</span><span class="gal-title">龍体フトマニ作品 9</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img10.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat01_thumb10.jpg" alt="龍体フトマニ ギャラリーの写真 10" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 10</span><span class="gal-title">龍体フトマニ作品 10</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img11.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat01_thumb11.jpg" alt="龍体フトマニ ギャラリーの写真 11" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 11</span><span class="gal-title">龍体フトマニ作品 11</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img12.jpg" data-cat="龍体フトマニ ギャラリー" aria-label="龍体フトマニ ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat01_thumb12.jpg" alt="龍体フトマニ ギャラリーの写真 12" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 12</span><span class="gal-title">龍体フトマニ作品 12</span><span class="gal-meta">龍体フトマニ ギャラリー</span></span></button>
 </div>
 </div>
 <div class="gal-group">
 <h3 class="gal-cat">リーベル書 ギャラリー</h3>
 <div class="gal-grid">
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img01.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat02_thumb01.jpg" alt="リーベル書 ギャラリーの写真 1" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img02.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat02_thumb02.jpg" alt="リーベル書 ギャラリーの写真 2" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img03.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat02_thumb03.jpg" alt="リーベル書 ギャラリーの写真 3" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img04.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat02_thumb04.jpg" alt="リーベル書 ギャラリーの写真 4" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img05.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat02_thumb05.jpg" alt="リーベル書 ギャラリーの写真 5" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img06.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat02_thumb06.jpg" alt="リーベル書 ギャラリーの写真 6" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img07.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat02_thumb07.jpg" alt="リーベル書 ギャラリーの写真 7" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img08.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat02_thumb08.jpg" alt="リーベル書 ギャラリーの写真 8" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img09.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat02_thumb09.jpg" alt="リーベル書 ギャラリーの写真 9" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img10.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat02_thumb10.jpg" alt="リーベル書 ギャラリーの写真 10" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img11.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat02_thumb11.jpg" alt="リーベル書 ギャラリーの写真 11" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat02_img12.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat02_thumb12.jpg" alt="リーベル書 ギャラリーの写真 12" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img01.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat02_thumb01.jpg" alt="リーベル書 ギャラリーの写真 1" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 01</span><span class="gal-title">リーベル書作品 1</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img02.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat02_thumb02.jpg" alt="リーベル書 ギャラリーの写真 2" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 02</span><span class="gal-title">リーベル書作品 2</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img03.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat02_thumb03.jpg" alt="リーベル書 ギャラリーの写真 3" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 03</span><span class="gal-title">リーベル書作品 3</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img04.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat02_thumb04.jpg" alt="リーベル書 ギャラリーの写真 4" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 04</span><span class="gal-title">リーベル書作品 4</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img05.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat02_thumb05.jpg" alt="リーベル書 ギャラリーの写真 5" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 05</span><span class="gal-title">リーベル書作品 5</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img06.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat02_thumb06.jpg" alt="リーベル書 ギャラリーの写真 6" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 06</span><span class="gal-title">リーベル書作品 6</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img07.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat02_thumb07.jpg" alt="リーベル書 ギャラリーの写真 7" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 07</span><span class="gal-title">リーベル書作品 7</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img08.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat02_thumb08.jpg" alt="リーベル書 ギャラリーの写真 8" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 08</span><span class="gal-title">リーベル書作品 8</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img09.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat02_thumb09.jpg" alt="リーベル書 ギャラリーの写真 9" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 09</span><span class="gal-title">リーベル書作品 9</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img10.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat02_thumb10.jpg" alt="リーベル書 ギャラリーの写真 10" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 10</span><span class="gal-title">リーベル書作品 10</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img11.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat02_thumb11.jpg" alt="リーベル書 ギャラリーの写真 11" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 11</span><span class="gal-title">リーベル書作品 11</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img12.jpg" data-cat="リーベル書 ギャラリー" aria-label="リーベル書 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat02_thumb12.jpg" alt="リーベル書 ギャラリーの写真 12" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 12</span><span class="gal-title">リーベル書作品 12</span><span class="gal-meta">リーベル書 ギャラリー</span></span></button>
 </div>
 </div>
 <div class="gal-group">
 <h3 class="gal-cat">龍たまの会 ギャラリー</h3>
 <div class="gal-grid">
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img01.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat03_thumb01.jpg" alt="龍たまの会 ギャラリーの写真 1" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img02.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat03_thumb02.jpg" alt="龍たまの会 ギャラリーの写真 2" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img03.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat03_thumb03.jpg" alt="龍たまの会 ギャラリーの写真 3" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img04.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat03_thumb04.jpg" alt="龍たまの会 ギャラリーの写真 4" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img05.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat03_thumb05.jpg" alt="龍たまの会 ギャラリーの写真 5" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img06.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat03_thumb06.jpg" alt="龍たまの会 ギャラリーの写真 6" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img07.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat03_thumb07.jpg" alt="龍たまの会 ギャラリーの写真 7" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img08.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat03_thumb08.jpg" alt="龍たまの会 ギャラリーの写真 8" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img09.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat03_thumb09.jpg" alt="龍たまの会 ギャラリーの写真 9" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img10.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat03_thumb10.jpg" alt="龍たまの会 ギャラリーの写真 10" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img11.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat03_thumb11.jpg" alt="龍たまの会 ギャラリーの写真 11" loading="lazy" /></button>
-<button class="gal-item" type="button" data-full="assets/gallery/cat03_img12.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat03_thumb12.jpg" alt="龍たまの会 ギャラリーの写真 12" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img01.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 1 を拡大表示"><img src="assets/gallery/cat03_thumb01.jpg" alt="龍たまの会 ギャラリーの写真 1" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 01</span><span class="gal-title">龍たま作品 1</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img02.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 2 を拡大表示"><img src="assets/gallery/cat03_thumb02.jpg" alt="龍たまの会 ギャラリーの写真 2" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 02</span><span class="gal-title">龍たま作品 2</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img03.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 3 を拡大表示"><img src="assets/gallery/cat03_thumb03.jpg" alt="龍たまの会 ギャラリーの写真 3" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 03</span><span class="gal-title">龍たま作品 3</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img04.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 4 を拡大表示"><img src="assets/gallery/cat03_thumb04.jpg" alt="龍たまの会 ギャラリーの写真 4" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 04</span><span class="gal-title">龍たま作品 4</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img05.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 5 を拡大表示"><img src="assets/gallery/cat03_thumb05.jpg" alt="龍たまの会 ギャラリーの写真 5" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 05</span><span class="gal-title">龍たま作品 5</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img06.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 6 を拡大表示"><img src="assets/gallery/cat03_thumb06.jpg" alt="龍たまの会 ギャラリーの写真 6" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 06</span><span class="gal-title">龍たま作品 6</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img07.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 7 を拡大表示"><img src="assets/gallery/cat03_thumb07.jpg" alt="龍たまの会 ギャラリーの写真 7" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 07</span><span class="gal-title">龍たま作品 7</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img08.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 8 を拡大表示"><img src="assets/gallery/cat03_thumb08.jpg" alt="龍たまの会 ギャラリーの写真 8" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 08</span><span class="gal-title">龍たま作品 8</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img09.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 9 を拡大表示"><img src="assets/gallery/cat03_thumb09.jpg" alt="龍たまの会 ギャラリーの写真 9" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 09</span><span class="gal-title">龍たま作品 9</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img10.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 10 を拡大表示"><img src="assets/gallery/cat03_thumb10.jpg" alt="龍たまの会 ギャラリーの写真 10" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 10</span><span class="gal-title">龍たま作品 10</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img11.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 11 を拡大表示"><img src="assets/gallery/cat03_thumb11.jpg" alt="龍たまの会 ギャラリーの写真 11" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 11</span><span class="gal-title">龍たま作品 11</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img12.jpg" data-cat="龍たまの会 ギャラリー" aria-label="龍たまの会 ギャラリーの写真 12 を拡大表示"><img src="assets/gallery/cat03_thumb12.jpg" alt="龍たまの会 ギャラリーの写真 12" loading="lazy" /><span class="gal-plate"><span class="gal-no">No. 12</span><span class="gal-title">龍たま作品 12</span><span class="gal-meta">龍たまの会 ギャラリー</span></span></button>
 </div>
 </div>
 </section>
@@ -2463,7 +2605,9 @@ function captionFor(i) {
 var cat = items[i].getAttribute("data-cat") || "ギャラリー";
 var siblings = items.filter(function (el) { return el.getAttribute("data-cat") === cat; });
 var n = siblings.indexOf(items[i]) + 1;
-return cat + "（" + n + " / " + siblings.length + "）";
+var titleEl = items[i].querySelector(".gal-title");
+var title = titleEl ? titleEl.textContent.trim() : "";
+return (title ? title + " ― " : "") + cat + "（" + n + " / " + siblings.length + "）";
 }
 function show(i) {
 current = (i + items.length) % items.length;
@@ -2693,6 +2837,60 @@ lotus.addEventListener("keydown", function (e) {
 if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onLotus(); }
 });
 }
+})();
+</script>
+
+<script>
+(function () {
+/* ③ 大坪先生の言葉：切り替え表示 */
+var quoteEl = document.getElementById("wordsQuote");
+var wordBtns = Array.prototype.slice.call(document.querySelectorAll(".words-btn"));
+if (quoteEl && wordBtns.length) {
+var reducedW = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+wordBtns.forEach(function (btn) {
+btn.addEventListener("click", function () {
+if (btn.getAttribute("aria-selected") === "true") return;
+wordBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+btn.setAttribute("aria-selected", "true");
+var text = btn.getAttribute("data-quote") || "";
+if (reducedW) { quoteEl.textContent = text; return; }
+quoteEl.classList.add("is-fading");
+setTimeout(function () {
+quoteEl.textContent = text;
+quoteEl.classList.remove("is-fading");
+}, 240);
+});
+});
+}
+/* ⑤ 数字で見る会：スクロールで数字が増えるカウンター */
+var counters = Array.prototype.slice.call(document.querySelectorAll(".count-up"));
+if (!counters.length) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setFinal(el) { el.textContent = String(el.getAttribute("data-target")); }
+if (reduced || !("IntersectionObserver" in window)) { counters.forEach(setFinal); return; }
+var done = new WeakSet();
+function animate(el) {
+if (done.has(el)) return;
+done.add(el);
+var target = parseInt(el.getAttribute("data-target"), 10) || 0;
+var dur = 1300;
+var start = null;
+function step(ts) {
+if (!start) start = ts;
+var t = Math.min(1, (ts - start) / dur);
+var eased = 1 - Math.pow(1 - t, 3);
+el.textContent = String(Math.round(target * eased));
+if (t < 1) requestAnimationFrame(step);
+else el.textContent = String(target);
+}
+requestAnimationFrame(step);
+}
+var io = new IntersectionObserver(function (entries) {
+entries.forEach(function (en) {
+if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); }
+});
+}, { threshold: 0.45 });
+counters.forEach(function (el) { io.observe(el); });
 })();
 </script>
 
