@@ -468,6 +468,24 @@ padding: 7px; background: var(--surface); box-shadow: var(--shadow);
 }
 .story-banner img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover;}
 
+/* ---------- 絵本「大坪與七郎物語」埋め込み ---------- */
+.story-book { max-width: 780px; margin: 2.8rem auto 0; text-align: center; }
+.story-book h3 {
+font-family: "Shippori Mincho B1", serif; font-size: 1.3rem; letter-spacing: 0.08em;
+color: var(--navy); margin: 0 0 0.6rem;
+}
+@media (prefers-color-scheme: dark) { .story-book h3 { color: var(--gold-bright); } }
+.story-book .book-desc { font-size: 0.92rem; line-height: 1.9; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.story-book-frame {
+border: 1px solid var(--gold); padding: 7px;
+background: var(--surface); box-shadow: var(--shadow);
+}
+.story-book-frame iframe {
+width: 100%; height: clamp(500px, 80vh, 680px);
+border: 0; display: block; background: var(--surface);
+}
+.story-book .book-open { margin-top: 1.3rem; }
+
 /* ---------- 龍のタップ演出（バナー・先生の写真） ---------- */
 .story-banner { cursor: pointer; }
 .story-banner:focus-visible, .sensei-photo:focus-visible, .story-lotus:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
@@ -1070,6 +1088,14 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 <p class="sign-name">創設者　大坪與七郎</p>
 <figure class="sign-logo"><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></a></figure>
 </div>
+</div>
+<div class="story-book">
+<h3>絵本で読む 大坪與七郎物語</h3>
+<p class="book-desc">ストーリーを、絵本をめくるように読める形にしました。<br />ページの端をタップ（クリック）するか、スワイプでめくれます。</p>
+<div class="story-book-frame">
+<iframe src="story/index.html" title="絵本「大坪與七郎物語」" loading="lazy"></iframe>
+</div>
+<a class="btn btn-gold book-open" href="story/index.html" target="_blank" rel="noopener">絵本を大きく開く</a>
 </div>
 </section>
 
