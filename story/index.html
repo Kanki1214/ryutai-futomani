@@ -50,6 +50,50 @@
         -webkit-tap-highlight-color: transparent;
       }
 
+      /* ---------- language switcher (Google Translate) ---------- */
+      .lang-bar {
+        display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+        gap: 6px; margin: 0 auto 10px; padding: 0 6px; max-width: 560px; width: 100%;
+        position: relative; z-index: 20;
+      }
+      .lang-bar .lang-globe { font-size: .82rem; margin-right: 2px; opacity: .85; }
+      .lang-btn {
+        min-height: 34px; padding: 6px 13px;
+        border-radius: 999px;
+        border: 1.5px solid var(--gold);
+        background: var(--paper);
+        color: var(--indigo);
+        font-family: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .02em;
+        cursor: pointer; line-height: 1.2;
+        box-shadow: 0 3px 8px rgba(14,26,51,.12);
+        transition: background .18s ease, color .18s ease, transform .12s ease;
+      }
+      .lang-btn:hover { background: var(--cream); }
+      .lang-btn:active { transform: scale(.96); }
+      .lang-btn.is-active {
+        background: var(--indigo); color: var(--gold-pale);
+        box-shadow: 0 4px 10px rgba(14,26,51,.22);
+      }
+      @media (prefers-color-scheme: dark) {
+        .lang-btn { background: #16294d; color: #f0dfa8; border-color: rgba(201,162,39,.8); }
+        .lang-btn:hover { background: #24365e; }
+        .lang-btn.is-active { background: var(--gold); color: var(--indigo-deep); border-color: var(--gold); }
+      }
+      /* Google Translate: hide stock banner / gadget, keep engine only */
+      #google_translate_element {
+        position: absolute !important; left: -9999px !important; top: -9999px !important;
+        width: 1px !important; height: 1px !important; overflow: hidden !important;
+        opacity: 0 !important; pointer-events: none !important;
+      }
+      .goog-te-banner-frame.skiptranslate,
+      .goog-te-banner-frame,
+      iframe.goog-te-banner-frame,
+      .goog-te-balloon-frame { display: none !important; visibility: hidden !important; }
+      body { top: 0 !important; }
+      .goog-te-gadget { font-size: 0 !important; }
+      .goog-tooltip, .goog-tooltip:hover { display: none !important; }
+      .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
+
       .lead {
         text-align: center;
         max-width: 560px;
@@ -401,6 +445,14 @@
     </style>
   </head>
   <body>
+    <div class="lang-bar notranslate" translate="no" role="group" aria-label="言語切り替え / Language">
+      <button type="button" class="lang-btn is-active" data-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+      <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" class="lang-btn" data-lang="zh-CN" aria-pressed="false">中文</button>
+    </div>
+    <div id="google_translate_element" aria-hidden="true"></div>
+
     <div class="lead">
       <p>ページの右側をタップすると、紙がめくれて次へ進みます。<br />左側をタップすると、ひとつ戻ります。<span class="hint-arrow">（スワイプでもめくれます）</span></p>
     </div>
@@ -731,5 +783,87 @@
         render();
       })();
     </script>
+
+    <script>
+      (function () {
+        var pendingLang = null;
+        var pollTimer = null;
+
+        function setActive(lang) {
+          var btns = document.querySelectorAll('.lang-btn');
+          btns.forEach(function (b) {
+            var on = b.getAttribute('data-lang') === lang;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+          try { document.documentElement.lang = (lang === 'zh-CN' ? 'zh-CN' : lang); } catch (e) {}
+        }
+
+        function fireChange(sel) {
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+          // Fallback for older engines used by the widget
+          try {
+            var ev = document.createEvent('HTMLEvents');
+            ev.initEvent('change', true, true);
+            sel.dispatchEvent(ev);
+          } catch (e) {}
+        }
+
+        function applyLang(lang) {
+          var sel = document.querySelector('select.goog-te-combo');
+          if (!sel) return false;
+          var target = lang;
+          // Returning to Japanese: use 'ja' when offered, otherwise empty value restores the original.
+          if (lang === 'ja') {
+            var hasJa = false;
+            for (var i = 0; i < sel.options.length; i++) {
+              if (sel.options[i].value === 'ja') { hasJa = true; break; }
+            }
+            if (!hasJa) target = '';
+          }
+          if (sel.value === target && lang !== 'ja') return true;
+          sel.value = target;
+          fireChange(sel);
+          return true;
+        }
+
+        function requestLang(lang) {
+          setActive(lang);
+          pendingLang = lang;
+          if (applyLang(lang)) { pendingLang = null; return; }
+          // Widget loads async — poll briefly until its <select> appears.
+          if (pollTimer) clearInterval(pollTimer);
+          var tries = 0;
+          pollTimer = setInterval(function () {
+            tries++;
+            if (applyLang(pendingLang) || tries > 40) {
+              clearInterval(pollTimer);
+              pollTimer = null;
+            }
+          }, 250);
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            requestLang(btn.getAttribute('data-lang'));
+          });
+        });
+
+        window.googleTranslateElementInit = function () {
+          new google.translate.TranslateElement(
+            { pageLanguage: 'ja', includedLanguages: 'en,ko,zh-CN,ja', autoDisplay: false },
+            'google_translate_element'
+          );
+          if (pendingLang && pendingLang !== 'ja') {
+            var t = 0;
+            var iv = setInterval(function () {
+              t++;
+              if (applyLang(pendingLang) || t > 40) clearInterval(iv);
+            }, 250);
+          }
+        };
+      })();
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   </body>
 </html>
