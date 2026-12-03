@@ -36,7 +36,7 @@
       }
       html, body { margin: 0; padding: 0; }
       body {
-        font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif;
+        font-family: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Apple SD Gothic Neo", "Malgun Gothic", "Microsoft YaHei", "PingFang SC", sans-serif;
         background:
           radial-gradient(ellipse 90% 55% at 50% -5%, var(--bg-accent), transparent 70%),
           var(--bg);
@@ -50,13 +50,12 @@
         -webkit-tap-highlight-color: transparent;
       }
 
-      /* ---------- language switcher (Google Translate) ---------- */
+      /* ---------- language switcher (real translated texts, no machine widget) ---------- */
       .lang-bar {
         display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
         gap: 6px; margin: 0 auto 10px; padding: 0 6px; max-width: 560px; width: 100%;
         position: relative; z-index: 20;
       }
-      .lang-bar .lang-globe { font-size: .82rem; margin-right: 2px; opacity: .85; }
       .lang-btn {
         min-height: 34px; padding: 6px 13px;
         border-radius: 999px;
@@ -79,27 +78,6 @@
         .lang-btn:hover { background: #24365e; }
         .lang-btn.is-active { background: var(--gold); color: var(--indigo-deep); border-color: var(--gold); }
       }
-      .lang-btn:disabled { opacity: .55; cursor: wait; }
-      .lang-status {
-        margin: -2px auto 10px; text-align: center;
-        font-size: .85rem; font-weight: 700; letter-spacing: .04em;
-        color: var(--indigo);
-      }
-      @media (prefers-color-scheme: dark) { .lang-status { color: var(--gold-pale); } }
-      /* Google Translate: hide stock banner / gadget, keep engine only */
-      #google_translate_element {
-        position: absolute !important; left: -9999px !important; top: -9999px !important;
-        width: 1px !important; height: 1px !important; overflow: hidden !important;
-        opacity: 0 !important; pointer-events: none !important;
-      }
-      .goog-te-banner-frame.skiptranslate,
-      .goog-te-banner-frame,
-      iframe.goog-te-banner-frame,
-      .goog-te-balloon-frame { display: none !important; visibility: hidden !important; }
-      body { top: 0 !important; }
-      .goog-te-gadget { font-size: 0 !important; }
-      .goog-tooltip, .goog-tooltip:hover { display: none !important; }
-      .goog-text-highlight { background-color: transparent !important; box-shadow: none !important; }
 
       .lead {
         text-align: center;
@@ -424,11 +402,26 @@
       }
       .restart:active { background: var(--indigo-soft); }
 
+      /* ---------- per-language type adjustments ---------- */
+      html[lang="en"] .cover-title { font-size: clamp(1.5rem, 7vw, 2rem); letter-spacing: .03em; line-height: 1.3; }
+      html[lang="en"] .cover-kicker { letter-spacing: .34em; text-indent: .34em; }
+      html[lang="en"] .cover-by { letter-spacing: .06em; }
+      html[lang="en"] .body p { font-size: .86rem; line-height: 1.7; }
+      html[lang="en"] .sec-head h2 { font-size: 1rem; letter-spacing: .02em; }
+      html[lang="en"] .final-body .sensei-name { letter-spacing: .18em; text-indent: .18em; }
+      html[lang="en"] .final-body .sign-name { letter-spacing: .05em; font-size: 1.08rem; }
+      html[lang="en"] .final-body .owari { letter-spacing: .3em; text-indent: .3em; }
+      html[lang="ko"] .cover-title, html[lang="zh-CN"] .cover-title { font-size: clamp(1.65rem, 8vw, 2.25rem); letter-spacing: .04em; }
+      html[lang="ko"] .body p, html[lang="zh-CN"] .body p { font-size: .9rem; line-height: 1.85; }
+
       @media (max-width: 480px) {
         .body { padding: 12px 17px 15px; }
         .body p { font-size: .9rem; line-height: 1.9; }
+        html[lang="en"] .body p { font-size: .8rem; line-height: 1.62; }
+        html[lang="ko"] .body p, html[lang="zh-CN"] .body p { font-size: .85rem; line-height: 1.8; }
         .sec-head { margin-bottom: 8px; }
         .sec-head h2 { font-size: 1.05rem; }
+        html[lang="en"] .sec-head h2 { font-size: .92rem; }
         .controls { gap: 9px; }
         .nav-btn { min-width: 102px; padding: 10px 12px; font-size: .92rem; }
         .dots { order: 3; flex-basis: 100%; gap: 6px; }
@@ -437,12 +430,15 @@
         .cover-body { gap: 5px; padding: 4px 20px 30px; }
         .curl { width: 32px; height: 32px; }
         .cover-title { font-size: 1.85rem; line-height: 1.3; }
+        html[lang="en"] .cover-title { font-size: 1.45rem; }
+        html[lang="ko"] .cover-title, html[lang="zh-CN"] .cover-title { font-size: 1.6rem; }
         .cover-sub { font-size: .88rem; }
         .cover-by { margin-top: 3px; padding-top: 7px; font-size: .72rem; }
         .cover-kicker { font-size: .72rem; }
         .stage { padding: 8px 14px 46px; }
         .final-body .sensei-photo { width: 76px; height: 76px; }
         .final-body .sign-name { font-size: 1.08rem; }
+        html[lang="en"] .final-body .sign-name { font-size: .98rem; }
       }
       @media (prefers-reduced-motion: reduce) {
         .sheet { transition-duration: .3s; }
@@ -452,17 +448,15 @@
     </style>
   </head>
   <body>
-    <div class="lang-bar notranslate" translate="no" role="group" aria-label="言語切り替え / Language">
+    <div class="lang-bar" role="group" aria-label="言語切り替え / Language" id="langBar">
       <button type="button" class="lang-btn is-active" data-lang="ja" aria-pressed="true">日本語</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
       <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh-CN" aria-pressed="false">中文</button>
+      <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
     </div>
-    <p class="lang-status notranslate" id="langStatus" translate="no" role="status" aria-live="polite" hidden></p>
-    <div id="google_translate_element" aria-hidden="true"></div>
 
     <div class="lead">
-      <p>ページの右側をタップすると、紙がめくれて次へ進みます。<br />左側をタップすると、ひとつ戻ります。<span class="hint-arrow">（スワイプでもめくれます）</span></p>
+      <p data-t="lead">ページの右側をタップすると、紙がめくれて次へ進みます。<br />左側をタップすると、ひとつ戻ります。<span class="hint-arrow">（スワイプでもめくれます）</span></p>
     </div>
 
     <div class="stage">
@@ -472,13 +466,13 @@
         <div class="sheet">
           <div class="face front cover">
             <div class="cover-art">
-              <img src="assets/cover.webp" alt="紺色の空に雲をまとって円を描く、羽のない白い龍の水彩画" />
+              <img src="assets/cover.webp" data-t-alt="altCover" alt="紺色の空に雲をまとって円を描く、羽のない白い龍の水彩画" />
             </div>
             <div class="cover-body">
-              <div class="cover-kicker">えほん</div>
-              <h1 class="cover-title">大坪與七郎<br />物語</h1>
-              <p class="cover-sub">〜龍に導かれ、龍とともに歩む〜</p>
-              <div class="cover-by">龍体フトマニ書の会　代表・大坪與七郎</div>
+              <div class="cover-kicker" data-t="coverKicker">えほん</div>
+              <h1 class="cover-title" data-t="coverTitle">大坪與七郎<br />物語</h1>
+              <p class="cover-sub" data-t="coverSub">〜龍に導かれ、龍とともに歩む〜</p>
+              <div class="cover-by" data-t="coverBy">龍体フトマニ書の会　代表・大坪與七郎</div>
             </div>
             <div class="curl" aria-hidden="true"></div>
           </div>
@@ -489,11 +483,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/street.webp" alt="明治43年の名古屋の町並みと、藍の暖簾がかかる染物店の水彩画" />
+              <img src="assets/street.webp" data-t-alt="altStreet" alt="明治43年の名古屋の町並みと、藍の暖簾がかかる染物店の水彩画" />
             </div>
             <div class="body">
-              <p>私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。</p>
-              <p>明治43年、私の曾祖父である初代・與七郎は、岐阜県郡上市から名古屋へ移り、暖簾業を始めました。</p>
+              <p data-t="p1a">私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。</p>
+              <p data-t="p1b">明治43年、私の曾祖父である初代・與七郎は、岐阜県郡上市から名古屋へ移り、暖簾業を始めました。</p>
               <div class="pageno">― 1 ―</div>
             </div>
           </div>
@@ -504,10 +498,10 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/shrine.webp" alt="工房の庭の中央に建つ祠と、その上を守るように舞う白龍の水彩画" />
+              <img src="assets/shrine.webp" data-t-alt="altShrine" alt="工房の庭の中央に建つ祠と、その上を守るように舞う白龍の水彩画" />
             </div>
             <div class="body">
-              <p>その際、工房の敷地の中央に祠を建て、白龍をお祀りしたと伝えられています。毎朝、仕事に取り掛かる前には祝詞を奏上し、龍神様に手を合わせていたそうです。</p>
+              <p data-t="p2">その際、工房の敷地の中央に祠を建て、白龍をお祀りしたと伝えられています。毎朝、仕事に取り掛かる前には祝詞を奏上し、龍神様に手を合わせていたそうです。</p>
               <div class="pageno">― 2 ―</div>
             </div>
           </div>
@@ -518,11 +512,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/boy.webp" alt="祠の前で手を合わせる少年と、雲のあいだから見守る白龍の水彩画" />
+              <img src="assets/boy.webp" data-t-alt="altBoy" alt="祠の前で手を合わせる少年と、雲のあいだから見守る白龍の水彩画" />
             </div>
             <div class="body">
-              <p>私は幼い頃から、その姿を見よう見まねで受け継ぎ、自然と龍神様に手を合わせるようになりました。</p>
-              <p>今振り返れば、それが私と龍との長いご縁の始まりだったのかもしれません。</p>
+              <p data-t="p3a">私は幼い頃から、その姿を見よう見まねで受け継ぎ、自然と龍神様に手を合わせるようになりました。</p>
+              <p data-t="p3b">今振り返れば、それが私と龍との長いご縁の始まりだったのかもしれません。</p>
               <div class="pageno">― 3 ―</div>
             </div>
           </div>
@@ -533,12 +527,12 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/dye.webp" alt="藍染めの旗や布が干された染物工房と、染め桶をかき混ぜる職人の水彩画" />
+              <img src="assets/dye.webp" data-t-alt="altDye" alt="藍染めの旗や布が干された染物工房と、染め桶をかき混ぜる職人の水彩画" />
             </div>
             <div class="body">
-              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2>職人として、表現者として</h2></div>
-              <p>私は長年、染色や旗づくりに携わり、布と向き合ってきました。</p>
-              <p>一枚の布に色を重ね、模様を染め、そこに命を吹き込んでいく。</p>
+              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2 data-t="h4">職人として、表現者として</h2></div>
+              <p data-t="p4a">私は長年、染色や旗づくりに携わり、布と向き合ってきました。</p>
+              <p data-t="p4b">一枚の布に色を重ね、模様を染め、そこに命を吹き込んでいく。</p>
               <div class="pageno">― 4 ―</div>
             </div>
           </div>
@@ -549,11 +543,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art photo tall">
-              <img src="assets/hata.jpg" alt="大坪旗店の看板と、若き日の大坪與七郎の写真" />
+              <img src="assets/hata.jpg" data-t-alt="altHata" alt="大坪旗店の看板と、若き日の大坪與七郎の写真" />
             </div>
             <div class="body">
-              <p>ものづくりの世界で培ってきた経験と感性は、やがて龍を表現する独自の創作へとつながっていきました。</p>
-              <p class="photo-cap">創業明治四十三年　手染めのれん専門店「大坪旗店」</p>
+              <p data-t="p5a">ものづくりの世界で培ってきた経験と感性は、やがて龍を表現する独自の創作へとつながっていきました。</p>
+              <p class="photo-cap" data-t="p5cap">創業明治四十三年　手染めのれん専門店「大坪旗店」</p>
               <div class="pageno">― 5 ―</div>
             </div>
           </div>
@@ -564,11 +558,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/cloth.webp" alt="藍染めの麻布に金のフトマニ図が描かれた工房の水彩画" />
+              <img src="assets/cloth.webp" data-t-alt="altCloth" alt="藍染めの麻布に金のフトマニ図が描かれた工房の水彩画" />
             </div>
             <div class="body">
-              <p>龍体文字、フトマニ図、そして龍を描く書。</p>
-              <p>目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。</p>
+              <p data-t="p6a">龍体文字、フトマニ図、そして龍を描く書。</p>
+              <p data-t="p6b">目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。</p>
               <div class="pageno">― 6 ―</div>
             </div>
           </div>
@@ -579,12 +573,12 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/meeting.webp" alt="霧の川辺で、金色の雲から現れた羽のない龍を見上げる職人の水彩画" />
+              <img src="assets/meeting.webp" data-t-alt="altMeeting" alt="霧の川辺で、金色の雲から現れた羽のない龍を見上げる職人の水彩画" />
             </div>
             <div class="body">
-              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2>龍との対話、そして新たな創作へ</h2></div>
-              <p>龍とのご縁を深く意識するようになった頃から、龍の存在を身近に感じるようになりました。</p>
-              <p>そのご縁の中で生まれたのが、龍体フトマニ書や開運龍書です。</p>
+              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2 data-t="h7">龍との対話、そして新たな創作へ</h2></div>
+              <p data-t="p7a">龍とのご縁を深く意識するようになった頃から、龍の存在を身近に感じるようになりました。</p>
+              <p data-t="p7b">そのご縁の中で生まれたのが、龍体フトマニ書や開運龍書です。</p>
               <div class="pageno">― 7 ―</div>
             </div>
           </div>
@@ -595,11 +589,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/calligraphy.webp" alt="金泥の筆で龍のような渦巻く文字を描く手と、紙の上に現れた小さな龍の水彩画" />
+              <img src="assets/calligraphy.webp" data-t-alt="altCalligraphy" alt="金泥の筆で龍のような渦巻く文字を描く手と、紙の上に現れた小さな龍の水彩画" />
             </div>
             <div class="body">
-              <p>自ら染め上げた麻布に、純金や純銀を用いて龍体文字やフトマニ図を描く。</p>
-              <p>開運龍書では、龍神祝詞を唱えながら筆を走らせ、龍の導きを感じて一枚の作品を仕上げていきます。</p>
+              <p data-t="p8a">自ら染め上げた麻布に、純金や純銀を用いて龍体文字やフトマニ図を描く。</p>
+              <p data-t="p8b">開運龍書では、龍神祝詞を唱えながら筆を走らせ、龍の導きを感じて一枚の作品を仕上げていきます。</p>
               <div class="pageno">― 8 ―</div>
             </div>
           </div>
@@ -610,11 +604,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/cards.webp" alt="八大龍王のカードと龍王像、霧の中の白龍の水彩画" />
+              <img src="assets/cards.webp" data-t-alt="altCards" alt="八大龍王のカードと龍王像、霧の中の白龍の水彩画" />
             </div>
             <div class="body">
-              <p>また、令和4年の夏、八大龍王像とのご縁をいただいたことをきっかけに、八大龍王カードが誕生しました。</p>
-              <p>それは、私にとって新たな創作の扉が開いた出来事でした。</p>
+              <p data-t="p9a">また、令和4年の夏、八大龍王像とのご縁をいただいたことをきっかけに、八大龍王カードが誕生しました。</p>
+              <p data-t="p9b">それは、私にとって新たな創作の扉が開いた出来事でした。</p>
               <div class="pageno">― 9 ―</div>
             </div>
           </div>
@@ -625,12 +619,12 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/lesson.webp" alt="大きな布に金の龍を描く先生と、真剣に見守る生徒たちの水彩画" />
+              <img src="assets/lesson.webp" data-t-alt="altLesson" alt="大きな布に金の龍を描く先生と、真剣に見守る生徒たちの水彩画" />
             </div>
             <div class="body">
-              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2>龍のご縁を、人から人へ</h2></div>
-              <p>私が大切にしているのは、自分一人で龍の世界を広げることではありません。</p>
-              <p>龍体フトマニ書、開運龍書、龍にまつわる講座やカードリーディングなど、これまで培ってきた技術や経験を、一人でも多くの方に伝えていきたいと考えています。</p>
+              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2 data-t="h10">龍のご縁を、人から人へ</h2></div>
+              <p data-t="p10a">私が大切にしているのは、自分一人で龍の世界を広げることではありません。</p>
+              <p data-t="p10b">龍体フトマニ書、開運龍書、龍にまつわる講座やカードリーディングなど、これまで培ってきた技術や経験を、一人でも多くの方に伝えていきたいと考えています。</p>
               <div class="pageno">― 10 ―</div>
             </div>
           </div>
@@ -641,11 +635,11 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/friends.webp" alt="机を囲んで龍の書を描き、笑い合う仲間たちの水彩画" />
+              <img src="assets/friends.webp" data-t-alt="altFriends" alt="机を囲んで龍の書を描き、笑い合う仲間たちの水彩画" />
             </div>
             <div class="body">
-              <p>そして、それぞれが持っている才能や個性を活かし、自分らしい活動へとつなげてほしい。</p>
-              <p>その想いから生まれたのが、ドラゴンスクエア・アカデミーです。</p>
+              <p data-t="p11a">そして、それぞれが持っている才能や個性を活かし、自分らしい活動へとつなげてほしい。</p>
+              <p data-t="p11b">その想いから生まれたのが、ドラゴンスクエア・アカデミーです。</p>
               <div class="pageno">― 11 ―</div>
             </div>
           </div>
@@ -656,12 +650,12 @@
         <div class="sheet">
           <div class="face front">
             <div class="art">
-              <img src="assets/world.webp" alt="地球の上を円を描いて舞う白龍と、見上げる世界の人々の水彩画" />
+              <img src="assets/world.webp" data-t-alt="altWorld" alt="地球の上を円を描いて舞う白龍と、見上げる世界の人々の水彩画" />
             </div>
             <div class="body">
-              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2>龍とともに、世界をひとつに。</h2></div>
-              <p>龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。</p>
-              <p>私は龍を通じて、人と人とのご縁を結び、それぞれの持つ可能性や創造性を広げていきたいと願っています。</p>
+              <div class="sec-head"><div class="orn" aria-hidden="true">◆</div><h2 data-t="h12">龍とともに、世界をひとつに。</h2></div>
+              <p data-t="p12a">龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。</p>
+              <p data-t="p12b">私は龍を通じて、人と人とのご縁を結び、それぞれの持つ可能性や創造性を広げていきたいと願っています。</p>
               <div class="pageno">― 12 ―</div>
             </div>
           </div>
@@ -672,12 +666,12 @@
         <div class="sheet">
           <div class="face front">
             <div class="art tall">
-              <img src="assets/lotus.webp" alt="白い蓮の花とともに静かに佇む白龍の絵" />
+              <img src="assets/lotus.webp" data-t-alt="altLotus" alt="白い蓮の花とともに静かに佇む白龍の絵" />
             </div>
             <div class="body">
-              <p>一人の職人として始まった歩みは、今、新たな仲間たちとともに世界へ向かおうとしています。</p>
-              <p>龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。</p>
-              <p>それが、私・大坪與七郎のこれからの使命です。</p>
+              <p data-t="p13a">一人の職人として始まった歩みは、今、新たな仲間たちとともに世界へ向かおうとしています。</p>
+              <p data-t="p13b">龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。</p>
+              <p data-t="p13c">それが、私・大坪與七郎のこれからの使命です。</p>
               <div class="pageno">― 13 ―</div>
             </div>
           </div>
@@ -691,12 +685,12 @@
               <img src="assets/cover.webp" alt="" />
             </div>
             <div class="final-body">
-              <img class="sensei-photo" src="assets/sensei.jpg" alt="大坪與七郎先生の写真" />
-              <p class="sensei-name">大坪 與七郎</p>
-              <p class="sign-catch">〜龍とともに、世界をひとつに〜</p>
+              <img class="sensei-photo" src="assets/sensei.jpg" data-t-alt="altSensei" alt="大坪與七郎先生の写真" />
+              <p class="sensei-name" data-t="senseiName">大坪 與七郎</p>
+              <p class="sign-catch" data-t="signCatch">〜龍とともに、世界をひとつに〜</p>
               <p class="sign-academy">DRAGON SQUARE ACADEMY</p>
-              <p class="sign-name">創設者　大坪與七郎</p>
-              <div class="owari">おわり</div>
+              <p class="sign-name" data-t="signName">創設者　大坪與七郎</p>
+              <div class="owari" data-t="owari">おわり</div>
             </div>
           </div>
           <div class="face back" aria-hidden="true"><div class="back-mark">龍</div></div>
@@ -706,12 +700,12 @@
     </div>
 
     <div class="controls">
-      <button class="nav-btn" id="prevBtn" type="button" aria-label="前のページへ">‹ まえへ</button>
+      <button class="nav-btn" id="prevBtn" type="button" data-t="prevBtn" data-t-aria="prevAria" aria-label="前のページへ">‹ まえへ</button>
       <div class="dots" id="dots" role="group" aria-label="ページを選ぶ"></div>
-      <button class="nav-btn" id="nextBtn" type="button" aria-label="次のページへ">つぎへ ›</button>
+      <button class="nav-btn" id="nextBtn" type="button" data-t="nextBtn" data-t-aria="nextAria" aria-label="次のページへ">つぎへ ›</button>
     </div>
     <div class="page-label" id="pageLabel" aria-live="polite"></div>
-    <button class="restart" id="restartBtn" type="button" hidden>↺ 表紙にもどる</button>
+    <button class="restart" id="restartBtn" type="button" data-t="restartBtn" hidden>↺ 表紙にもどる</button>
 
     <script>
       (function () {
@@ -720,7 +714,6 @@
         var totalPages = pageNames.length; // 15
         var maxState = totalPages - 1;
         var state = 0;
-        // 言語切り替えでページが再読み込みされても、めくっていたページに戻れるよう復元する
         try {
           var savedPage = parseInt(sessionStorage.getItem('ehon-page'), 10);
           if (!isNaN(savedPage) && savedPage >= 0 && savedPage <= maxState) state = savedPage;
@@ -739,7 +732,7 @@
             var d = document.createElement('button');
             d.type = 'button';
             d.className = 'dot';
-            d.setAttribute('aria-label', pageNames[idx] + 'へ');
+            d.setAttribute('aria-label', pageNames[idx]);
             d.addEventListener('click', function () { goToPage(idx); });
             dotsWrap.appendChild(d);
             dots.push(d);
@@ -760,6 +753,15 @@
           book.classList.toggle('done', state > 0);
           try { sessionStorage.setItem('ehon-page', String(state)); } catch (e) {}
         }
+
+        // 言語切り替え時にページ名とドットのラベルを差し替えて再描画する
+        window.__ehonApplyPageNames = function (names) {
+          if (names && names.length === totalPages) {
+            pageNames = names;
+            dots.forEach(function (d, i) { d.setAttribute('aria-label', pageNames[i]); });
+          }
+          render();
+        };
 
         function goToPage(idx) {
           if (idx === state) return;
@@ -800,103 +802,342 @@
     </script>
 
     <script>
+      // ============================================================
+      // 実際の翻訳文（機械翻訳ウィジェットは使わない）
+      // GitHub版では story/index.html（日本語）＋ index.en.html /
+      // index.ko.html / index.zh.html に分割できるよう、言語ごとに
+      // 全文をここへ分離して収録している。
+      // 方針：固有名詞（龍体フトマニ書・開運龍書・フトマニ図など）は
+      // 原語の読みを保ち、先生の名前は各言語の表記ルールに従う。
+      // ============================================================
       (function () {
-        var switching = false;
-        var statusEl = document.getElementById('langStatus');
-        var SWITCH_MSG = {
-          ja: '日本語に切り替えています…',
-          en: 'Switching to English…',
-          ko: '한국어로 전환 중…',
-          'zh-CN': '正在切换到中文…'
+        var PAGE_NAMES = {
+          ja: ['表紙', 'はじまり（1）', 'はじまり（2）', 'はじまり（3）', '職人として、表現者として（1）', '職人として、表現者として（2）', '職人として、表現者として（3）', '龍との対話、そして新たな創作へ（1）', '龍との対話、そして新たな創作へ（2）', '龍との対話、そして新たな創作へ（3）', '龍のご縁を、人から人へ（1）', '龍のご縁を、人から人へ（2）', '龍とともに、世界をひとつに。（1）', '龍とともに、世界をひとつに。（2）', 'おわり・署名'],
+          en: ['Cover', 'The Beginning (1)', 'The Beginning (2)', 'The Beginning (3)', 'As a Craftsman, As an Artist (1)', 'As a Craftsman, As an Artist (2)', 'As a Craftsman, As an Artist (3)', 'In Dialogue with the Dragon (1)', 'In Dialogue with the Dragon (2)', 'In Dialogue with the Dragon (3)', 'From Person to Person (1)', 'From Person to Person (2)', 'With the Dragon, One World (1)', 'With the Dragon, One World (2)', 'The End · Signature'],
+          ko: ['표지', '시작 (1)', '시작 (2)', '시작 (3)', '장인으로서, 표현자로서 (1)', '장인으로서, 표현자로서 (2)', '장인으로서, 표현자로서 (3)', '용과의 대화 (1)', '용과의 대화 (2)', '용과의 대화 (3)', '사람에서 사람으로 (1)', '사람에서 사람으로 (2)', '용과 함께, 세계를 하나로 (1)', '용과 함께, 세계를 하나로 (2)', '끝 · 서명'],
+          zh: ['封面', '开篇 (1)', '开篇 (2)', '开篇 (3)', '作为工匠，作为表现者 (1)', '作为工匠，作为表现者 (2)', '作为工匠，作为表现者 (3)', '与龙对话 (1)', '与龙对话 (2)', '与龙对话 (3)', '把龙的缘分传递下去 (1)', '把龙的缘分传递下去 (2)', '与龙同行，让世界成为一体 (1)', '与龙同行，让世界成为一体 (2)', '结尾 · 署名']
         };
 
-        // 現在の言語は googtrans クッキーから判定する（再読み込み後のボタン表示の復元用）
-        function currentLang() {
-          var m = /(?:^|;\s*)googtrans=([^;]*)/.exec(document.cookie || '');
-          if (m) {
-            var v = m[1];
-            try { v = decodeURIComponent(v); } catch (e) {}
-            if (/\/en$/.test(v)) return 'en';
-            if (/\/ko$/.test(v)) return 'ko';
-            if (/\/zh-CN$/.test(v)) return 'zh-CN';
-            if (/\/ja$/.test(v)) return 'ja';
+        var T = {
+          ja: {
+            docTitle: '大坪與七郎物語',
+            bookAria: '絵本 大坪與七郎物語。右側をタップで次のページ、左側をタップで前のページへ。',
+            dotsAria: 'ページを選ぶ',
+            lead: 'ページの右側をタップすると、紙がめくれて次へ進みます。<br />左側をタップすると、ひとつ戻ります。<span class="hint-arrow">（スワイプでもめくれます）</span>',
+            coverKicker: 'えほん',
+            coverTitle: '大坪與七郎<br />物語',
+            coverSub: '〜龍に導かれ、龍とともに歩む〜',
+            coverBy: '龍体フトマニ書の会　代表・大坪與七郎',
+            p1a: '私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。',
+            p1b: '明治43年、私の曾祖父である初代・與七郎は、岐阜県郡上市から名古屋へ移り、暖簾業を始めました。',
+            p2: 'その際、工房の敷地の中央に祠を建て、白龍をお祀りしたと伝えられています。毎朝、仕事に取り掛かる前には祝詞を奏上し、龍神様に手を合わせていたそうです。',
+            p3a: '私は幼い頃から、その姿を見よう見まねで受け継ぎ、自然と龍神様に手を合わせるようになりました。',
+            p3b: '今振り返れば、それが私と龍との長いご縁の始まりだったのかもしれません。',
+            h4: '職人として、表現者として',
+            p4a: '私は長年、染色や旗づくりに携わり、布と向き合ってきました。',
+            p4b: '一枚の布に色を重ね、模様を染め、そこに命を吹き込んでいく。',
+            p5a: 'ものづくりの世界で培ってきた経験と感性は、やがて龍を表現する独自の創作へとつながっていきました。',
+            p5cap: '創業明治四十三年　手染めのれん専門店「大坪旗店」',
+            p6a: '龍体文字、フトマニ図、そして龍を描く書。',
+            p6b: '目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。',
+            h7: '龍との対話、そして新たな創作へ',
+            p7a: '龍とのご縁を深く意識するようになった頃から、龍の存在を身近に感じるようになりました。',
+            p7b: 'そのご縁の中で生まれたのが、龍体フトマニ書や開運龍書です。',
+            p8a: '自ら染め上げた麻布に、純金や純銀を用いて龍体文字やフトマニ図を描く。',
+            p8b: '開運龍書では、龍神祝詞を唱えながら筆を走らせ、龍の導きを感じて一枚の作品を仕上げていきます。',
+            p9a: 'また、令和4年の夏、八大龍王像とのご縁をいただいたことをきっかけに、八大龍王カードが誕生しました。',
+            p9b: 'それは、私にとって新たな創作の扉が開いた出来事でした。',
+            h10: '龍のご縁を、人から人へ',
+            p10a: '私が大切にしているのは、自分一人で龍の世界を広げることではありません。',
+            p10b: '龍体フトマニ書、開運龍書、龍にまつわる講座やカードリーディングなど、これまで培ってきた技術や経験を、一人でも多くの方に伝えていきたいと考えています。',
+            p11a: 'そして、それぞれが持っている才能や個性を活かし、自分らしい活動へとつなげてほしい。',
+            p11b: 'その想いから生まれたのが、ドラゴンスクエア・アカデミーです。',
+            h12: '龍とともに、世界をひとつに。',
+            p12a: '龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。',
+            p12b: '私は龍を通じて、人と人とのご縁を結び、それぞれの持つ可能性や創造性を広げていきたいと願っています。',
+            p13a: '一人の職人として始まった歩みは、今、新たな仲間たちとともに世界へ向かおうとしています。',
+            p13b: '龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。',
+            p13c: 'それが、私・大坪與七郎のこれからの使命です。',
+            senseiName: '大坪 與七郎',
+            signCatch: '〜龍とともに、世界をひとつに〜',
+            signName: '創設者　大坪與七郎',
+            owari: 'おわり',
+            prevBtn: '‹ まえへ',
+            nextBtn: 'つぎへ ›',
+            restartBtn: '↺ 表紙にもどる',
+            prevAria: '前のページへ',
+            nextAria: '次のページへ',
+            altCover: '紺色の空に雲をまとって円を描く、羽のない白い龍の水彩画',
+            altStreet: '明治43年の名古屋の町並みと、藍の暖簾がかかる染物店の水彩画',
+            altShrine: '工房の庭の中央に建つ祠と、その上を守るように舞う白龍の水彩画',
+            altBoy: '祠の前で手を合わせる少年と、雲のあいだから見守る白龍の水彩画',
+            altDye: '藍染めの旗や布が干された染物工房と、染め桶をかき混ぜる職人の水彩画',
+            altHata: '大坪旗店の看板と、若き日の大坪與七郎の写真',
+            altCloth: '藍染めの麻布に金のフトマニ図が描かれた工房の水彩画',
+            altMeeting: '霧の川辺で、金色の雲から現れた羽のない龍を見上げる職人の水彩画',
+            altCalligraphy: '金泥の筆で龍のような渦巻く文字を描く手と、紙の上に現れた小さな龍の水彩画',
+            altCards: '八大龍王のカードと龍王像、霧の中の白龍の水彩画',
+            altLesson: '大きな布に金の龍を描く先生と、真剣に見守る生徒たちの水彩画',
+            altFriends: '机を囲んで龍の書を描き、笑い合う仲間たちの水彩画',
+            altWorld: '地球の上を円を描いて舞う白龍と、見上げる世界の人々の水彩画',
+            altLotus: '白い蓮の花とともに静かに佇む白龍の絵',
+            altSensei: '大坪與七郎先生の写真'
+          },
+          en: {
+            docTitle: 'The Story of Yoshichiro Otsubo',
+            bookAria: 'Picture book: The Story of Yoshichiro Otsubo. Tap the right side for the next page, the left side for the previous page.',
+            dotsAria: 'Choose a page',
+            lead: 'Tap the right side of a page and the paper turns to the next page.<br />Tap the left side to go back one page. <span class="hint-arrow">(You can also swipe to turn pages)</span>',
+            coverKicker: 'PICTURE BOOK',
+            coverTitle: 'The Story of<br />Yoshichiro Otsubo',
+            coverSub: '— Guided by the Dragon, Walking with the Dragon —',
+            coverBy: 'Yoshichiro Otsubo, Representative of the Ryutai Futomani Calligraphy Association',
+            p1a: 'My connection with the dragon goes back to the time of my distant ancestors.',
+            p1b: 'In 1910, my great-grandfather, the first Yoshichiro, moved from Gujo City in Gifu Prefecture to Nagoya and started a noren (shop curtain) business.',
+            p2: 'At that time, he built a small shrine in the center of the workshop grounds and enshrined the White Dragon there, so the story has been passed down. Every morning, before beginning work, he would offer a Shinto prayer and put his hands together before the dragon deity.',
+            p3a: 'From a young age, I watched him and imitated what he did, and naturally began putting my hands together before the dragon deity myself.',
+            p3b: 'Looking back now, that may have been the beginning of my long connection with the dragon.',
+            h4: 'As a Craftsman, As an Artist',
+            p4a: 'For many years, I have worked with cloth — dyeing fabrics and making flags.',
+            p4b: 'Layering color onto a single piece of cloth, dyeing patterns into it, and breathing life into it.',
+            p5a: 'The experience and sensibility I cultivated in the world of craftsmanship eventually led me to my own unique creations that express the dragon.',
+            p5cap: 'Founded in 1910 · Otsubo Flag Shop, specialists in hand-dyed noren curtains',
+            p6a: 'Ryutai (dragon-body) characters, Futomani diagrams, and calligraphy that depicts dragons.',
+            p6b: 'It is not only about creating a visible form. What I have always valued is the feeling and intention poured into each work.',
+            h7: 'In Dialogue with the Dragon — Toward New Creations',
+            p7a: 'As I became deeply aware of my connection with the dragon, I began to feel its presence close beside me.',
+            p7b: 'Out of that connection were born Ryutai Futomani calligraphy and Kaiun Ryusho, good-fortune dragon calligraphy.',
+            p8a: 'On hemp cloth that I dye myself, I paint Ryutai characters and Futomani diagrams using pure gold and pure silver.',
+            p8b: 'In Kaiun Ryusho, I chant the Dragon Deity Prayer as I move the brush, feeling the dragon’s guidance as I complete each work.',
+            p9a: 'Then, in the summer of 2022, a connection with the statues of the Eight Great Dragon Kings led to the creation of the Eight Great Dragon Kings cards.',
+            p9b: 'For me, it was the moment a new door of creation opened.',
+            h10: 'Passing the Dragon’s Connection from Person to Person',
+            p10a: 'What I value is not expanding the world of the dragon all by myself.',
+            p10b: 'Through Ryutai Futomani calligraphy, Kaiun Ryusho, lectures about dragons, and card readings, I hope to pass on the techniques and experience I have built up to as many people as possible.',
+            p11a: 'And I hope that each person will draw on their own talents and individuality, and connect them to activities that are truly their own.',
+            p11b: 'It was from this wish that Dragon Square Academy was born.',
+            h12: 'With the Dragon, One World.',
+            p12a: 'The dragon is a being that has lived in the hearts of many people, transcending differences of country, ethnicity, and culture.',
+            p12b: 'Through the dragon, I wish to connect people with one another, and to expand each person’s possibilities and creativity.',
+            p13a: 'A journey that began with a single craftsman is now setting out into the world together with new companions.',
+            p13b: 'Grateful for my connection with the dragon, I will share the dragon’s heart and pass it on to the next generation.',
+            p13c: 'That is the mission I, Yoshichiro Otsubo, will carry forward.',
+            senseiName: 'YOSHICHIRO OTSUBO',
+            signCatch: '— With the Dragon, One World —',
+            signName: 'Founder · Yoshichiro Otsubo',
+            owari: 'The End',
+            prevBtn: '‹ Back',
+            nextBtn: 'Next ›',
+            restartBtn: '↺ Back to the cover',
+            prevAria: 'Previous page',
+            nextAria: 'Next page',
+            altCover: 'Watercolor of a white, wingless dragon coiling in a circle amid clouds in an indigo sky',
+            altStreet: 'Watercolor of a Nagoya street in 1910 and a dye shop with an indigo noren curtain',
+            altShrine: 'Watercolor of a small shrine in the center of a workshop garden, watched over by a white dragon',
+            altBoy: 'Watercolor of a boy praying before the shrine while a white dragon watches from between the clouds',
+            altDye: 'Watercolor of a dyeing workshop with indigo flags and cloth hanging to dry, and a craftsman stirring a dye vat',
+            altHata: 'Photograph of the Otsubo Flag Shop sign and a young Yoshichiro Otsubo',
+            altCloth: 'Watercolor of a workshop with a golden Futomani diagram painted on indigo-dyed hemp cloth',
+            altMeeting: 'Watercolor of a craftsman looking up at a wingless dragon emerging from golden clouds by a misty river',
+            altCalligraphy: 'Watercolor of a hand painting swirling, dragon-like characters with a gold brush, and a small dragon appearing on the paper',
+            altCards: 'Watercolor of the Eight Great Dragon Kings cards and dragon king statues, with a white dragon in the mist',
+            altLesson: 'Watercolor of a teacher painting a golden dragon on a large cloth while students watch intently',
+            altFriends: 'Watercolor of companions painting dragon calligraphy around a table, laughing together',
+            altWorld: 'Watercolor of a white dragon circling above the Earth as people around the world look up',
+            altLotus: 'Painting of a white dragon resting quietly beside a white lotus flower',
+            altSensei: 'Photograph of Yoshichiro Otsubo'
+          },
+          ko: {
+            docTitle: '오쓰보 요시치로 이야기',
+            bookAria: '그림책 오쓰보 요시치로 이야기. 오른쪽을 탭하면 다음 페이지, 왼쪽을 탭하면 이전 페이지로 이동합니다.',
+            dotsAria: '페이지 선택',
+            lead: '페이지의 오른쪽을 탭하면 종이가 넘어가 다음으로 진행합니다.<br />왼쪽을 탭하면 한 페이지 돌아갑니다. <span class="hint-arrow">(스와이프로도 넘길 수 있습니다)</span>',
+            coverKicker: '그림책',
+            coverTitle: '오쓰보 요시치로<br />이야기',
+            coverSub: '〜용의 인도를 받아, 용과 함께 걷다〜',
+            coverBy: '류타이 후토마니 서예회 대표 · 오쓰보 요시치로',
+            p1a: '저와 용의 인연은 먼 조상 대까지 거슬러 올라갑니다.',
+            p1b: '1910년(메이지 43년), 저의 증조부인 초대 요시치로는 기후현 구조시에서 나고야로 이주하여 노렌(가게 휘장) 일을 시작했습니다.',
+            p2: '그때 작업장 부지 중앙에 사당을 짓고 백룡을 모셨다고 전해집니다. 매일 아침, 일을 시작하기 전에 축사를 올리고 용신님께 합장했다고 합니다.',
+            p3a: '저는 어릴 때부터 그 모습을 보고 따라 하며, 자연스럽게 용신님께 합장하게 되었습니다.',
+            p3b: '지금 돌아보면, 그것이 저와 용의 오랜 인연의 시작이었는지도 모릅니다.',
+            h4: '장인으로서, 표현자로서',
+            p4a: '저는 오랫동안 염색과 깃발 만들기에 종사하며 천과 마주해 왔습니다.',
+            p4b: '한 장의 천에 색을 겹치고, 무늬를 물들이며, 거기에 생명을 불어넣는 일.',
+            p5a: '제작의 세계에서 쌓아 온 경험과 감성은, 이윽고 용을 표현하는 독자적인 창작으로 이어졌습니다.',
+            p5cap: '1910년 창업 · 손염색 노렌 전문점 ‘오쓰보 깃발점’',
+            p6a: '류타이(용체) 문자, 후토마니 도형, 그리고 용을 그리는 서예.',
+            p6b: '눈에 보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담는가. 저는 그 점을 소중히 여겨 왔습니다.',
+            h7: '용과의 대화, 그리고 새로운 창작으로',
+            p7a: '용과의 인연을 깊이 의식하게 된 무렵부터, 용의 존재를 가까이에서 느끼게 되었습니다.',
+            p7b: '그 인연 속에서 태어난 것이 류타이 후토마니 서예와 개운 용 서예입니다.',
+            p8a: '직접 물들인 삼베에 순금과 순은을 사용하여 류타이 문자와 후토마니 도형을 그립니다.',
+            p8b: '개운 용 서예에서는 용신 축사를 외우며 붓을 달리고, 용의 인도를 느끼며 한 장의 작품을 완성해 갑니다.',
+            p9a: '또한 2022년 여름, 팔대용왕상과의 인연을 맺은 것을 계기로 팔대용왕 카드가 탄생했습니다.',
+            p9b: '그것은 저에게 새로운 창작의 문이 열린 사건이었습니다.',
+            h10: '용의 인연을, 사람에서 사람으로',
+            p10a: '제가 소중히 여기는 것은, 혼자서 용의 세계를 넓혀 가는 것이 아닙니다.',
+            p10b: '류타이 후토마니 서예, 개운 용 서예, 용에 관한 강좌와 카드 리딩 등, 지금까지 쌓아 온 기술과 경험을 한 분이라도 더 많은 분들께 전하고 싶습니다.',
+            p11a: '그리고 각자가 가진 재능과 개성을 살려, 자신다운 활동으로 이어 가기를 바랍니다.',
+            p11b: '그 마음에서 태어난 것이 드래곤 스퀘어 아카데미입니다.',
+            h12: '용과 함께, 세계를 하나로.',
+            p12a: '용은 나라와 민족, 문화의 차이를 넘어, 많은 사람들의 마음속에 그려져 온 존재입니다.',
+            p12b: '저는 용을 통해 사람과 사람의 인연을 맺고, 각자가 가진 가능성과 창조성을 넓혀 가고 싶습니다.',
+            p13a: '한 사람의 장인으로 시작된 걸음은, 지금 새로운 동료들과 함께 세계를 향해 나아가려 하고 있습니다.',
+            p13b: '용과의 인연에 감사하며, 용의 마음을 전하고 다음 세대로 이어 가는 것.',
+            p13c: '그것이 저, 오쓰보 요시치로의 앞으로의 사명입니다.',
+            senseiName: '오쓰보 요시치로',
+            signCatch: '〜용과 함께, 세계를 하나로〜',
+            signName: '창설자 오쓰보 요시치로',
+            owari: '끝',
+            prevBtn: '‹ 이전으로',
+            nextBtn: '다음으로 ›',
+            restartBtn: '↺ 표지로 돌아가기',
+            prevAria: '이전 페이지로',
+            nextAria: '다음 페이지로',
+            altCover: '남색 하늘에 구름을 두르고 원을 그리는, 날개 없는 백룡의 수채화',
+            altStreet: '1910년 나고야의 거리 풍경과 남색 노렌이 걸린 염색 가게의 수채화',
+            altShrine: '작업장 정원의 중앙에 세워진 사당과, 그 위를 지키듯 나는 백룡의 수채화',
+            altBoy: '사당 앞에서 합장하는 소년과 구름 사이에서 지켜보는 백룡의 수채화',
+            altDye: '남색 깃발과 천이 널린 염색 작업장과 염색 통을 젓는 장인의 수채화',
+            altHata: '오쓰보 깃발점의 간판과 젊은 시절 오쓰보 요시치로의 사진',
+            altCloth: '남색으로 물들인 삼베에 금색 후토마니 도형이 그려진 작업장의 수채화',
+            altMeeting: '안개 낀 강가에서 금빛 구름에서 나타난 날개 없는 용을 올려다보는 장인의 수채화',
+            altCalligraphy: '금니 붓으로 용처럼 소용돌이치는 문자를 그리는 손과 종이 위에 나타난 작은 용의 수채화',
+            altCards: '팔대용왕 카드와 용왕상, 안개 속 백룡의 수채화',
+            altLesson: '큰 천에 금색 용을 그리는 선생님과 진지하게 지켜보는 제자들의 수채화',
+            altFriends: '책상을 둘러싸고 용의 서예를 그리며 함께 웃는 동료들의 수채화',
+            altWorld: '지구 위에서 원을 그리며 나는 백룡과 올려다보는 세계 사람들의 수채화',
+            altLotus: '하얀 연꽃과 함께 조용히 서 있는 백룡의 그림',
+            altSensei: '오쓰보 요시치로 선생님의 사진'
+          },
+          zh: {
+            docTitle: '大坪与七郎的故事',
+            bookAria: '绘本《大坪与七郎的故事》。点击右侧进入下一页，点击左侧返回上一页。',
+            dotsAria: '选择页面',
+            lead: '点击页面的右侧，书页就会翻过去，进入下一页。<br />点击左侧，则返回上一页。<span class="hint-arrow">（也可以滑动翻页）</span>',
+            coverKicker: '绘本',
+            coverTitle: '大坪与七郎<br />的故事',
+            coverSub: '〜受龙的指引，与龙同行〜',
+            coverBy: '龙体 Futomani 书法会 代表 · 大坪与七郎',
+            p1a: '我与龙的缘分，可以追溯到遥远的祖先时代。',
+            p1b: '1910年（明治43年），我的曾祖父、第一代与七郎从岐阜县郡上市移居到名古屋，开始经营门帘生意。',
+            p2: '据说当时，他在工坊用地的中央建了一座小祠堂，供奉白龙。每天早上，在开始工作之前，他都会诵念祝词，向龙神合掌祈祷。',
+            p3a: '我从小看着他的样子有样学样，自然而然地开始向龙神合掌祈祷。',
+            p3b: '如今回想起来，那或许就是我与龙漫长缘分的开始。',
+            h4: '作为工匠，作为表现者',
+            p4a: '多年来，我一直从事染色和旗帜制作，与布料打交道。',
+            p4b: '在一块布上层层叠加色彩，染出花纹，为它注入生命。',
+            p5a: '在手工艺世界中积累的经验与感性，最终通向了表现龙的独特创作。',
+            p5cap: '创业于1910年 · 手染门帘专卖店“大坪旗店”',
+            p6a: '龙体文字、Futomani 图，以及描绘龙的书法。',
+            p6b: '不仅仅是做出看得见的形状，更重要的是为作品倾注怎样的心意。这一点，我一直非常珍视。',
+            h7: '与龙对话，迈向新的创作',
+            p7a: '自从深刻意识到与龙的缘分以来，我开始感到龙的存在就在身边。',
+            p7b: '正是在这份缘分中，诞生了龙体 Futomani 书法和开运龙书。',
+            p8a: '在我亲手染制的麻布上，用纯金、纯银描绘龙体文字和 Futomani 图。',
+            p8b: '在开运龙书中，我一边诵念龙神祝词一边运笔，感受着龙的指引，完成一幅幅作品。',
+            p9a: '此外，2022年夏天，因与八大龙王像结缘，八大龙王卡由此诞生。',
+            p9b: '对我而言，那是一扇新的创作之门开启的时刻。',
+            h10: '把龙的缘分，从一个人传给另一个人',
+            p10a: '我所珍视的，并不是独自一人去拓展龙的世界。',
+            p10b: '龙体 Futomani 书法、开运龙书、与龙相关的讲座和卡牌解读等——我希望把至今积累的技术与经验，传授给尽可能多的人。',
+            p11a: '也希望每一个人都能发挥自己的才能与个性，走出属于自己的道路。',
+            p11b: '正是出于这份心愿，Dragon Square Academy 应运而生。',
+            h12: '与龙同行，让世界成为一体。',
+            p12a: '龙超越了国家、民族与文化的差异，是长久以来描绘在许多人心中的存在。',
+            p12b: '我希望通过龙，结起人与人之间的缘分，拓展每个人的可能性与创造力。',
+            p13a: '始于一位工匠的步伐，如今正与新的伙伴们一起，迈向世界。',
+            p13b: '感恩与龙的缘分，传递龙的心意，并将其传承给下一代。',
+            p13c: '这，就是我大坪与七郎今后的使命。',
+            senseiName: '大坪 与七郎',
+            signCatch: '〜与龙同行，让世界成为一体〜',
+            signName: '创立者 大坪与七郎',
+            owari: '完',
+            prevBtn: '‹ 上一页',
+            nextBtn: '下一页 ›',
+            restartBtn: '↺ 回到封面',
+            prevAria: '上一页',
+            nextAria: '下一页',
+            altCover: '水彩画：靛蓝天空中，一条无翼白龙裹着云朵盘成圆圈',
+            altStreet: '水彩画：1910年名古屋的街道与挂着靛蓝门帘的染坊',
+            altShrine: '水彩画：工坊庭院中央的小祠堂与在上方守护的白龙',
+            altBoy: '水彩画：在祠堂前合掌的少年与从云间守望的白龙',
+            altDye: '水彩画：晾着靛蓝旗帜和布料的染坊与搅拌染缸的工匠',
+            altHata: '照片：大坪旗店的招牌与年轻时的大坪与七郎',
+            altCloth: '水彩画：靛蓝麻布上绘有金色 Futomani 图的工坊',
+            altMeeting: '水彩画：在雾气弥漫的河边，工匠仰望从金色云朵中现身的无翼之龙',
+            altCalligraphy: '水彩画：用金泥笔描绘如龙般盘旋文字的手与纸上浮现的小龙',
+            altCards: '水彩画：八大龙王卡与龙王像，以及雾中的白龙',
+            altLesson: '水彩画：老师在大布上描绘金龙，学生们认真观看',
+            altFriends: '水彩画：伙伴们围桌描绘龙的书法，欢笑在一起',
+            altWorld: '水彩画：白龙在地球上方盘旋飞舞，世界各地的人们仰望着它',
+            altLotus: '白莲花旁静静伫立的白龙之画',
+            altSensei: '大坪与七郎先生的照片'
           }
-          return 'ja';
-        }
+        };
 
-        // googtrans クッキーを設定／削除する。Google翻訳ウィジェットは
-        // ページ読み込み時にこのクッキーを読んで翻訳を適用するので、確実に切り替わる。
-        function setGoogTransCookie(lang) {
-          var host = window.location.hostname || '';
-          var past = 'Thu, 01 Jan 1970 00:00:00 GMT';
-          var list;
-          if (lang === 'ja') {
-            list = [
-              'googtrans=; path=/; expires=' + past,
-              'googtrans=; path=/; domain=' + host + '; expires=' + past,
-              'googtrans=; path=/; domain=.' + host + '; expires=' + past
-            ];
-          } else {
-            var val = '/ja/' + lang;
-            list = [
-              'googtrans=' + val + '; path=/; max-age=31536000',
-              'googtrans=' + val + '; path=/; domain=' + host + '; max-age=31536000',
-              'googtrans=' + val + '; path=/; domain=.' + host + '; max-age=31536000'
-            ];
-          }
-          list.forEach(function (c) {
-            if (c.indexOf('domain=;') !== -1 || c.indexOf('domain=.;') !== -1) return;
-            try { document.cookie = c; } catch (e) {}
+        var HTML_LANG = { ja: 'ja', en: 'en', ko: 'ko', zh: 'zh-CN' };
+        var current = 'ja';
+
+        function applyLang(lang) {
+          if (!T[lang]) lang = 'ja';
+          current = lang;
+          var d = T[lang];
+          document.documentElement.lang = HTML_LANG[lang];
+          document.title = d.docTitle;
+          document.querySelectorAll('[data-t]').forEach(function (el) {
+            var k = el.getAttribute('data-t');
+            if (d[k] != null) el.innerHTML = d[k];
           });
-        }
-
-        function setActive(lang) {
-          var btns = document.querySelectorAll('.lang-btn');
-          btns.forEach(function (b) {
+          document.querySelectorAll('[data-t-alt]').forEach(function (el) {
+            var k = el.getAttribute('data-t-alt');
+            if (d[k] != null) el.setAttribute('alt', d[k]);
+          });
+          document.querySelectorAll('[data-t-aria]').forEach(function (el) {
+            var k = el.getAttribute('data-t-aria');
+            if (d[k] != null) el.setAttribute('aria-label', d[k]);
+          });
+          var book = document.getElementById('book');
+          if (book) book.setAttribute('aria-label', d.bookAria);
+          var dots = document.getElementById('dots');
+          if (dots) dots.setAttribute('aria-label', d.dotsAria);
+          document.querySelectorAll('.lang-btn').forEach(function (b) {
             var on = b.getAttribute('data-lang') === lang;
             b.classList.toggle('is-active', on);
             b.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
-          try { document.documentElement.lang = (lang === 'zh-CN' ? 'zh-CN' : lang); } catch (e) {}
-        }
-
-        function requestLang(lang) {
-          if (switching) return;
-          if (lang === currentLang()) return;
-          switching = true;
-          setActive(lang);
-          document.querySelectorAll('.lang-btn').forEach(function (b) { b.disabled = true; });
-          if (statusEl) {
-            statusEl.textContent = SWITCH_MSG[lang] || SWITCH_MSG.ja;
-            statusEl.hidden = false;
+          if (typeof window.__ehonApplyPageNames === 'function') {
+            window.__ehonApplyPageNames(PAGE_NAMES[lang]);
           }
-          // めくっていたページ位置を保存してから、クッキーを設定して再読み込みする
+          try { sessionStorage.setItem('ehon-lang', lang); } catch (e) {}
           try {
-            if (typeof window.__ehonGetPage === 'function') {
-              sessionStorage.setItem('ehon-page', String(window.__ehonGetPage()));
-            }
+            var url = new URL(window.location.href);
+            if (lang === 'ja') url.searchParams.delete('lang');
+            else url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
           } catch (e) {}
-          setGoogTransCookie(lang);
-          setTimeout(function () { window.location.reload(); }, 60);
         }
 
         document.querySelectorAll('.lang-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            requestLang(btn.getAttribute('data-lang'));
+            var lang = btn.getAttribute('data-lang');
+            if (lang !== current) applyLang(lang);
           });
         });
 
-        // 読み込み時：クッキーから現在の言語を復元し、選択中ボタンの表示に反映する
-        setActive(currentLang());
-
-        window.googleTranslateElementInit = function () {
-          new google.translate.TranslateElement(
-            { pageLanguage: 'ja', includedLanguages: 'en,ko,zh-CN,ja', autoDisplay: false },
-            'google_translate_element'
-          );
-        };
+        // 初期言語：URLの ?lang= を最優先し、なければ前回の選択を引き継ぐ
+        var initial = 'ja';
+        try {
+          var q = new URLSearchParams(window.location.search).get('lang');
+          if (q && T[q]) initial = q;
+          else {
+            var saved = sessionStorage.getItem('ehon-lang');
+            if (saved && T[saved]) initial = saved;
+          }
+        } catch (e) {}
+        if (initial !== 'ja') applyLang(initial);
       })();
     </script>
-    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
   </body>
 </html>
