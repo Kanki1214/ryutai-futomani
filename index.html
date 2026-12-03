@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>龍体フトマニ書の会 講座のご案内｜リニューアル サンプル案</title>
+<title>龍体フトマニ書の会 講座のご案内</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -55,16 +55,6 @@ line-height: 1.8;
 img { max-width: 100%; display: block;}
 a { color: inherit;}
 .mincho { font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;}
-
-/* ---------- サンプル表示バー ---------- */
-.sample-bar {
-background: var(--navy-deep);
-color: #d9c98f;
-text-align: center;
-font-size: 0.78rem;
-letter-spacing: 0.14em;
-padding: 0.45rem 1rem;
-}
 
 /* ---------- ヒーロー ---------- */
 .hero {
@@ -421,7 +411,7 @@ box-shadow: var(--shadow); padding: 2.2rem 1.5rem 2.4rem; max-width: 780px; marg
 @media (min-width: 640px) { .story-paper { padding: 2.8rem 3rem 3rem; } }
 .story-paper .story-catch {
 font-family: "Shippori Mincho B1", serif; text-align: center; font-size: 1.05rem;
-letter-spacing: 0.12em; color: var(--gold); margin: 0 0 2rem;
+letter-spacing: 0.12em; color: var(--gold); margin: 2.6rem 0 2rem;
 }
 .story-body { font-size: 0.98rem; line-height: 2.05; color: var(--ink); }
 .story-body p { margin: 0 0 1.35em; }
@@ -444,6 +434,8 @@ font-size: 0.95rem; letter-spacing: 0.22em; color: var(--navy); padding: 0.55rem
 @media (min-width: 700px) {
 .sensei-photo { float: right; width: 196px; margin: 0.25rem 0 1.2rem 1.9rem; }
 }
+/* 紙面の先頭に単独で置く場合は回り込みさせず中央に */
+.story-paper > .sensei-photo { float: none; width: min(210px, 62%); margin: 0 auto 0.6rem; }
 .story-body::after { content: ""; display: block; clear: both; }
 .story-sign { text-align: center; margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
 .story-sign .sign-catch { font-family: "Shippori Mincho B1", serif; font-size: 1.05rem; letter-spacing: 0.12em; color: var(--gold); margin: 0 0 1.1rem; }
@@ -469,7 +461,7 @@ padding: 7px; background: var(--surface); box-shadow: var(--shadow);
 .story-banner img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover;}
 
 /* ---------- 絵本「大坪與七郎物語」埋め込み ---------- */
-.story-book { max-width: 780px; margin: 2.8rem auto 0; text-align: center; }
+.story-book { max-width: 780px; margin: 1.6rem auto 0; text-align: center; }
 .story-book h3 {
 font-family: "Shippori Mincho B1", serif; font-size: 1.3rem; letter-spacing: 0.08em;
 color: var(--navy); margin: 0 0 0.6rem;
@@ -827,10 +819,6 @@ background: var(--surface); border: 1px solid var(--line); border-top: 3px solid
 box-shadow: var(--shadow); padding: 1.8rem 1.4rem 2rem;
 }
 @media (min-width: 640px) {.apply-card { padding: 2.2rem 2.4rem 2.4rem;}}
-.form-sample-note {
-text-align: center; font-size: 0.78rem; letter-spacing: 0.1em; color: var(--ink-soft);
-border: 1px dashed var(--gold); padding: 0.5rem 0.8rem; margin: 0 0 1.6rem;
-}
 .field { margin-bottom: 1.25rem;}
 .field label { display: block; font-weight: 700; font-size: 0.94rem; margin-bottom: 0.4rem; color: var(--navy);}
 @media (prefers-color-scheme: dark) {.field label { color: var(--ink);}}
@@ -939,8 +927,6 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 </div>
 <button class="opening-skip" id="openingSkip" type="button">スキップ ›</button>
 </div>
-
-<div class="sample-bar">― リニューアル サンプル案 ―</div>
 
 <!-- ヒーロー -->
 <header class="hero">
@@ -1056,13 +1042,21 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 <img src="assets/dragon-banner.webp" alt="雲の上を舞う、体に金の模様をまとった白龍の絵" />
 </figure>
 <div class="story-paper">
-<p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
-<div class="story-body">
 <figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="大坪與七郎先生の写真。タップすると、先生が黒龍 天光黒龍大神に変わる動画が全画面で再生されます">
 <img src="assets/otsubo-sensei.jpg" alt="大坪與七郎先生の紹介写真" loading="lazy" />
 <figcaption>大坪 與七郎</figcaption>
 <span class="sensei-bubble" id="senseiBubble" aria-hidden="true">実は、わたしが龍なのです</span>
 </figure>
+<div class="story-book">
+<h3>絵本で読む 大坪與七郎物語</h3>
+<p class="book-desc">ストーリーを、絵本をめくるように読める形にしました。<br />ページの端をタップ（クリック）するか、スワイプでめくれます。</p>
+<div class="story-book-frame">
+<iframe src="story/index.html" title="絵本「大坪與七郎物語」" loading="lazy"></iframe>
+</div>
+<a class="btn btn-gold book-open" href="story/index.html" target="_blank" rel="noopener">絵本を大きく開く</a>
+</div>
+<p class="story-catch">〜龍に導かれ、龍とともに歩む〜</p>
+<div class="story-body">
 <p>私と龍とのご縁は、遠い先祖の時代にまでさかのぼります。</p>
 <p>明治43年、私の曾祖父である初代・與七郎は、岐阜県郡上市から名古屋へ移り、暖簾業を始めました。</p>
 <p>その際、工房の敷地の中央に祠を建て、白龍をお祀りしたと伝えられています。毎朝、仕事に取り掛かる前には祝詞を奏上し、龍神様に手を合わせていたそうです。</p>
@@ -1106,14 +1100,6 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 <p class="sign-name">創設者　大坪與七郎</p>
 <figure class="sign-logo"><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></a></figure>
 </div>
-</div>
-<div class="story-book">
-<h3>絵本で読む 大坪與七郎物語</h3>
-<p class="book-desc">ストーリーを、絵本をめくるように読める形にしました。<br />ページの端をタップ（クリック）するか、スワイプでめくれます。</p>
-<div class="story-book-frame">
-<iframe src="story/index.html" title="絵本「大坪與七郎物語」" loading="lazy"></iframe>
-</div>
-<a class="btn btn-gold book-open" href="story/index.html" target="_blank" rel="noopener">絵本を大きく開く</a>
 </div>
 </section>
 
@@ -2084,7 +2070,6 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 ご希望の講座を選んで、必要事項をご入力ください。講座カードの「この講座で申し込む」を押すと、その講座が選ばれた状態でこのフォームが開きます。
 </p>
 <div class="apply-card">
-<p class="form-sample-note">― このフォームはリニューアル サンプル案の一部です ―</p>
 <form id="applyForm" novalidate>
 <div class="field">
 <label for="f-course">希望講座<span class="badge badge-req">必須</span></label>
@@ -2190,7 +2175,6 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 </div>
 <p class="f-name">龍体フトマニ書の会｜リーベル書作会｜龍たまの会</p>
 <p class="f-sns"><a href="https://www.instagram.com/ryutaifutomani" target="_blank" rel="noopener">Instagram</a>｜<a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener">公式LINE</a>｜<a href="https://ryutaif.base.shop/" target="_blank" rel="noopener">オンラインショップ</a></p>
-<p>このページは、現行サイト（<a href="https://www.ryutai-f.com/course/" target="_blank" rel="noopener">ryutai-f.com/course</a>）のリニューアルに向けたサンプル案です。講座内容・価格・写真は現行ページのものをそのまま掲載しています。</p>
 <p class="f-credit">HP制作：<a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">HIROKO KANKI</a></p>
 </footer>
 
