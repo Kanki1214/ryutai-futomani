@@ -908,6 +908,43 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 .top-dragon { transition: opacity 0.15s ease, visibility 0.15s ease; }
 .top-dragon:hover { transform: none; }
 }
+
+/* ---------- 言語切り替え（Google翻訳） ---------- */
+.lang-bar {
+display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+gap: 0.45rem; margin-bottom: 1.6rem;
+}
+.lang-bar .lang-label {
+font-size: 0.72rem; letter-spacing: 0.3em; color: var(--gold-pale); margin-right: 0.15rem;
+}
+.lang-btn {
+appearance: none; cursor: pointer; font-family: inherit;
+min-height: 36px; padding: 0.3rem 0.85rem;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(201, 162, 39, 0.75); border-radius: 999px;
+color: #f3ecd7; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+transition: background 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.lang-btn:hover, .lang-btn:focus { background: rgba(233, 217, 168, 0.16);}
+.lang-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px;}
+.lang-btn[aria-pressed="true"] {
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border-color: rgba(233, 217, 168, 0.9);
+}
+@media (max-width: 480px) {
+.lang-bar { justify-content: center; margin-bottom: 1.3rem;}
+.lang-btn { font-size: 0.76rem; padding: 0.3rem 0.7rem;}
+}
+/* Google翻訳の標準バナー・ガジェットは隠し、切り替えは上のボタンで行う */
+#google_translate_element {
+position: absolute; width: 1px; height: 1px; overflow: hidden;
+clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.goog-te-banner-frame.skiptranslate { display: none !important;}
+.goog-te-balloon-frame { display: none !important;}
+#goog-gt-tt { display: none !important;}
+.goog-text-highlight { background-color: transparent !important; box-shadow: none !important;}
+body { top: 0 !important;}
 </style>
 </head>
 <body>
@@ -931,6 +968,13 @@ opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px)
 <!-- ヒーロー -->
 <header class="hero">
 <div class="hero-inner">
+<div class="lang-bar notranslate" translate="no" role="group" aria-label="言語切り替え / Language / 언어 / 语言">
+<span class="lang-label" aria-hidden="true">言語</span>
+<button class="lang-btn" type="button" data-lang="ja" aria-pressed="true">日本語</button>
+<button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+<button class="lang-btn" type="button" data-lang="ko" aria-pressed="false">한국어</button>
+<button class="lang-btn" type="button" data-lang="zh-CN" aria-pressed="false">中文</button>
+</div>
 <div class="hero-logo-band" aria-label="会と関連ブランドのロゴ ― タップで各講座と公式LINEへ">
 <a class="hero-logo-item" href="#courses" data-goto-tab="basic" aria-label="龍体フトマニ書の会 ロゴ ― 講座一覧の「基本の講座」へ">
 <span class="logo-img"><img src="assets/ryutai-logo-orig.png" alt="龍体フトマニ書の会 ロゴ（龍の筆文字・RYUTAI FUTOMANI）" /></span>
@@ -2681,6 +2725,72 @@ onScroll();
 btn.addEventListener("click", function () {
 window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 });
+})();
+</script>
+
+<!-- 言語切り替え：Google翻訳ウィジェット（標準バナーは隠し、ヒーロー内の金のボタンで切り替える） -->
+<div id="google_translate_element" aria-hidden="true"></div>
+<script>
+function googleTranslateElementInit() {
+new google.translate.TranslateElement({
+pageLanguage: "ja",
+includedLanguages: "en,ko,zh-CN,ja",
+layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+autoDisplay: false
+}, "google_translate_element");
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+(function () {
+var btns = Array.prototype.slice.call(document.querySelectorAll(".lang-btn"));
+if (!btns.length) return;
+function setActive(lang) {
+btns.forEach(function (b) {
+b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+});
+}
+function findCombo() { return document.querySelector(".goog-te-combo"); }
+function applyLang(lang) {
+var sel = findCombo();
+if (!sel) return false;
+var has = false;
+for (var i = 0; i < sel.options.length; i++) {
+if (sel.options[i].value === lang) { has = true; break; }
+}
+if (!has) {
+if (lang === "ja") {
+/* 日本語に戻す選択肢が無い場合は、翻訳クッキーを消して読み直す */
+document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=" + location.hostname;
+location.reload();
+return true;
+}
+return false;
+}
+sel.value = lang;
+var ev;
+try { ev = new Event("change", { bubbles: true }); }
+catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent("change", true, true); }
+sel.dispatchEvent(ev);
+return true;
+}
+btns.forEach(function (b) {
+b.addEventListener("click", function () {
+var lang = b.getAttribute("data-lang");
+setActive(lang);
+if (applyLang(lang)) return;
+/* ウィジェットの読み込みが終わるまで少し待ってから切り替える */
+var tries = 0;
+var timer = setInterval(function () {
+tries++;
+if (applyLang(lang) || tries > 40) clearInterval(timer);
+}, 250);
+});
+});
+/* 翻訳済みの状態で開かれた場合は、その言語のボタンをアクティブにする */
+var m = document.cookie.match(/googtrans=\/ja\/([a-zA-Z-]+)/);
+if (m) setActive(m[1]);
 })();
 </script>
 </body>
