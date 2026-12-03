@@ -110,14 +110,15 @@ background: rgba(255, 255, 255, 0.04);
 
 /* ---------- メイン映像（千龍図から龍が飛び出す動画） ---------- */
 .hero-logo-band {
-display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem;
+display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem;
 margin-bottom: 2rem;
 }
 @media (min-width: 820px) {
-.hero-logo-band { grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 2.4rem;}
+.hero-logo-band { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; margin-bottom: 2.4rem;}
 }
 .hero-logo-item {
 display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem;
+min-width: 0;
 background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.65);
 padding: 0.75rem 0.6rem 0.6rem; text-decoration: none;
 box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
@@ -127,9 +128,12 @@ transition: box-shadow 0.2s ease, transform 0.2s ease;
 .hero-logo-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
 .hero-logo-item .logo-img { height: 54px; display: flex; align-items: center; justify-content: center;}
 .hero-logo-item .logo-img img { max-height: 54px; width: auto; max-width: 100%;}
-.hero-logo-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #1b2a4a; white-space: nowrap; line-height: 1.4;}
+.hero-logo-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; color: #1b2a4a; white-space: normal; overflow-wrap: anywhere; text-align: center; max-width: 100%; line-height: 1.4;}
+@media (max-width: 560px) {
+.hero-logo-name { font-size: 0.6rem; letter-spacing: 0.03em;}
+}
 @media (max-width: 380px) {
-.hero-logo-name { font-size: 0.62rem; letter-spacing: 0.04em;}
+.hero-logo-name { font-size: 0.56rem; letter-spacing: 0.02em;}
 .hero-logo-item { padding: 0.65rem 0.4rem 0.55rem;}
 }
 .hero-movie {
@@ -453,7 +457,7 @@ flex: 0 0 auto; width: 9px; height: 9px;
 background: var(--gold-bright); transform: rotate(45deg);
 box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--gold-bright);
 }
-.story-head h2 { font-size: clamp(1.45rem, 6.8vw, 2.6rem); letter-spacing: 0.05em; white-space: nowrap;}
+.story-head h2 { font-size: clamp(1.45rem, 6.8vw, 2.6rem); letter-spacing: 0.05em; white-space: normal; overflow-wrap: anywhere;}
 .story-banner {
 margin: 0 auto 2.2rem; border: 1px solid var(--gold);
 padding: 7px; background: var(--surface); box-shadow: var(--shadow);
@@ -617,6 +621,22 @@ display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
 .bnr-row a { display: block; line-height: 0; transition: opacity 0.2s ease;}
 .bnr-row a:hover, .bnr-row a:focus { opacity: 0.82;}
 .bnr-row img { width: min(266px, 78vw); height: auto;}
+.bnr-row a.bnr-css {
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+width: min(266px, 78vw); aspect-ratio: 266 / 112; box-sizing: border-box;
+padding: 0.5rem 0.75rem; line-height: 1.35; text-align: center; text-decoration: none;
+border-radius: 10px; position: relative; overflow: hidden;
+box-shadow: 0 4px 14px rgba(27, 42, 74, 0.18);
+}
+.bnr-css .bnr-cloud { position: absolute; pointer-events: none; }
+.bnr-css .bnr-cloud.c1 { width: 88px; top: 3px; left: 6px; opacity: 0.5; }
+.bnr-css .bnr-cloud.c2 { width: 58px; bottom: 1px; right: 8px; opacity: 0.35; }
+.bnr-css .bnr-title, .bnr-css .bnr-sub { position: relative; z-index: 1; }
+.bnr-css .bnr-title { font-family: "Shippori Mincho B1", "Noto Serif KR", "Noto Serif SC", serif; font-weight: 700; font-size: 1rem; }
+.bnr-css .bnr-sub { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.14em; margin-top: 0.2rem; }
+.bnr-css.bnr-libell { background: linear-gradient(135deg, #f5efe6 0%, #dbc4a9 55%, #c39d6f 100%); color: #4a3421; }
+.bnr-css.bnr-futomani { background: linear-gradient(135deg, #e9f3fb 0%, #88bbdd 55%, #398dc6 100%); color: #10395e; }
+.bnr-css.bnr-ryutama { background: linear-gradient(135deg, #eadff0 0%, #b88fb4 55%, #a95da2 100%); color: #471740; }
 
 /* ---------- 온라인 숍 ---------- */
 .shop { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
@@ -1863,9 +1883,9 @@ border-color: rgba(233, 217, 168, 0.9);
 
 <!-- 강좌 신청バナー（元サイトのバナー） -->
 <div class="bnr-row">
-<a href="#apply"><img src="assets/bnr-libell.png" alt="리벨서 강좌 신청" loading="lazy" /></a>
-<a href="#apply"><img src="assets/bnr-futomani.png" alt="류타이 후토마니도 강좌 신청" loading="lazy" /></a>
-<a href="#apply"><img src="assets/bnr-ryutama.png" alt="류타마 강좌 신청" loading="lazy" /></a>
+<a class="bnr-css bnr-libell" href="#apply" aria-label="리벨서 강좌 신청"><svg class="bnr-cloud c1" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><svg class="bnr-cloud c2" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><span class="bnr-title">리베르 서예 강좌</span><span class="bnr-sub">신청하기</span></a>
+<a class="bnr-css bnr-futomani" href="#apply" aria-label="류타이 후토마니도 강좌 신청"><svg class="bnr-cloud c1" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><svg class="bnr-cloud c2" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><span class="bnr-title">류타이 후토마니 강좌</span><span class="bnr-sub">신청하기</span></a>
+<a class="bnr-css bnr-ryutama" href="#apply" aria-label="류타마 강좌 신청"><svg class="bnr-cloud c1" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><svg class="bnr-cloud c2" viewBox="0 0 94 34" aria-hidden="true" focusable="false"><g fill="#ffffff"><ellipse cx="26" cy="24" rx="17" ry="8"/><ellipse cx="48" cy="16" rx="16" ry="11"/><ellipse cx="69" cy="24" rx="15" ry="8"/></g></svg><span class="bnr-title">류타마 강좌</span><span class="bnr-sub">신청하기</span></a>
 </div>
 
 <div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
