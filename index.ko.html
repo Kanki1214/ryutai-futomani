@@ -1,0 +1,2724 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>류타이 후토마니 서예회（龍体フトマニ書の会） 강좌 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg: #f6f1e3;
+--bg-soft: #efe7d3;
+--surface: #fffdf6;
+--ink: #262a38;
+--ink-soft: #5c6070;
+--navy: #1b2a4a;
+--navy-deep: #121e38;
+--gold: #a37f22;
+--gold-bright: #c9a227;
+--gold-pale: #e9d9a8;
+--line: #ddd2b8;
+--price-bg: #f3ecd9;
+--shadow: 0 10px 30px rgba(27, 42, 74, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+:root {
+--bg: #0f1420;
+--bg-soft: #151c2e;
+--surface: #1a2236;
+--ink: #ece4cf;
+--ink-soft: #b3ab97;
+--navy: #0d1526;
+--navy-deep: #0a101d;
+--gold: #d3ab3e;
+--gold-bright: #e3c565;
+--gold-pale: #4a3f22;
+--line: #33405c;
+--price-bg: #232c44;
+--shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+}
+* { box-sizing: border-box;}
+html { scroll-behavior: smooth;}
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font-family: "Zen Kaku Gothic New", "Noto Sans KR", "Hiragino Kaku Gothic ProN", sans-serif;
+line-height: 1.8;
+-webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block;}
+a { color: inherit;}
+.mincho { font-family: "Shippori Mincho B1", "Noto Serif KR", "Hiragino Mincho ProN", serif;}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+background:
+radial-gradient(ellipse 90% 60% at 50% -10%, rgba(201, 162, 39, 0.22), transparent 60%),
+linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+color: #f3ecd7;
+padding: 3.2rem 1.25rem 3.6rem;
+position: relative;
+overflow: hidden;
+}
+.hero::after {
+content: "";
+position: absolute; inset: 12px;
+border: 1px solid rgba(201, 162, 39, 0.45);
+pointer-events: none;
+}
+.hero-inner { max-width: 1020px; margin: 0 auto; position: relative; z-index: 1;}
+.hero-grid { display: grid; gap: 2rem; align-items: center;}
+@media (min-width: 820px) {
+.hero-grid { grid-template-columns: 1.25fr 0.75fr;}
+}
+.pc-br { display: none; }
+@media (min-width: 820px) {
+.pc-br { display: inline; }
+}
+.hero.kai-name {
+font-size: 0.85rem; letter-spacing: 0.5em; color: var(--gold-bright);
+margin: 0 0 0.8rem;
+}
+.hero h1 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif;
+font-weight: 800;
+font-size: clamp(1.85rem, 6.5vw, 3.4rem);
+line-height: 1.3;
+margin: 0 0 0.4rem;
+letter-spacing: 0.06em;
+}
+.hero.hero-sub {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif;
+font-size: clamp(1.05rem, 3vw, 1.35rem);
+color: var(--gold-pale);
+letter-spacing: 0.3em;
+margin: 0 0 1.6rem;
+}
+.hero p.lead { font-size: 0.98rem; color: #e6dfc9; margin: 0 0 1.8rem; max-width: 34em;}
+.hero-photo {
+border: 1px solid rgba(201, 162, 39, 0.6);
+padding: 8px;
+background: rgba(255, 255, 255, 0.04);
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 4.6;}
+
+/* ---------- メイン映像（千龍図から龍が飛び出す動画） ---------- */
+.hero-logo-band {
+display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem;
+margin-bottom: 2rem;
+}
+@media (min-width: 820px) {
+.hero-logo-band { grid-template-columns: repeat(4, 1fr); gap: 0.9rem; margin-bottom: 2.4rem;}
+}
+.hero-logo-item {
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.45rem;
+background: #ffffff; border: 1px solid rgba(201, 162, 39, 0.65);
+padding: 0.75rem 0.6rem 0.6rem; text-decoration: none;
+box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.hero-logo-item:hover, .hero-logo-item:focus { transform: translateY(-2px); box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.6), 0 12px 26px rgba(0, 0, 0, 0.28);}
+.hero-logo-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+.hero-logo-item .logo-img { height: 54px; display: flex; align-items: center; justify-content: center;}
+.hero-logo-item .logo-img img { max-height: 54px; width: auto; max-width: 100%;}
+.hero-logo-name { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; color: #1b2a4a; white-space: nowrap; line-height: 1.4;}
+@media (max-width: 380px) {
+.hero-logo-name { font-size: 0.62rem; letter-spacing: 0.04em;}
+.hero-logo-item { padding: 0.65rem 0.4rem 0.55rem;}
+}
+.hero-movie {
+margin: 0;
+border: 1px solid rgba(201, 162, 39, 0.6);
+padding: 8px;
+background: rgba(255, 255, 255, 0.04);
+}
+.hero-movie video {
+width: 100%; aspect-ratio: 1024 / 800; object-fit: cover;
+display: block; background: var(--navy-deep);
+}
+.hero-movie figcaption {
+font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold-pale);
+text-align: center; padding-top: 0.55rem;
+}
+.sound-btn {
+display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+width: 100%; min-height: 52px; margin-top: 0.6rem;
+appearance: none; cursor: pointer; font-family: inherit;
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border: 1px solid rgba(233, 217, 168, 0.9); border-radius: 3px;
+font-size: 0.98rem; font-weight: 700; letter-spacing: 0.1em;
+}
+.sound-btn:hover, .sound-btn:focus { filter: brightness(1.07);}
+.sound-btn svg { flex: 0 0 auto;}
+@media (max-width: 480px) {
+.sound-btn { font-size: 0.88rem; letter-spacing: 0.03em; padding: 0 0.35rem; }
+}
+
+/* ---------- オープニング演出（千龍図から龍が飛び出す） ---------- */
+.opening {
+position: fixed; inset: 0; z-index: 9999;
+background: #0a101d;
+display: flex; align-items: center; justify-content: center;
+opacity: 1; visibility: visible;
+transition: opacity 0.9s ease, visibility 0.9s ease;
+}
+.opening.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.opening video {
+position: absolute; inset: 0;
+width: 100%; height: 100%; height: 100dvh;
+object-fit: cover; display: block; background: #0a101d;
+}
+.opening::after {
+content: ""; position: absolute; inset: 0;
+background: radial-gradient(ellipse 90% 70% at 50% 45%, transparent 55%, rgba(10,16,29,0.55) 100%);
+pointer-events: none;
+}
+.opening-caption {
+position: absolute; left: 0; right: 0; bottom: 5.2rem; z-index: 2;
+text-align: center; color: #f3ecd7; pointer-events: none;
+padding: 0 1.25rem;
+}
+.opening-caption .op-kai { font-size: 0.78rem; letter-spacing: 0.5em; color: #e3c565; margin: 0 0 0.5rem; }
+.opening-caption .op-title { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: clamp(1.15rem, 4.5vw, 1.7rem); letter-spacing: 0.14em; margin: 0; text-shadow: 0 2px 18px rgba(0,0,0,0.65); }
+.opening-caption .op-tap { margin: 0.9rem 0 0; font-size: 0.92rem; font-weight: 700; letter-spacing: 0.12em; color: #e9d7a8; text-shadow: 0 2px 14px rgba(0,0,0,0.7); animation: op-tap-pulse 1.6s ease-in-out infinite; }
+@keyframes op-tap-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@media (prefers-reduced-motion: reduce) { .opening-caption .op-tap { animation: none; } }
+.opening-skip {
+position: absolute; right: 1.1rem; bottom: 1.1rem; z-index: 3;
+appearance: none; cursor: pointer; font-family: inherit;
+min-height: 48px; padding: 0.65rem 1.35rem;
+background: rgba(10,16,29,0.72); color: #f3ecd7;
+border: 1px solid rgba(233,217,168,0.85); border-radius: 999px;
+font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em;
+backdrop-filter: blur(4px);
+}
+.opening-skip:hover, .opening-skip:focus { background: #1b2a4a; }
+.opening-sound {
+display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+min-height: 54px; margin-top: 1.15rem; padding: 0.7rem 2.1rem;
+appearance: none; cursor: pointer; font-family: inherit; pointer-events: auto;
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border: 1px solid rgba(233, 217, 168, 0.95); border-radius: 999px;
+font-size: 1.02rem; font-weight: 700; letter-spacing: 0.12em;
+box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+.opening-sound:hover, .opening-sound:focus { filter: brightness(1.08); }
+.opening-sound svg { flex: 0 0 auto; }
+@media (max-width: 480px) {
+.opening-sound { font-size: 0.95rem; padding: 0.65rem 1.6rem; }
+}
+body.opening-lock { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+.opening { transition: opacity 0.25s ease, visibility 0.25s ease; }
+}
+
+/* ---------- 소개 영상（YouTube） ---------- */
+.movie { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem;}
+.movie-frame {
+max-width: 780px; margin: 0 auto;
+border: 1px solid var(--gold); padding: 7px;
+background: var(--surface); box-shadow: var(--shadow);
+}
+.movie-frame .ratio { position: relative; aspect-ratio: 16 / 9;}
+.movie-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;}
+
+/* ---------- 로고 ---------- */
+.story-sign .sign-logo {
+width: min(230px, 72%); margin: 1.5rem auto 0;
+background: #ffffff; border: 1px solid var(--line); padding: 14px 18px;
+}
+.story-sign .sign-logo a { display: block; line-height: 0; transition: opacity 0.2s ease;}
+.story-sign .sign-logo a:hover, .story-sign .sign-logo a:focus { opacity: 0.82;}
+.story-sign .sign-logo a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+.story-sign .sign-logo img { width: 100%; height: auto;}
+footer .f-logos {
+display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+margin: 0 auto 1.2rem;
+}
+footer .f-logos figure {
+margin: 0; background: #ffffff; border: 1px solid var(--line);
+padding: 12px 16px; display: flex; align-items: center;
+}
+footer .f-logos a { display: block; line-height: 0; transition: opacity 0.2s ease;}
+footer .f-logos a:hover, footer .f-logos a:focus { opacity: 0.82;}
+footer .f-logos a:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+footer .f-logos img.ds { width: 148px; height: auto;}
+footer .f-logos img.rt { width: 82px; height: auto;}
+.hero-cta { display: flex; flex-direction: column; gap: 0.8rem; width: 100%; max-width: 520px; margin: 0 auto;}
+.hero-cta .btn { width: 100%; min-height: 56px; padding: 0.8rem 1rem; font-size: 1rem; letter-spacing: 0.08em; text-align: center;}
+.hero-cta .btn-dm { letter-spacing: 0.03em;}
+.btn {
+display: inline-flex; align-items: center; justify-content: center;
+min-height: 48px; padding: 0.7rem 1.6rem;
+text-decoration: none; font-weight: 700; letter-spacing: 0.08em;
+border-radius: 3px; font-size: 0.95rem;
+}
+.btn-gold { background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;}
+.btn-gold:hover, .btn-gold:focus { filter: brightness(1.07);}
+.btn-ghost { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(233, 217, 168, 0.75); color: #f3ecd7;}
+.btn-ghost:hover, .btn-ghost:focus { background: rgba(233, 217, 168, 0.16);}
+
+/* ---------- 드래곤 마이스터 전용 로그인 入口 ---------- */
+.dm-entry { max-width: 1020px; margin: 0 auto; padding: 2.6rem 1.25rem 0.4rem;}
+.dm-entry-card {
+background:
+radial-gradient(ellipse 80% 90% at 50% -20%, rgba(201, 162, 39, 0.18), transparent 60%),
+linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+border: 1px solid var(--gold);
+outline: 1px solid rgba(211, 171, 62, 0.35);
+outline-offset: 5px;
+color: #f3ecd7;
+text-align: center;
+padding: 2rem 1.4rem 2.2rem;
+}
+.dm-entry-mark { color: var(--gold-bright); font-size: 0.8rem; letter-spacing: 0.6em; margin: 0 0 0.7rem;}
+.dm-entry-title {
+font-family: "Shippori Mincho B1", "Noto Serif KR", "Hiragino Mincho ProN", serif;
+font-size: 1.35rem; letter-spacing: 0.18em; margin: 0 0 0.5rem; color: #f3ecd7;
+}
+.dm-entry-note { font-size: 0.85rem; color: #cfc6ab; margin: 0 0 1.4rem;}
+.dm-entry-btn { min-width: 240px;}
+@media (max-width: 480px) {.dm-entry-btn { min-width: 0; width: 100%;}}
+
+/* ---------- 3つの講座（導入） ---------- */
+.pillars { max-width: 1020px; margin: -1.8rem auto 0; padding: 0 1.25rem; position: relative; z-index: 2;}
+.pillars-grid { display: grid; gap: 0.9rem;}
+@media (min-width: 760px) {.pillars-grid { grid-template-columns: repeat(3, 1fr);}}
+.pillar {
+display: block; text-decoration: none; color: inherit;
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+padding: 0; overflow: hidden; box-shadow: var(--shadow);
+transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pillar:hover, .pillar:focus { border-color: var(--gold-bright); box-shadow: 0 14px 34px rgba(27, 42, 74, 0.16);}
+.pillar:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px;}
+.pillar p.pillar-go {
+margin: 0.75rem 0 0; font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em;
+color: var(--gold); display: flex; align-items: center; gap: 0.4rem;
+}
+.pillar-go .pillar-arrow { transition: transform 0.2s ease;}
+.pillar:hover .pillar-arrow, .pillar:focus .pillar-arrow { transform: translateX(4px);}
+.pillar-photo { margin: 0; background: var(--bg-soft);}
+.pillar-photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover;}
+.pillar-body { padding: 1rem 1.3rem 1.15rem;}
+.pillar-logo {
+display: inline-block; background: #ffffff; border: 1px solid var(--line);
+padding: 5px 10px; margin-bottom: 0.65rem; line-height: 0;
+}
+.pillar-logo img { height: 46px; width: auto;}
+.pillar h3 { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; margin: 0 0 0.35rem; font-size: 1.08rem; color: var(--navy);}
+@media (prefers-color-scheme: dark) {.pillar h3 { color: var(--gold-bright);}}
+.pillar p { margin: 0; font-size: 0.88rem; color: var(--ink-soft);}
+
+/* ---------- セクション共通 ---------- */
+section.block { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem;}
+.sec-head { text-align: center; margin-bottom: 1.6rem;}
+.sec-head.sec-label { font-size: 0.8rem; letter-spacing: 0.55em; color: var(--gold); margin: 0 0 0.3rem;}
+.sec-head h2 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+margin: 0; letter-spacing: 0.1em; color: var(--navy);
+}
+@media (prefers-color-scheme: dark) {.sec-head h2 { color: var(--ink);}}
+.sec-head.rule { width: 64px; height: 2px; background: var(--gold-bright); margin: 0.9rem auto 0;}
+.sec-desc { text-align: center; color: var(--ink-soft); font-size: 0.94rem; max-width: 40em; margin: 0 auto 1.8rem;}
+
+/* ---------- タブ ---------- */
+.tabs {
+display: grid; gap: 0.5rem; grid-template-columns: repeat(2, 1fr);
+max-width: 640px; margin: 0 auto 2rem;
+}
+@media (min-width: 620px) {.tabs { grid-template-columns: repeat(3, 1fr); max-width: 880px;}}
+@media (max-width: 619px) {
+.tabs .tab-btn:last-child { grid-column: 1 / -1;}
+.tab-btn { font-size: 0.85rem; padding: 0.55rem 0.4rem; letter-spacing: 0.02em;}
+}
+.tab-btn {
+font-family: inherit; cursor: pointer;
+min-height: 44px; padding: 0.55rem 1.15rem;
+border: 1px solid var(--gold); border-radius: 999px;
+background: transparent; color: var(--gold);
+font-size: 0.92rem; font-weight: 700; letter-spacing: 0.05em;
+}
+.tab-btn[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #f0e6c8;}
+.tab-panel { display: none;}
+.tab-panel.active { display: block;}
+.cat-note {
+text-align: center; font-size: 0.9rem; color: var(--ink-soft);
+margin: -0.6rem auto 1.6rem; max-width: 42em;
+}
+
+/* ---------- 講座カード ---------- */
+.cards { display: grid; gap: 1.4rem; grid-template-columns: 1fr;}
+@media (min-width: 620px) {.cards { grid-template-columns: repeat(2, 1fr);}}
+@media (min-width: 960px) {.cards { grid-template-columns: repeat(3, 1fr);}}
+.card {
+background: var(--surface); border: 1px solid var(--line);
+box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+}
+.card figure { margin: 0; background: var(--bg-soft);}
+.card figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover;}
+.card-body { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; flex: 1;}
+.card h3 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.12rem; margin: 0;
+line-height: 1.5; color: var(--navy);
+}
+@media (prefers-color-scheme: dark) {.card h3 { color: var(--ink);}}
+.tag {
+display: inline-block; font-size: 0.7rem; letter-spacing: 0.1em; font-weight: 700;
+color: var(--gold); border: 1px solid var(--gold); border-radius: 2px;
+padding: 0.1rem 0.5rem; margin-bottom: 0.45rem;
+}
+.spec { font-size: 0.86rem; color: var(--ink-soft); margin: 0;}
+.spec dt,.spec dd { display: inline; margin: 0;}
+.spec div { margin-bottom: 0.15rem;}
+.spec dt { font-weight: 700; color: var(--ink);}
+.note { font-size: 0.85rem; color: var(--ink-soft); margin: 0;}
+.price {
+margin-top: auto; background: var(--price-bg); border: 1px solid var(--line);
+padding: 0.7rem 0.9rem;
+}
+.price p { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem;}
+.price p + p { margin-top: 0.25rem;}
+.price.kind { font-size: 0.82rem; font-weight: 700; color: var(--gold); white-space: nowrap;}
+.price.amount { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-weight: 700; font-size: 1.12rem; white-space: nowrap;}
+.price.amount small { font-size: 0.75rem; font-weight: 500;}
+.price.single p { justify-content: space-between;}
+.price.amount.big { font-size: 1.35rem;}
+
+/* 特別カード（横長） */
+.cards.wide { grid-template-columns: 1fr;}
+@media (min-width: 820px) {
+.card.wide { flex-direction: row;}
+.card.wide figure { flex: 0 0 42%;}
+.card.wide figure img { height: 100%; aspect-ratio: auto; min-height: 260px;}
+}
+.story { font-size: 0.9rem; color: var(--ink-soft);}
+.story p { margin: 0 0 0.8em;}
+.story p:last-child { margin-bottom: 0;}
+
+/* ---------- ストーリー ---------- */
+.story-section { max-width: 1020px; margin: 0 auto; padding: 3.6rem 1.25rem 0.5rem; }
+.story-paper {
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+box-shadow: var(--shadow); padding: 2.2rem 1.5rem 2.4rem; max-width: 780px; margin: 0 auto;
+}
+@media (min-width: 640px) { .story-paper { padding: 2.8rem 3rem 3rem; } }
+.story-paper .story-catch {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; text-align: center; font-size: 1.05rem;
+letter-spacing: 0.12em; color: var(--gold); margin: 2.6rem 0 2rem;
+}
+.story-body { font-size: 0.98rem; line-height: 2.05; color: var(--ink); }
+.story-body p { margin: 0 0 1.35em; }
+.story-body h3 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.22rem; letter-spacing: 0.08em;
+color: var(--navy); margin: 2.4em 0 1em; padding-bottom: 0.45em; border-bottom: 1px solid var(--line);
+}
+@media (prefers-color-scheme: dark) { .story-body h3 { color: var(--gold-bright); } }
+.sensei-photo {
+margin: 0 auto 1.8rem; width: min(200px, 62%);
+border: 1px solid var(--gold); padding: 6px; background: var(--surface);
+box-shadow: var(--shadow);
+}
+.sensei-photo img { width: 100%; aspect-ratio: 170 / 228; object-fit: cover; }
+.sensei-photo figcaption {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; text-align: center;
+font-size: 0.95rem; letter-spacing: 0.22em; color: var(--navy); padding: 0.55rem 0 0.15rem;
+}
+@media (prefers-color-scheme: dark) { .sensei-photo figcaption { color: var(--gold-bright); } }
+@media (min-width: 700px) {
+.sensei-photo { float: right; width: 196px; margin: 0.25rem 0 1.2rem 1.9rem; }
+}
+/* 紙面の先頭に単独で置く場合は回り込みさせず中央に */
+.story-paper > .sensei-photo { float: none; width: min(210px, 62%); margin: 0 auto 0.6rem; }
+.story-body::after { content: ""; display: block; clear: both; }
+.story-sign { text-align: center; margin-top: 2.6rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
+.story-sign .sign-catch { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.05rem; letter-spacing: 0.12em; color: var(--gold); margin: 0 0 1.1rem; }
+.story-sign .sign-academy { font-size: 0.82rem; letter-spacing: 0.42em; color: var(--ink-soft); margin: 0 0 0.35rem; }
+.story-sign .sign-name { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.12rem; letter-spacing: 0.1em; margin: 0; }
+
+/* ---------- 区切り装飾 ---------- */
+.dragon-divider {
+display: flex; align-items: center; gap: 1rem;
+max-width: 440px; margin: 3rem auto 0; padding: 0 1.25rem;
+}
+.dragon-divider .rule-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);}
+.dragon-divider .rule-mark {
+flex: 0 0 auto; width: 9px; height: 9px;
+background: var(--gold-bright); transform: rotate(45deg);
+box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--gold-bright);
+}
+.story-head h2 { font-size: clamp(1.45rem, 6.8vw, 2.6rem); letter-spacing: 0.05em; white-space: nowrap;}
+.story-banner {
+margin: 0 auto 2.2rem; border: 1px solid var(--gold);
+padding: 7px; background: var(--surface); box-shadow: var(--shadow);
+}
+.story-banner img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover;}
+
+/* ---------- 그림책 「오쓰보 요시치로 이야기」埋め込み ---------- */
+.story-book { max-width: 780px; margin: 1.6rem auto 0; text-align: center; }
+.story-book h3 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.3rem; letter-spacing: 0.08em;
+color: var(--navy); margin: 0 0 0.6rem;
+}
+@media (prefers-color-scheme: dark) { .story-book h3 { color: var(--gold-bright); } }
+.story-book .book-desc { font-size: 0.92rem; line-height: 1.9; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.story-book-frame {
+border: 1px solid var(--gold); padding: 7px;
+background: var(--surface); box-shadow: var(--shadow);
+}
+.story-book-frame iframe {
+width: 100%; height: clamp(500px, 80vh, 680px);
+border: 0; display: block; background: var(--surface);
+}
+.story-book .book-open { margin-top: 1.3rem; }
+
+/* ---------- 龍のタップ演出（バナー・先生의 사진） ---------- */
+.story-banner { cursor: pointer; }
+.story-banner:focus-visible, .sensei-photo:focus-visible, .story-lotus:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+.story-lotus { cursor: pointer; }
+.sensei-photo { cursor: pointer; position: relative; }
+@keyframes frameGlow {
+0%, 100% { box-shadow: var(--shadow); }
+30% { box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.55), 0 0 34px 10px rgba(201, 162, 39, 0.45); }
+60% { box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.38), 0 0 22px 6px rgba(201, 162, 39, 0.30); }
+}
+.is-glowing { animation: frameGlow 2.6s ease; }
+.sensei-bubble {
+position: absolute; left: 50%; top: calc(100% + 14px); z-index: 6;
+transform: translate(-50%, 6px) scale(0.92);
+width: max-content; max-width: min(250px, 78vw);
+background: var(--surface); color: var(--navy);
+border: 1px solid var(--gold); border-radius: 10px;
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 0.92rem; letter-spacing: 0.06em;
+padding: 0.55rem 0.95rem; text-align: center; line-height: 1.6;
+box-shadow: var(--shadow);
+opacity: 0; pointer-events: none;
+transition: opacity 0.35s ease, transform 0.35s ease;
+}
+@media (prefers-color-scheme: dark) { .sensei-bubble { color: var(--ink); } }
+.sensei-bubble::before {
+content: ""; position: absolute; left: 50%; top: -6px;
+width: 11px; height: 11px; transform: translateX(-50%) rotate(45deg);
+background: var(--surface); border-left: 1px solid var(--gold); border-top: 1px solid var(--gold);
+}
+.sensei-bubble.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+/* ---------- 龍の動画シアター（タップで千龍図の龍動画を全画面再生） ---------- */
+.dragon-theater {
+position: fixed; inset: 0; z-index: 9600;
+background: #070c17;
+display: flex; align-items: center; justify-content: center;
+opacity: 0; visibility: hidden;
+transition: opacity 0.6s ease, visibility 0.6s ease;
+cursor: pointer;
+}
+.dragon-theater.open { opacity: 1; visibility: visible; }
+.dragon-theater::after {
+content: ""; position: absolute; inset: 0;
+background: radial-gradient(ellipse 92% 74% at 50% 46%, transparent 58%, rgba(4, 7, 14, 0.6) 100%);
+pointer-events: none;
+}
+.dragon-theater video {
+width: 100%; height: 100%; height: 100dvh;
+object-fit: contain; display: block; background: #070c17;
+}
+.theater-caption {
+position: absolute; left: 0; right: 0; bottom: 1.3rem; z-index: 2;
+text-align: center; color: #e9d9a8; pointer-events: none; padding: 0 1.25rem;
+font-size: 0.8rem; letter-spacing: 0.3em;
+text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+.theater-bubble {
+position: absolute; left: 50%; bottom: 4.4rem; z-index: 2;
+transform: translate(-50%, 8px);
+width: max-content; max-width: min(280px, 82vw);
+background: var(--surface); color: var(--navy);
+border: 1px solid var(--gold); border-radius: 10px;
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 0.95rem; letter-spacing: 0.06em;
+padding: 0.55rem 1rem; text-align: center; line-height: 1.6;
+box-shadow: var(--shadow); pointer-events: none;
+opacity: 0; transition: opacity 0.5s ease, transform 0.5s ease;
+}
+@media (prefers-color-scheme: dark) { .theater-bubble { color: var(--ink); } }
+.theater-bubble.show { opacity: 1; transform: translate(-50%, 0); }
+.theater-title {
+position: absolute; left: 0; right: 0; bottom: 7.9rem; z-index: 2;
+text-align: center; pointer-events: none; padding: 0 1.25rem;
+font-family: "Shippori Mincho B1", "Noto Serif KR", "Hiragino Mincho ProN", serif;
+font-size: clamp(1.55rem, 6.2vw, 2.35rem); font-weight: 700;
+letter-spacing: 0.28em; text-indent: 0.28em; line-height: 1.5;
+color: #e3c565;
+text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(201, 162, 39, 0.35);
+opacity: 0; transform: translateY(10px);
+transition: opacity 1.1s ease, transform 1.1s ease;
+}
+.theater-title.show { opacity: 1; transform: translateY(0); }
+.theater-close {
+position: absolute; top: 1rem; right: 1rem; z-index: 3;
+appearance: none; cursor: pointer; font-family: inherit;
+min-height: 48px; padding: 0.65rem 1.3rem;
+background: rgba(10, 16, 29, 0.72); color: #f3ecd7;
+border: 1px solid rgba(233, 217, 168, 0.85); border-radius: 999px;
+font-size: 0.9rem; font-weight: 700; letter-spacing: 0.12em;
+backdrop-filter: blur(4px);
+}
+.theater-close:hover, .theater-close:focus { background: #1b2a4a; }
+body.theater-lock { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+.dragon-theater { transition: opacity 0.25s ease, visibility 0.25s ease; }
+.theater-title { transition: opacity 0.25s ease; transform: none; }
+.theater-title.show { transform: none; }
+.is-glowing { animation-duration: 1.2s; }
+}
+.story-lotus {
+max-width: 330px; margin: 2.4rem auto 0;
+border: 1px solid var(--gold); padding: 7px; background: var(--surface);
+}
+.story-lotus img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 32%;}
+/* ---------- 元サイト素材の配置 ---------- */
+.story-bnr {
+margin: 1.8rem auto; width: min(330px, 100%);
+border: 1px solid var(--gold); padding: 6px; background: var(--surface);
+box-shadow: var(--shadow);
+}
+.story-bnr img { width: 100%;}
+.story-bnr figcaption {
+text-align: center; font-size: 0.8rem; color: var(--ink-soft);
+letter-spacing: 0.06em; padding: 0.5rem 0.2rem 0.15rem;
+}
+.panel-visual {
+margin: 0 auto 1.8rem; width: min(340px, 88%);
+border: 1px solid var(--gold); padding: 7px; background: var(--surface);
+box-shadow: var(--shadow);
+}
+.panel-visual img { width: 100%;}
+.panel-visual figcaption {
+text-align: center; font-size: 0.8rem; color: var(--ink-soft);
+padding: 0.5rem 0.2rem 0.15rem;
+}
+.card-subphoto {
+margin: 0; width: min(300px, 100%);
+border: 1px solid var(--line); padding: 5px; background: var(--surface);
+}
+.card-subphoto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover;}
+.card-subphoto figcaption {
+font-size: 0.78rem; color: var(--ink-soft); text-align: center;
+padding: 0.4rem 0.2rem 0.1rem;
+}
+.bnr-row {
+max-width: 1020px; margin: 0 auto; padding: 2.6rem 1.25rem 0;
+display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+}
+.bnr-row a { display: block; line-height: 0; transition: opacity 0.2s ease;}
+.bnr-row a:hover, .bnr-row a:focus { opacity: 0.82;}
+.bnr-row img { width: min(266px, 78vw); height: auto;}
+
+/* ---------- 온라인 숍 ---------- */
+.shop { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.shop-card {
+max-width: 780px; margin: 0 auto; text-align: center;
+background: var(--bg-soft); border: 1px solid var(--line); padding: 2rem 1.5rem 2.2rem;
+}
+@media (min-width: 640px) { .shop-card { padding: 2.4rem 2.6rem 2.6rem; } }
+.shop-card h3 { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.35rem; letter-spacing: 0.1em; color: var(--navy); margin: 0 0 0.7rem; }
+@media (prefers-color-scheme: dark) { .shop-card h3 { color: var(--ink); } }
+.shop-card p { font-size: 0.93rem; color: var(--ink-soft); margin: 0 auto 1.5rem; max-width: 38em; }
+.shop-items { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 0 0 1.6rem; padding: 0; list-style: none; }
+.shop-items li { font-size: 0.82rem; font-weight: 700; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 0.25rem 0.85rem; background: var(--surface); }
+
+/* ---------- 갤러리 ---------- */
+.gallery { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.gal-group { margin-bottom: 2.4rem; }
+.gal-group:last-child { margin-bottom: 0.6rem; }
+.gal-cat {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.12rem; letter-spacing: 0.12em;
+color: var(--navy); margin: 0 0 0.9rem; display: flex; align-items: center; gap: 0.8rem;
+}
+@media (prefers-color-scheme: dark) { .gal-cat { color: var(--gold-bright); } }
+.gal-cat::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
+@media (min-width: 760px) { .gal-grid { grid-template-columns: repeat(4, 1fr); gap: 0.7rem; } }
+.gal-item {
+appearance: none; border: 1px solid var(--line); background: var(--surface);
+padding: 4px; margin: 0; cursor: pointer; line-height: 0; width: 100%;
+}
+.gal-item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.gal-item:hover, .gal-item:focus { border-color: var(--gold-bright); outline: none; }
+.gal-item:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+
+/* ライトボックス */
+.lightbox {
+position: fixed; inset: 0; z-index: 10000;
+background: rgba(8, 12, 22, 0.94);
+display: none; align-items: center; justify-content: center;
+padding: 1rem;
+}
+.lightbox.open { display: flex; }
+.lightbox figure { margin: 0; max-width: min(920px, 100%); text-align: center; }
+.lightbox img {
+max-width: 100%; max-height: calc(100dvh - 9.5rem); width: auto; height: auto;
+border: 1px solid rgba(201, 162, 39, 0.6); padding: 6px; background: #10182c;
+margin: 0 auto;
+}
+.lightbox figcaption {
+color: #e9d9a8; font-size: 0.88rem; letter-spacing: 0.12em; padding-top: 0.8rem;
+}
+.lb-btn {
+position: absolute; appearance: none; cursor: pointer; font-family: inherit;
+background: rgba(10, 16, 29, 0.75); color: #f3ecd7;
+border: 1px solid rgba(233, 217, 168, 0.85); border-radius: 999px;
+min-width: 48px; min-height: 48px; font-size: 1.05rem; line-height: 1;
+display: flex; align-items: center; justify-content: center;
+}
+.lb-btn:hover, .lb-btn:focus { background: #1b2a4a; }
+.lb-close { top: 1rem; right: 1rem; padding: 0 1.1rem; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em; }
+.lb-prev { left: 0.7rem; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 0.7rem; top: 50%; transform: translateY(-50%); }
+body.lb-lock { overflow: hidden; }
+
+/* ---------- 認定講師 ---------- */
+.instructors { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
+.inst-sub {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.18rem; letter-spacing: 0.1em;
+color: var(--navy); margin: 2.2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line);
+}
+.inst-sub:first-of-type { margin-top: 0; }
+@media (prefers-color-scheme: dark) { .inst-sub { color: var(--gold-bright); } }
+.inst-note { font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 1.2rem; }
+.shi-grid { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+@media (min-width: 560px) { .shi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .shi-grid { grid-template-columns: repeat(3, 1fr); } }
+.shi-card {
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+padding: 1rem 1.1rem; box-shadow: var(--shadow);
+display: grid; grid-template-columns: 136px minmax(0, 1fr);
+column-gap: 1.05rem; align-items: center;
+}
+.shi-photo {
+grid-row: 1 / span 4; align-self: center;
+width: 136px; height: 136px; border-radius: 50%; object-fit: cover; object-position: 50% 20%;
+border: 2px solid var(--gold); background: var(--surface); display: block; margin: 0;
+}
+.shi-rank, .shi-name, .shi-romaji, .shi-pref { grid-column: 2; min-width: 0; }
+@media (max-width: 359px) {
+.shi-card { grid-template-columns: 118px minmax(0, 1fr); column-gap: 0.85rem; padding: 0.9rem; }
+.shi-photo { width: 118px; height: 118px; }
+}
+@media (min-width: 560px) and (max-width: 899px) {
+.shi-card { grid-template-columns: 104px minmax(0, 1fr); column-gap: 0.85rem; padding: 0.9rem; }
+.shi-photo { width: 104px; height: 104px; }
+}
+@media (min-width: 900px) {
+.shi-card { grid-template-columns: 118px minmax(0, 1fr); column-gap: 0.95rem; }
+.shi-photo { width: 118px; height: 118px; }
+}
+.shi-rank { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.25rem; }
+.shi-name { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.12rem; margin: 0; color: var(--navy); }
+@media (prefers-color-scheme: dark) { .shi-name { color: var(--ink); } }
+.shi-romaji { font-size: 0.8rem; color: var(--ink-soft); margin: 0.1rem 0 0; letter-spacing: 0.04em; }
+.shi-pref { font-size: 0.85rem; margin: 0.45rem 0 0; color: var(--ink-soft); }
+.pref-list { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pref-list { grid-template-columns: repeat(2, 1fr); } }
+.pref-block { background: var(--surface); border: 1px solid var(--line); padding: 0.9rem 1.1rem 1rem; }
+.pref-block h4 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 0.98rem; letter-spacing: 0.1em;
+color: var(--navy); margin: 0 0 0.5rem;
+}
+@media (prefers-color-scheme: dark) { .pref-block h4 { color: var(--gold-bright); } }
+.pref-block p { margin: 0; font-size: 0.92rem; line-height: 2; }
+.rank-mark {
+display: inline-block; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.06em;
+color: var(--gold); border: 1px solid var(--gold); border-radius: 2px;
+padding: 0 0.35rem; margin-left: 0.3rem; vertical-align: 0.18em; white-space: nowrap;
+}
+
+/* ---------- 본부 정보・地図 ---------- */
+.office {
+margin-top: 2.2rem; padding-top: 1.8rem;
+border-top: 1px solid rgba(201, 162, 39, 0.35); text-align: left;
+}
+.office h3 {
+font-family: "Shippori Mincho B1", "Noto Serif KR", serif; font-size: 1.15rem; letter-spacing: 0.14em;
+margin: 0 0 1rem; text-align: center; color: #f3ecd7;
+}
+.office-grid { display: grid; gap: 1.2rem; }
+@media (min-width: 720px) { .office-grid { grid-template-columns: 0.9fr 1.1fr; align-items: stretch; } }
+.office-info { font-size: 0.94rem; color: #e6dfc9; }
+.office-info dl { margin: 0; }
+.office-info dt { font-weight: 700; color: var(--gold-bright); font-size: 0.8rem; letter-spacing: 0.18em; margin-top: 0.9rem; }
+.office-info dt:first-child { margin-top: 0; }
+.office-info dd { margin: 0.15rem 0 0; }
+.office-info a { color: var(--gold-bright); font-weight: 700; text-decoration: none; }
+.map-side { display: flex; flex-direction: column; }
+.map-frame {
+flex: 1;
+border: 1px solid var(--gold-bright);
+border-radius: 12px;
+padding: 7px;
+background: rgba(255, 255, 255, 0.05);
+box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(233, 217, 168, 0.25);
+min-height: 280px;
+overflow: hidden;
+}
+.map-frame iframe {
+width: 100%; height: 100%; min-height: 266px; border: 0; display: block;
+border-radius: 7px;
+filter: sepia(0.22) saturate(0.82) contrast(1.03);
+}
+.map-btns { display: grid; gap: 0.7rem; margin-top: 0.95rem; }
+@media (min-width: 560px) { .map-btns { grid-template-columns: 1fr 1fr; } }
+.map-btns .btn { width: 100%; min-height: 52px; padding: 0.7rem 0.8rem; font-size: 0.92rem; letter-spacing: 0.04em; text-align: center; }
+.map-btns .btn svg { flex: 0 0 auto; margin-right: 0.5rem; }
+
+/* ---------- 신청 ---------- */
+.contact {
+margin-top: 3.6rem;
+background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+color: #f3ecd7; padding: 3rem 1.25rem 3.4rem; position: relative;
+}
+.contact::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(201,162,39,0.4); pointer-events: none;}
+.contact-inner { max-width: 760px; margin: 0 auto; text-align: center; position: relative; z-index: 1;}
+.contact h2 { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; letter-spacing: 0.12em; font-size: clamp(1.5rem, 4.5vw, 2rem); margin: 0 0 0.6rem;}
+.contact p { color: #ddd3ae; font-size: 0.94rem; margin: 0 auto 1.8rem; max-width: 36em;}
+.contact-btns { display: flex; flex-direction: column; gap: 0.8rem; align-items: stretch;}
+@media (min-width: 640px) {.contact-btns { flex-direction: row; justify-content: center;}.contact-btns .btn { flex: 1; max-width: 250px;}}
+.contact.direct { margin-top: 1.6rem; font-size: 0.92rem; color: #e6dfc9;}
+.contact.direct a { color: var(--gold-bright); text-decoration: none; font-weight: 700;}
+
+/* ---------- SNSボタン ---------- */
+.sns { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid rgba(201, 162, 39, 0.35);}
+.sns p.sns-lead { margin: 0 auto 1rem; font-size: 0.9rem; color: #ddd3ae;}
+.sns-btns { display: flex; flex-direction: column; gap: 0.8rem; align-items: stretch;}
+@media (min-width: 640px) {.sns-btns { flex-direction: row; justify-content: center;}.sns-btns .btn { flex: 1; max-width: 250px;}}
+.btn svg { flex: 0 0 auto; margin-right: 0.55rem;}
+.btn-line { background: #06c755; color: #ffffff;}
+.btn-line:hover, .btn-line:focus { background: #05b34c;}
+.btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff;}
+.btn-instagram:hover, .btn-instagram:focus { filter: brightness(1.08);}
+
+/* ---------- 講座カード内の신청ボタン ---------- */
+.card-apply {
+display: block; text-align: center; text-decoration: none;
+min-height: 44px; padding: 0.55rem 1rem;
+border: 1px solid var(--gold); border-radius: 3px;
+color: var(--gold); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.06em;
+background: transparent;
+}
+.card-apply:hover, .card-apply:focus { background: var(--navy); border-color: var(--navy); color: #f0e6c8;}
+
+/* ---------- 신청フォーム ---------- */
+.apply { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 3.8rem;}
+.apply-card {
+max-width: 720px; margin: 0 auto;
+background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+box-shadow: var(--shadow); padding: 1.8rem 1.4rem 2rem;
+}
+@media (min-width: 640px) {.apply-card { padding: 2.2rem 2.4rem 2.4rem;}}
+.field { margin-bottom: 1.25rem;}
+.field label { display: block; font-weight: 700; font-size: 0.94rem; margin-bottom: 0.4rem; color: var(--navy);}
+@media (prefers-color-scheme: dark) {.field label { color: var(--ink);}}
+.badge {
+display: inline-block; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+border-radius: 2px; padding: 0.05rem 0.45rem; margin-left: 0.5rem; vertical-align: 0.12em;
+}
+.badge-req { background: var(--gold); color: #fffdf6;}
+.badge-opt { border: 1px solid var(--line); color: var(--ink-soft);}
+.field input, .field select, .field textarea {
+width: 100%; font-family: inherit; font-size: 1rem; color: var(--ink);
+background: var(--bg); border: 1px solid var(--line); border-radius: 3px;
+padding: 0.7rem 0.85rem; min-height: 50px;
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.7;}
+.field input:focus, .field select:focus, .field textarea:focus {
+outline: 2px solid var(--gold-bright); outline-offset: 1px; border-color: var(--gold);
+}
+.selected-note {
+display: none; font-size: 0.88rem; color: var(--gold); font-weight: 700;
+margin: 0.45rem 0 0;
+}
+.selected-note.show { display: block;}
+.form-guide {
+font-size: 0.9rem; color: var(--ink-soft); text-align: center;
+margin: 1.4rem 0 1rem;
+}
+.form-submit { width: 100%; border: none; cursor: pointer; font-family: inherit; font-size: 1rem;}
+.form-note { font-size: 0.8rem; color: var(--ink-soft); text-align: center; margin: 0.9rem 0 0;}
+
+/* ---------- フッター ---------- */
+footer { padding: 2.2rem 1.25rem 2.6rem; text-align: center;}
+footer.f-name { font-family: "Shippori Mincho B1", "Noto Serif KR", serif; letter-spacing: 0.2em; font-size: 0.95rem; margin: 0 0 0.4rem;}
+footer p { font-size: 0.8rem; color: var(--ink-soft); margin: 0.25rem 0;}
+footer a { color: var(--gold);}
+footer .f-sns { margin: 0.9rem 0 0.6rem; font-size: 0.85rem;}
+footer .f-sns a { font-weight: 700; text-decoration: none; margin: 0 0.7rem; white-space: nowrap;}
+footer .f-sns a:hover, footer .f-sns a:focus { text-decoration: underline;}
+footer .f-credit { margin-top: 1.2rem; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--ink-soft);}
+footer .f-credit a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;}
+footer .f-credit a:hover, footer .f-credit a:focus { color: var(--gold);}
+
+/* ---------- 맨 위로龍ボタン（画面右下に常駐） ---------- */
+.top-dragon {
+position: fixed;
+right: 14px; right: max(14px, env(safe-area-inset-right));
+bottom: 14px; bottom: calc(14px + env(safe-area-inset-bottom));
+z-index: 800;
+display: flex; flex-direction: column; align-items: center; gap: 5px;
+appearance: none; background: none; border: none; padding: 0; margin: 0;
+cursor: pointer; font-family: inherit;
+opacity: 0.42;
+transition: opacity 0.35s ease, transform 0.25s ease, visibility 0.35s ease;
+-webkit-tap-highlight-color: transparent;
+}
+.top-dragon.is-visible { opacity: 1; }
+.top-dragon:hover { transform: translateY(-2px); }
+.top-dragon:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 999px; }
+.top-dragon-img {
+display: block; width: 60px; height: 60px; border-radius: 50%; overflow: hidden;
+border: 2px solid var(--gold-bright);
+background: #f6f1e0;
+box-shadow: 0 8px 22px rgba(18, 30, 56, 0.35);
+}
+.top-dragon-img img { width: 100%; height: 100%; object-fit: cover; object-position: 14% 42%; }
+.top-dragon-label {
+display: inline-flex; align-items: center; gap: 0.3em;
+background: var(--navy-deep); color: #f3ecd7;
+border: 1px solid rgba(201, 162, 39, 0.85);
+border-radius: 999px; padding: 0.16rem 0.6rem;
+font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.5;
+box-shadow: 0 6px 16px rgba(18, 30, 56, 0.3);
+white-space: nowrap;
+}
+.top-dragon-label .td-arrow { color: var(--gold-bright); font-size: 0.58rem; }
+/* 龍の動画劇場・갤러리拡大の表示中は隠して誤タップを防ぐ
+   （オープニングは全画面オーバーレイ自体がボタンを覆うため、連動非表示はしない） */
+body.theater-lock .top-dragon,
+body.lb-lock .top-dragon {
+opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px);
+}
+@media (min-width: 820px) {
+.top-dragon { right: 22px; bottom: 22px; }
+.top-dragon-img { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+.top-dragon { transition: opacity 0.15s ease, visibility 0.15s ease; }
+.top-dragon:hover { transform: none; }
+}
+
+/* ---------- 言語切り替え（翻訳済みページへのリンク） ---------- */
+.lang-bar {
+display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+gap: 0.45rem; margin-bottom: 1.6rem;
+}
+.lang-bar .lang-label {
+font-size: 0.72rem; letter-spacing: 0.3em; color: var(--gold-pale); margin-right: 0.15rem;
+}
+.lang-btn {
+text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+display: inline-flex; align-items: center; justify-content: center;
+text-decoration: none; cursor: pointer; font-family: inherit;
+min-height: 36px; padding: 0.3rem 0.85rem;
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(201, 162, 39, 0.75); border-radius: 999px;
+color: #f3ecd7; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em;
+transition: background 0.2s ease, color 0.2s ease, filter 0.2s ease;
+}
+.lang-btn:hover, .lang-btn:focus { background: rgba(233, 217, 168, 0.16);}
+.lang-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px;}
+.lang-btn[aria-current="page"] {
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border-color: rgba(233, 217, 168, 0.9);
+}
+@media (max-width: 480px) {
+.lang-bar { justify-content: center; margin-bottom: 1.3rem;}
+.lang-btn { font-size: 0.76rem; padding: 0.3rem 0.7rem;}
+}
+</style>
+</head>
+<body>
+<!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
+<div class="opening" id="opening" role="dialog" aria-label="오프닝 영상: 류타이 후토마니 천룡도에서 용이 날아오릅니다">
+<video id="openingVideo" autoplay muted playsinline preload="auto" poster="assets/senryu.jpg" aria-hidden="true">
+<source src="assets/senryu-dragon.mp4" type="video/mp4" />
+</video>
+<div class="opening-caption">
+<p class="op-kai">류타이 후토마니 서예회</p>
+<p class="op-title">천룡도에서 용이 날아오르다</p>
+<p class="op-tap" id="openingTap" hidden>탭하면 용이 날아오릅니다</p>
+<button class="opening-sound" id="openingSound" type="button" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+<span id="openingSoundLabel">♪ 소리와 함께 보기</span>
+</button>
+</div>
+<button class="opening-skip" id="openingSkip" type="button">건너뛰기 ›</button>
+</div>
+
+<!-- ヒーロー -->
+<header class="hero">
+<div class="hero-inner">
+<nav class="lang-bar" aria-label="언어 전환 / Language / 言語 / 语言">
+<span class="lang-label" aria-hidden="true">언어</span>
+<a class="lang-btn" href="index.html" hreflang="ja" lang="ja">日本語</a>
+<a class="lang-btn" href="index.en.html" hreflang="en" lang="en">English</a>
+<a class="lang-btn" href="index.ko.html" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+<a class="lang-btn" href="index.zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+</nav>
+<div class="hero-logo-band" aria-label="회 및 관련 브랜드 로고 ― 탭하면 각 강좌와 공식 LINE으로">
+<a class="hero-logo-item" href="#courses" data-goto-tab="basic" aria-label="류타이 후토마니 서예회 로고 ― 강좌 일람의 「기본 강좌」로">
+<span class="logo-img"><img src="assets/ryutai-logo-orig.png" alt="류타이 후토마니 서예회 로고 (용의 붓글씨 · RYUTAI FUTOMANI)" /></span>
+<span class="hero-logo-name">류타이 후토마니 서예회</span>
+</a>
+<a class="hero-logo-item" href="#courses" data-goto-tab="libell" aria-label="리벨 서예회 로고 ― 강좌 일람의 「리벨서」로">
+<span class="logo-img"><img src="assets/libell-logo.png" alt="리벨 서예회 로고" /></span>
+<span class="hero-logo-name">리벨 서예회</span>
+</a>
+<a class="hero-logo-item" href="#courses" data-goto-tab="ryutama" aria-label="류타마회 로고 ― 강좌 일람의 「류타마 강좌」로">
+<span class="logo-img"><img src="assets/ryutama-logo.png" alt="류타마회 로고" /></span>
+<span class="hero-logo-name">류타마회</span>
+</a>
+<a class="hero-logo-item" href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE 로고 ― 공식 LINE 열기">
+<span class="logo-img"><img src="assets/dragon-square-logo-trim.jpg" alt="DRAGON SQUARE 로고" /></span>
+<span class="hero-logo-name">DRAGON SQUARE</span>
+</a>
+</div>
+<div class="hero-grid">
+<div>
+<p class="kai-name">류타이 후토마니 서예회</p>
+<h1>신성한 문자와 만나는, <br class="pc-br" />고요한 창작의 시간</h1>
+<p class="hero-sub">― 강좌 안내 ―</p>
+<p class="lead">
+나답게, 마음 가는 대로 표현해 보고 싶다――그런 마음에 다가가는 강좌를 준비했습니다.
+신성한 문자와 만나는 「류타이 후토마니 서예 강좌」, 자유롭게 그리는 서예 아트 「리벨서 강좌」,
+용의 에너지와 연결되는 「류타마 강좌」.
+당신 안에 있는 빛을 부드럽게 풀어내는 시간입니다.
+</p>
+<div class="hero-cta">
+<a class="btn btn-ghost" href="#courses">강좌 일람 보기</a>
+<a class="btn btn-ghost" href="#story">오쓰보 요시치로 스토리</a>
+<a class="btn btn-ghost" href="https://ryutaif.base.shop/" target="_blank" rel="noopener">온라인 숍</a>
+<a class="btn btn-ghost" href="#contact">신청 · 문의</a>
+<a class="btn btn-ghost btn-dm" href="login/index.ko.html">드래곤 마이스터 전용 로그인</a>
+</div>
+</div>
+<figure class="hero-movie">
+<video id="heroVideo" muted loop playsinline preload="none" poster="assets/senryu.jpg" aria-label="류타이 후토마니 천룡도에서 금룡이 날아오르는 영상 (일본 북과 시노부에 음악 포함)">
+<source src="assets/senryu-dragon.mp4" type="video/mp4" />
+<img src="assets/senryu.jpg" alt="류타이 후토마니 천룡도" />
+</video>
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
+<span id="soundBtnLabel">소리와 함께 보기 (일본 북과 시노부에 음악)</span>
+</button>
+<figcaption>류타이 후토마니 천룡도 ― 천 개의 용 문자에서 용이 날아오르다</figcaption>
+</figure>
+</div>
+</div>
+</header>
+
+<!-- 3つの講座 -->
+<div class="pillars">
+<div class="pillars-grid">
+<a class="pillar" href="#courses" data-goto-tab="basic" aria-label="류타이 후토마니 서예 강좌 ― 강좌 일람의 「기본 강좌」 열기">
+<figure class="pillar-photo"><img src="assets/main-futomani.jpg" alt="류타이 후토마니 서예회의 작품 ― 천 개의 용 문자에 둘러싸인 후토마니 도" loading="lazy" /></figure>
+<div class="pillar-body">
+<div class="pillar-logo"><img src="assets/ryutai-logo-orig.png" alt="류타이 후토마니 서예회 로고" loading="lazy" /></div>
+<h3>류타이 후토마니 서예 강좌</h3>
+<p>고대의 신성 문자 「류타이 문자」로 후토마니 도를 그리는, 회의 중심이 되는 강좌입니다.</p>
+<p class="pillar-go">탭하면 강좌 일람으로<span class="pillar-arrow" aria-hidden="true">→</span></p>
+</div>
+</a>
+<a class="pillar" href="#courses" data-goto-tab="libell" aria-label="리벨서 강좌 ― 강좌 일람의 「리벨서」 열기">
+<figure class="pillar-photo"><img src="assets/libell-work.jpg" alt="리벨서의 작품 ― 붉은 마포에 그려진 서예 아트" loading="lazy" /></figure>
+<div class="pillar-body">
+<div class="pillar-logo"><img src="assets/libell-logo.png" alt="리벨 서예회 로고" loading="lazy" /></div>
+<h3>리벨서 강좌</h3>
+<p>규칙에 얽매이지 않고 자유롭게 그리는 서예 아트. 마음 가는 대로 표현하는 시간입니다.</p>
+<p class="pillar-go">탭하면 강좌 일람으로<span class="pillar-arrow" aria-hidden="true">→</span></p>
+</div>
+</a>
+<a class="pillar" href="#courses" data-goto-tab="ryutama" aria-label="류타마 강좌 ― 강좌 일람의 「류타마 강좌」 열기">
+<figure class="pillar-photo"><img src="assets/ryutama-photo1.jpg" alt="나무 상자에 담긴 류타마 ― 류타마회의 작품" loading="lazy" /></figure>
+<div class="pillar-body">
+<div class="pillar-logo"><img src="assets/ryutama-logo.png" alt="류타마회 로고" loading="lazy" /></div>
+<h3>류타마 강좌</h3>
+<p>용의 에너지를 가득 담은 「류타마」를 만드는 강좌와 테라피스트 양성 강좌입니다.</p>
+<p class="pillar-go">탭하면 강좌 일람으로<span class="pillar-arrow" aria-hidden="true">→</span></p>
+</div>
+</a>
+</div>
+</div>
+
+<!-- 소개 영상 -->
+<section class="movie" id="movie">
+<div class="sec-head">
+<p class="sec-label">영　상</p>
+<h2>소개 영상</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">현재 사이트에서도 소개하고 있는 회의 소개 영상입니다. 류타이 후토마니 서예의 세계를 먼저 이곳에서 만나 보세요.</p>
+<div class="movie-frame">
+<div class="ratio">
+<iframe src="https://www.youtube.com/embed/yC7bm3aQGPo" title="류타이 후토마니 서예회 소개 영상 (YouTube)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</div>
+</section>
+
+<!-- 오쓰보 요시치로 스토리 -->
+<section class="story-section" id="story">
+<div class="sec-head story-head">
+<p class="sec-label">스 토 리</p>
+<h2>오쓰보 요시치로 스토리</h2>
+<div class="rule"></div>
+</div>
+<figure class="story-banner" id="storyBanner" tabindex="0" role="button" aria-label="백룡의 그림. 탭하면 천룡도에서 용이 날아오르는 영상이 전체 화면으로 재생됩니다">
+<img src="assets/dragon-banner.webp" alt="구름 위를 춤추는, 몸에 금빛 무늬를 두른 백룡의 그림" />
+</figure>
+<div class="story-paper">
+<figure class="sensei-photo" id="senseiPhoto" tabindex="0" role="button" aria-label="오쓰보 요시치로 선생님의 사진. 탭하면 선생님이 흑룡 천광흑룡대신으로 변하는 영상이 전체 화면으로 재생됩니다">
+<img src="assets/otsubo-sensei.jpg" alt="오쓰보 요시치로 선생님 소개 사진" loading="lazy" />
+<figcaption>오쓰보 요시치로</figcaption>
+<span class="sensei-bubble" id="senseiBubble" aria-hidden="true">사실, 제가 바로 용이랍니다</span>
+</figure>
+<div class="story-book">
+<h3>그림책으로 읽는 오쓰보 요시치로 이야기</h3>
+<p class="book-desc">스토리를 그림책을 넘기듯 읽을 수 있는 형태로 만들었습니다.<br />페이지 가장자리를 탭(클릭)하거나 스와이프로 넘길 수 있습니다.</p>
+<div class="story-book-frame">
+<iframe src="story/index.html" title="그림책 「오쓰보 요시치로 이야기」" loading="lazy"></iframe>
+</div>
+<a class="btn btn-gold book-open" href="story/index.html" target="_blank" rel="noopener">그림책을 크게 열기</a>
+</div>
+<p class="story-catch">〜용의 인도를 받아, 용과 함께 걷다〜</p>
+<div class="story-body">
+<p>저와 용과의 인연은 먼 조상의 시대로까지 거슬러 올라갑니다.</p>
+<p>1910년(메이지 43년), 저의 증조부이신 초대 요시치로 님은 기후현 구조시에서 나고야로 이주하여 노렌(가게 앞에 거는 휘장) 사업을 시작하셨습니다.</p>
+<p>그때 공방 부지 중앙에 사당을 세우고 백룡을 모셨다고 전해집니다. 매일 아침, 일을 시작하기 전에 축사를 올리고 용신 님께 합장하셨다고 합니다.</p>
+<p>저는 어릴 적부터 그 모습을 보고 따라 하며 이어받아, 자연스럽게 용신 님께 합장하게 되었습니다.</p>
+<p>지금 돌이켜보면, 그것이 저와 용의 오랜 인연의 시작이었는지도 모릅니다.</p>
+<h3>장인으로서, 표현자로서</h3>
+<p>저는 오랫동안 염색과 깃발 제작에 종사하며 천과 마주해 왔습니다.</p>
+<p>한 장의 천에 색을 겹치고, 무늬를 물들이며, 거기에 생명을 불어넣는 일.</p>
+<p>만들기의 세계에서 길러 온 경험과 감성은 이윽고 용을 표현하는 독자적인 창작으로 이어졌습니다.</p>
+<p>류타이 문자, 후토마니 도, 그리고 용을 그리는 글씨.</p>
+<p>눈에 보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담을 것인가. 저는 그 점을 소중히 여겨 왔습니다.</p>
+<figure class="story-bnr">
+<img src="assets/otsubo-hata.jpg" alt="오쓰보 하타텐 ― 창업 1910년, 손염색 노렌 전문점. 젊은 시절의 오쓰보 요시치로" loading="lazy" />
+<figcaption>창업 1910년(메이지 43년)　손염색 노렌 전문점 「오쓰보 하타텐(大坪旗店)」</figcaption>
+</figure>
+<h3>용과의 대화, 그리고 새로운 창작으로</h3>
+<p>용과의 인연을 깊이 의식하게 된 무렵부터 용의 존재를 가까이 느끼게 되었습니다.</p>
+<p>그 인연 속에서 태어난 것이 류타이 후토마니 서예와 개운룡서(開運龍書)입니다.</p>
+<p>직접 물들인 마포에 순금과 순은을 사용해 류타이 문자와 후토마니 도를 그립니다.</p>
+<p>개운룡서에서는 용신 축사를 외우며 붓을 놀리고, 용의 인도를 느끼며 한 장의 작품을 완성해 갑니다.</p>
+<p>또한 2022년(레이와 4년) 여름, 팔대용왕상과의 인연을 맺은 것을 계기로 팔대용왕 카드가 탄생했습니다.</p>
+<p>그것은 저에게 새로운 창작의 문이 열린 사건이었습니다.</p>
+<h3>용의 인연을, 사람에서 사람으로</h3>
+<p>제가 소중히 여기는 것은 혼자서 용의 세계를 넓혀 가는 것이 아닙니다.</p>
+<p>류타이 후토마니 서예, 개운룡서, 용과 관련된 강좌와 카드 리딩 등, 그동안 길러 온 기술과 경험을 한 분이라도 더 많은 분께 전하고 싶다고 생각합니다.</p>
+<p>그리고 각자가 가진 재능과 개성을 살려, 자신다운 활동으로 이어 가기를 바랍니다.</p>
+<p>그 마음에서 태어난 것이 드래곤 스퀘어 아카데미입니다.</p>
+<h3>용과 함께, 세계를 하나로.</h3>
+<p>용은 나라와 민족, 문화의 차이를 넘어 많은 사람들의 마음에 그려져 온 존재입니다.</p>
+<p>저는 용을 통해 사람과 사람의 인연을 맺고, 각자가 가진 가능성과 창조성을 넓혀 가고 싶습니다.</p>
+<p>한 사람의 장인으로 시작된 걸음은 이제 새로운 동료들과 함께 세계를 향해 나아가려 하고 있습니다.</p>
+<p>용과의 인연에 감사하며, 용의 마음을 전하고, 다음 세대로 이어 갑니다.</p>
+<p>그것이 저, 오쓰보 요시치로의 앞으로의 사명입니다.</p>
+</div>
+<figure class="story-lotus" id="lotusPhoto" tabindex="0" role="button" aria-label="하얀 연꽃과 백룡의 그림. 탭하면 연꽃의 용 영상이 전체 화면으로 재생됩니다">
+<img src="assets/dragon-lotus.webp" alt="하얀 연꽃과 함께 고요히 서 있는 백룡의 그림" loading="lazy" />
+</figure>
+<div class="story-sign">
+<p class="sign-catch">〜용과 함께, 세계를 하나로〜</p>
+<p class="sign-academy">DRAGON SQUARE ACADEMY</p>
+<p class="sign-name">창설자　오쓰보 요시치로</p>
+<figure class="sign-logo"><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE 로고 ― 공식 LINE 열기"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE 로고" loading="lazy" /></a></figure>
+</div>
+</div>
+</section>
+
+
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
+
+<!-- 강좌 일람 -->
+<section class="block" id="courses">
+<div class="sec-head">
+<p class="sec-label">강　좌</p>
+<h2>강좌 일람</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">
+작품마다 후토마니의 크기 · 마포 사이즈 · 강좌 수강료를 안내하고 있습니다.
+안료는 「순금(순금·은)」과 「펄 금(펄 금·은)」 중에서 선택하실 수 있습니다.
+카테고리를 선택하면 강좌가 전환됩니다.
+</p>
+
+<div class="tabs" role="tablist" aria-label="강좌 카테고리">
+<button class="tab-btn" role="tab" aria-selected="true" data-tab="basic">기본 강좌</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="small">소형 사이즈로 가볍게 체험</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="design">디자인 강좌</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="special">특별 · 만다라 강좌</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="libell">리벨서</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="senshoku">염색 체험</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="nintei">인정 강사 강좌</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="ryutama">류타마 강좌</button>
+<button class="tab-btn" role="tab" aria-selected="false" data-tab="card">팔대용왕 카드</button>
+</div>
+
+<!-- 기본 강좌 -->
+<div class="tab-panel active" id="panel-basic" role="tabpanel">
+<p class="cat-note">류타이 후토마니 서예의 기본이 되는 작품입니다. 처음이신 분은 먼저 이곳부터 시작하세요. 천룡도는 강사를 목표로 하는 분의 제작 작품입니다.</p>
+<div class="cards">
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1900-796x1024.jpeg" alt="류타이 후토마니도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">류타이 후토마니 강좌</span>
+<h3>류타이 후토마니도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>24㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>42×58</dd></div>
+<div><dt>제작 시간 기준:</dt><dd>2~3시간 정도</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">21,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">15,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1853-1024x855.jpeg" alt="류타이 후토마니 백룡도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">류타이 후토마니 강좌</span>
+<h3>류타이 후토마니 백룡도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 100가지 서체의 용 문자를 그립니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">32,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">20,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1854-1024x801.jpeg" alt="류타이 후토마니 천룡도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">류타이 후토마니 강좌</span>
+<h3>류타이 후토마니 천룡도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 1,000가지 서체의 용 문자를 그립니다. 강사를 목표로 하시는 분은 이 작품을 제작해 주세요.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">93,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">57,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 소형 사이즈 -->
+<div class="tab-panel" id="panel-small" role="tabpanel">
+<p class="cat-note">소형 사이즈라 가볍게 체험할 수 있습니다. 처음이신 분이나 선물 만들기에 추천합니다.</p>
+<div class="cards">
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1900-796x1024.jpeg" alt="류타이 후토마니도 (2L 사이즈)" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>류타이 후토마니도 (2L)</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>20×14(2L 사이즈)</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">11,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">8,500<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1904-757x1024.jpeg" alt="류타이 후토마니도 (A4 사이즈)" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>류타이 후토마니도 (A4)</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>15㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>29×19(A4 사이즈)</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">14,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1978-1024x667.jpeg" alt="달의 차고 기움" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>달의 차고 기움</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>15㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>29×14</dd></div>
+</dl>
+<p class="note">후토마니 도 주위에 은으로 달의 차고 기움을 배치합니다. 원하시는 분은 생일의 월상을 중앙에 넣습니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">16,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">13,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1918-1024x751.jpg" alt="붉은 후지산 미니" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>붉은 후지산 미니</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>20×14(2L 사이즈)</dd></div>
+</dl>
+<p class="note">길상의 작품입니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">14,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1041-744x1024.jpeg" alt="보물선" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>보물선</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>20×14(2L 사이즈)</dd></div>
+</dl>
+<p class="note">길상의 작품입니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">14,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_9424-1024x804.jpg" alt="후토마니 코스터 3색 세트" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>후토마니 코스터 3색 세트</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>12×12</dd></div>
+</dl>
+<p class="note">핑크 · 보라 · 로열 블루의 3색. 류타이 · 워시테 · 가타카무나로 쓸 수도 있습니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">14,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1833-1024x787.jpeg" alt="겹친 백룡 (미니)" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">소형 사이즈</span>
+<h3>겹친 백룡 (미니)</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>15㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>29×29</dd></div>
+</dl>
+<p class="note">은으로 100가지 서체의 용 문자를 그리고, 그 위에 후토마니를 겹칩니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">20,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">16,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 디자인 강좌 -->
+<div class="tab-panel" id="panel-design" role="tabpanel">
+<p class="cat-note">용과 봉황, 곡옥 등의 디자인을 조합한 작품들입니다. 기본 강좌를 마치신 분의 스텝업에도 좋습니다.</p>
+<div class="cards">
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1798-1-1024x791.jpeg" alt="원룡~연룡" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>원룡~연룡</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 108개의 용 문자를 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">35,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">25,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1855-1-1024x1008.jpeg" alt="겹친 백룡" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>겹친 백룡</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>24㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">은으로 그린 백룡 위에 큰 후토마니를 금으로 씁니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">27,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">21,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1899-990x1024.jpeg" alt="용 곡옥 태극도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>용 곡옥 태극도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">용 에너지 + 곡옥의 고파동 작품입니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">38,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">28,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1895-1.jpg" alt="용 곡옥 용봉도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>용 곡옥 용봉도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">용 곡옥 태극도에 용과 봉황 디자인을 금과 은으로 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">43,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">33,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1831.jpeg" alt="보물선 (프리미엄)" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>보물선 (프리미엄)</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>56×58</dd></div>
+</dl>
+<p class="note">서로 다른 서체의 보물 문자를 그리는 길상의 작품입니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">45,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">34,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_7847-1-1024x720.jpeg" alt="붉은 후지산 (프리미엄)" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>붉은 후지산 (프리미엄)</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>56×58</dd></div>
+</dl>
+<p class="note">길상의 붉은 후지산 안에 많은 용 문자를 넣습니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">45,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">34,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1775-1024x620.jpeg" alt="후토마니 원룡 연보도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>후토마니 원룡 연보도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>30×58</dd></div>
+</dl>
+<p class="note">핑크 원단에는 빨강, 블루 원단에는 남색 안료로 문자를 그리고, 그 위에 금과 은으로 겹칩니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">35,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">26,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1901-1024x494.jpeg" alt="후토마니 삼체도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>후토마니 삼체도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>14㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>42×58</dd></div>
+</dl>
+<p class="note">류타이, 워시테, 가타카무나의 후토마니 서예입니다. 파동의 차이를 확인해 보세요.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">31,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">24,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1894-1024x759.jpeg" alt="후토마니 132 용봉도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>후토마니 132 용봉도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 132개의 용 문자. 여기에 용봉 디자인을 좌우에 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">45,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">33,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1829-1024x519.jpeg" alt="후토마니 이체 플라워 오브 라이프" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>후토마니 이체 플라워 오브 라이프</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>30×58</dd></div>
+</dl>
+<p class="note">중앙에 금과 은으로 디자인한 플라워 오브 라이프. 좌우에 후토마니를 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">28,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">23,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_9449-2-1024x819.jpeg" alt="류타이 후토마니 팔각도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>류타이 후토마니 팔각도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 용 문자를 길상의 팔각 형태로 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">33,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">23,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1830-1-648x1024.jpeg" alt="류타이 후토마니 레무리아" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>류타이 후토마니 레무리아</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>46×58</dd></div>
+</dl>
+<p class="note">자신의 과거의 기억을 한 획 한 획 선으로 그립니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">29,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">22,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1907-1024x844.jpeg" alt="보물의 산" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>보물의 산</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>46×48</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">45,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">34,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1787-1-1024x924.jpeg" alt="이스즈 천룡도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>이스즈 천룡도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>55×58</dd></div>
+</dl>
+<p class="note">중앙에 덴카와 신사에 전해지는 이스즈(五十鈴). 거기에 세 개의 후토마니를 그리고, 주위에 천 마리의 용을 씁니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">98,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">65,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1902-1024x756.jpeg" alt="금룡 후토마니 삼체" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>금룡 후토마니 삼체</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">류타이, 워시테, 가타카무나의 후토마니 삼체에 금룡을 디자인합니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">34,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">28,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1791-1024x806.jpeg" alt="후토마니 삼체 용봉도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">디자인</span><h3>후토마니 삼체 용봉도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>11㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×58</dd></div>
+</dl>
+<p class="note">파동이 다른 후토마니 삼체의 좌우에 금과 은으로 용봉을 배치합니다.</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">36,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">30,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 만다라 · 특별 강좌 -->
+<div class="tab-panel" id="panel-special" role="tabpanel">
+<p class="cat-note">진언과 축사를 류타이 문자로 그리는 만다라와 특별 강좌 안내입니다.</p>
+<div class="cards">
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2026/04/IMG_3445.jpg" alt="류타이 문자의 태양 만다라" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">만다라</span>
+<h3>류타이 문자의 태양 만다라</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>46×48</dd></div>
+</dl>
+<p class="note">후토마니 주위에 구두룡 벤자이텐의 진언과 용신 축사를 류타이 문자로 그립니다.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">93,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">57,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2026/02/IMG_3166-773x1024.jpeg" alt="류타이 후토마니 천보도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">오쓰보 강좌</span>
+<h3>류타이 후토마니 천보도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>45×48</dd></div>
+</dl>
+<p class="note">신청은 직접 연락해 주세요(이메일 · 전화는 페이지 하단에 있습니다).</p>
+<div class="price">
+<p><span class="kind">순금·은</span><span class="amount">93,000<small>엔</small></span></p>
+<p><span class="kind">펄 금·은</span><span class="amount">57,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- リーベル書 -->
+<div class="tab-panel" id="panel-libell" role="tabpanel">
+<p class="cat-note">자유롭게 그리는 서예 아트 「리벨서」의 강좌입니다. 제작 강좌와 특별 강좌, 리벨 서예회 입회를 안내합니다.</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="assets/courses/libell-sakukoza.jpg" alt="리벨 서예 제작 강좌 ― 붉은 마포에 크게 쓴 서예 아트 작품" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">리벨 강좌</span>
+<h3>리벨 서예 제작 강좌</h3></div>
+<div class="story">
+<p>여러분은 마포에 그려 본 경험이 있으신가요? 리벨 서예 제작 강좌에서는 한지로 연습한 뒤, A4 사이즈의 마포에 작품을 만듭니다. 물론 문자도 쓰는 방법도 자유입니다. 나만의 세계에서 유일한 작품이 탄생합니다. 강사 파견도 가능합니다(교통비 별도). 크리에이터 코스도 있으니 부담 없이 문의해 주세요.</p>
+</div>
+<div class="price single">
+<p><span class="kind">강좌 수강료 (재료비 포함)</span><span class="amount big">6,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-kai.jpg" alt="리벨 서예회 ― 붉은 천에 자유롭게 그린 작품" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">리벨 서예회</span>
+<h3>리벨 서예회 입회에 대하여</h3></div>
+<div class="story">
+<p>【글씨를 더 자유롭고 즐겁게】를 모토로, 기존의 서예에 얽매이지 않고 마음 가는 대로 표현해 보지 않으시겠어요? 손염색 마포를 비롯해 면 원단과 화지에 다양한 도구를 사용해 그립니다. 유일한 규칙은 「마음 가는 대로」입니다.</p>
+</div>
+<dl class="spec">
+<div><dt>입회 조건 ①:</dt><dd>본회 크리에이터의 강좌를 5회 이상 수강하기</dd></div>
+<div><dt>입회 조건 ②:</dt><dd>대표작(사진)을 본부에 보내기</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">입회금</span><span class="amount big">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-takarazukushi.jpg" alt="보물 가득 ― 보주 안에 보물 문자를 그린 작품" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">리벨 특별 강좌</span>
+<h3>보물 가득</h3></div>
+<div class="story">
+<p>길상의 상징인 「보주(寶珠)」 안에 금으로 보물 문자를 그리고, 그 위에 “자신의 보물”을 자유롭게 표현합니다.</p>
+</div>
+<dl class="spec">
+<div><dt>마포 사이즈:</dt><dd>29×29</dd></div>
+</dl>
+<div class="price">
+<p><span class="kind">순금 안료</span><span class="amount">12,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">9,500<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 염색 체험 -->
+<div class="tab-panel" id="panel-senshoku" role="tabpanel">
+<p class="cat-note">염색가 오쓰보 요시치로의 직접 지도로 마포 태피스트리를 물들이는 체험 강좌입니다.</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="assets/courses/libell-senshoku.jpg" alt="리벨 염색 체험 강좌 ― 오쓰보 하타텐 공방에서의 염색 체험 모습" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">염색 체험 강좌</span>
+<h3>리벨 염색 체험 강좌</h3></div>
+<div class="story">
+<p>나고야, 오쓰보 하타텐 공방에서 진행하는 마포 태피스트리 염색 체험 강좌입니다. 염색가 오쓰보 요시치로의 직접 지도로 진행됩니다.</p>
+</div>
+<dl class="spec">
+<div><dt>공정 ①:</dt><dd>아틀리에에서 이세 가타가미(형지)에 틀을 새기기 (2시간)</dd></div>
+<div><dt>공정 ②:</dt><dd>오쓰보 하타텐에서 풀 먹이기~색 만들기~염색 (2시간)</dd></div>
+<div><dt>공정 ③:</dt><dd>후일 43㎝×90㎝ 태피스트리로 만들어 보내 드립니다</dd></div>
+<div><dt>접수:</dt><dd>3명부터 접수합니다</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">강좌 수강료</span><span class="amount big">12,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 인정 강사 강좌 -->
+<div class="tab-panel" id="panel-nintei" role="tabpanel">
+<p class="cat-note">강사 · 테라피스트로 인정을 받기 위한 강좌입니다. 류타이 후토마니 서예 강사를 목표로 하시는 분은 천룡도를 제작합니다. 류타마 테라피스트 강좌는 수강 후에 테라피스트 인정증이 수여됩니다.</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_1854-1024x801.jpeg" alt="류타이 후토마니 천룡도" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">인정 강사 강좌</span>
+<h3>류타이 후토마니 천룡도</h3></div>
+<dl class="spec">
+<div><dt>후토마니 지름:</dt><dd>10㎝</dd></div>
+<div><dt>마포 사이즈:</dt><dd>44×58</dd></div>
+</dl>
+<p class="note">후토마니 주위에 1,000가지 서체의 용 문자를 그립니다. 강사를 목표로 하시는 분은 이 작품을 제작해 주세요.</p>
+<div class="price">
+<p><span class="kind">순금</span><span class="amount">93,000<small>엔</small></span></p>
+<p><span class="kind">펄 금</span><span class="amount">57,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_8599-1024x793.jpeg" alt="류타마 테라피스트 강좌" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">인정 강사 강좌</span>
+<h3>류타마 테라피스트 강좌</h3></div>
+<div class="story">
+<p>48개의 류타이 문자, 용수정, 코일 등을 16개의 류타마에 넣고, 전용 세션 시트를 바탕으로 용의 메시지를 전합니다. 류타마 제작부터 세션 방법까지 전임 강사가 지도합니다. 수강 후에는 테라피스트 인정증을 수여합니다.</p>
+</div>
+<dl class="spec">
+<div><dt>강좌 시간:</dt><dd>4~5시간</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">강좌 수강료</span><span class="amount big">88,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="assets/courses/libell-kai.jpg" alt="리벨 서예회 ― 붉은 천에 자유롭게 그린 작품" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">인정 강사 강좌</span>
+<h3>리벨 서예회 입회에 대하여</h3></div>
+<div class="story">
+<p>【글씨를 더 자유롭고 즐겁게】를 모토로, 기존의 서예에 얽매이지 않고 마음 가는 대로 표현해 보지 않으시겠어요? 손염색 마포를 비롯해 면 원단과 화지에 다양한 도구를 사용해 그립니다. 유일한 규칙은 「마음 가는 대로」입니다.</p>
+</div>
+<dl class="spec">
+<div><dt>입회 조건 ①:</dt><dd>본회 크리에이터의 강좌를 5회 이상 수강하기</dd></div>
+<div><dt>입회 조건 ②:</dt><dd>대표작(사진)을 본부에 보내기</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">입회금</span><span class="amount big">10,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+<p style="text-align:center; margin-top:1.6rem;"><a class="btn btn-gold" href="#instructors">인정 강사 일람 보기</a></p>
+</div>
+
+<!-- 류타마 강좌 -->
+<div class="tab-panel" id="panel-ryutama" role="tabpanel">
+<p class="cat-note">용의 에너지와 연결되는 「류타마」 강좌입니다. 제작 강좌와 테라피스트를 목표로 하는 양성 강좌가 있습니다.</p>
+<figure class="panel-visual">
+<img src="assets/main-ryutama.jpg" alt="류타마회 ― 금빛 류타이 문자를 봉인한 형형색색의 류타마" loading="lazy" />
+<figcaption>류타마회 ― 형형색색의 류타마</figcaption>
+</figure>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_7710-1024x768.jpg" alt="화이트 에너지가 담긴 류타마" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">류타마 제작 강좌</span>
+<h3>화이트 에너지가 담긴 류타마 제작 강좌</h3></div>
+<div class="story">
+<p>류타마 실리콘 틀을 이용해 레진으로 제작합니다. 류타마 안에는 화이트 에너지를 비롯해 류타이 문자, 용수정, 용 문자 등 「용 에너지」로 가득 찬 소재를 빈틈없이 채워 넣은 장식품입니다.</p>
+<p>화이트 양자 에너지란, 사이토 히데히코 선생님께서 개발하신 초미약 진동 에너지를 말합니다. 초미약하기 때문에 세포의 원자핵이라는 최소 단위에까지 작용할 수 있는 획기적인 에너지입니다. 이 에너지가 주변에 만연한 온갖 화학물질의 영향으로 「부자연스럽게」 왜곡된 원자핵의 진동을 본래의 자연스러운 상태로 정돈하여 자기치유력과 면역력 향상으로 이끕니다.</p>
+</div>
+<dl class="spec">
+<div><dt>제작 시간:</dt><dd>2시간 정도</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">강좌 수강료</span><span class="amount big">18,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_8599-1024x793.jpeg" alt="류타마 테라피스트 강좌" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">류타마 테라피스트 강좌</span>
+<h3>류타마 테라피스트 강좌</h3></div>
+<div class="story">
+<p>48개의 류타이 문자, 용수정, 코일 등을 16개의 류타마에 넣고, 전용 세션 시트를 바탕으로 용의 메시지를 전합니다. 류타마 제작부터 세션 방법까지 전임 강사가 지도합니다. 수강 후에는 테라피스트 인정증을 수여합니다.</p>
+</div>
+<dl class="spec">
+<div><dt>강좌 시간:</dt><dd>4~5시간</dd></div>
+</dl>
+<div class="price single">
+<p><span class="kind">강좌 수강료</span><span class="amount big">88,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+
+<!-- 팔대용왕 카드 -->
+<div class="tab-panel" id="panel-card" role="tabpanel">
+<p class="cat-note">용왕 님의 명에 의해 태어난 카드. 그 유래와 강좌를 안내합니다.</p>
+<div class="cards wide">
+<article class="card wide">
+<figure><img src="https://www.ryutai-f.com/wp/wp-content/uploads/2025/06/IMG_8743-1024x768.jpeg" alt="팔대용왕 카드" loading="lazy" /></figure>
+<div class="card-body">
+<div><span class="tag">팔대용왕 카드</span>
+<h3>팔대용왕 카드</h3></div>
+<figure class="card-subphoto">
+<img src="assets/ryutama-photo2.jpg" alt="팔대용왕 카드의 전용 나무 상자와 화지 카드" loading="lazy" />
+<figcaption>팔대용왕 카드와 전용 나무 상자</figcaption>
+</figure>
+<div class="story">
+<p>1910년(메이지 43년), 저의 증조부(초대 요시치로)께서 기후현 구조시에서 나고야로 와 노렌 사업을 시작하셨습니다. 그때 부지 한가운데에 사당을 세우고 백룡을 모시며 매일 아침 작업 전에 축사를 올리셨습니다. 저도 어릴 적부터 보고 따라 하며 용신 님께 합장했습니다. 이것도 자연스러운 흐름이었는지도 모릅니다. 이렇게 용과의 인연을 맺고, 어느새 용의 목소리가 들리게 되었고, 제 작품이 종종 기적을 일으켰습니다. 신기하게 여겨 영능력자에게 여쭈어보니, 저 자신이 용이며 용의 에너지를 널리 전하는 것이 사명이라고 하셨습니다.</p>
+<p>2022년(레이와 4년) 여름, 니치렌종의 고승으로부터 「팔대용왕상」을 받아 매일 축사를 올리고 있던 어느 날, 용왕 님께서 꿈에 나타나 카드를 만들라고 지시하셨습니다. 지금까지 카드와는 인연이 없어 전혀 모르는 채로 고민하고 있자, 다시 용왕이 나타나 「내가 말하는 대로 하면 된다」는 말씀을 주셨고, 머지않아 카드가 완성되었습니다. 사이토 히토리 님도 「아름다운 파동」이라고 극찬하셨다고 합니다. 이 「팔대용왕 카드」는 용왕 님의 명에 의한 것으로, 다른 용신 카드와는 차원이 다른 리딩을 제공합니다. 리딩을 진행하는 방법은 사람마다 다릅니다. 스스로 자유롭게 읽어 내시기 바랍니다. 「팔대용왕 카드」를 통해 용신의 메시지를 받아, 자신의 사명을 깨닫고 긍정적인 인생을 걸어 가시기를 기원합니다.</p>
+<p>강좌에서는 카드 세션 방법도 알려 드립니다.</p>
+</div>
+<div class="price single">
+<p><span class="kind">강좌 수강료 (등록료 포함)</span><span class="amount big">33,000<small>엔</small></span></p>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- 강좌 신청バナー（元サイトのバナー） -->
+<div class="bnr-row">
+<a href="#apply"><img src="assets/bnr-libell.png" alt="리벨서 강좌 신청" loading="lazy" /></a>
+<a href="#apply"><img src="assets/bnr-futomani.png" alt="류타이 후토마니도 강좌 신청" loading="lazy" /></a>
+<a href="#apply"><img src="assets/bnr-ryutama.png" alt="류타마 강좌 신청" loading="lazy" /></a>
+</div>
+
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
+
+<!-- 온라인 숍 -->
+<section class="shop" id="shop">
+<div class="sec-head">
+<p class="sec-label">숍</p>
+<h2>온라인 숍</h2>
+<div class="rule"></div>
+</div>
+<div class="shop-card">
+<h3>작품 · 상품 온라인 숍은 이곳</h3>
+<p>용 작품을 비롯해 강좌에서 사용하는 본보기 · 안료 · 붓 · 후토마니 천 등을 온라인 숍 「드래곤 스퀘어 · 류타이 후토마니 강사」에서 구입하실 수 있습니다. 자택에서의 제작이나 강좌 준비에 활용해 주세요.</p>
+<ul class="shop-items">
+<li>용 작품</li>
+<li>본보기 (7장 세트)</li>
+<li>순금 안료 · 순은 안료 · 펄 안료</li>
+<li>붓</li>
+<li>후토마니 천 각종</li>
+</ul>
+<a class="btn btn-gold" href="https://ryutaif.base.shop/" target="_blank" rel="noopener">온라인 숍 보기</a>
+</div>
+</section>
+
+<!-- 갤러리 -->
+<section class="gallery" id="gallery">
+<div class="sec-head">
+<p class="sec-label">갤러리</p>
+<h2>갤러리</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">강좌에서 탄생한 작품과 회의 활동 모습을 소개합니다. 사진을 탭하면 크게 표시됩니다.</p>
+<div class="gal-group">
+<h3 class="gal-cat">류타이 후토마니 갤러리</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img01.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 1 확대 보기"><img src="assets/gallery/cat01_thumb01.jpg" alt="류타이 후토마니 갤러리의 사진 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img02.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 2 확대 보기"><img src="assets/gallery/cat01_thumb02.jpg" alt="류타이 후토마니 갤러리의 사진 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img03.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 3 확대 보기"><img src="assets/gallery/cat01_thumb03.jpg" alt="류타이 후토마니 갤러리의 사진 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img04.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 4 확대 보기"><img src="assets/gallery/cat01_thumb04.jpg" alt="류타이 후토마니 갤러리의 사진 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img05.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 5 확대 보기"><img src="assets/gallery/cat01_thumb05.jpg" alt="류타이 후토마니 갤러리의 사진 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img06.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 6 확대 보기"><img src="assets/gallery/cat01_thumb06.jpg" alt="류타이 후토마니 갤러리의 사진 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img07.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 7 확대 보기"><img src="assets/gallery/cat01_thumb07.jpg" alt="류타이 후토마니 갤러리의 사진 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img08.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 8 확대 보기"><img src="assets/gallery/cat01_thumb08.jpg" alt="류타이 후토마니 갤러리의 사진 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img09.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 9 확대 보기"><img src="assets/gallery/cat01_thumb09.jpg" alt="류타이 후토마니 갤러리의 사진 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img10.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 10 확대 보기"><img src="assets/gallery/cat01_thumb10.jpg" alt="류타이 후토마니 갤러리의 사진 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img11.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 11 확대 보기"><img src="assets/gallery/cat01_thumb11.jpg" alt="류타이 후토마니 갤러리의 사진 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat01_img12.jpg" data-cat="류타이 후토마니 갤러리" aria-label="류타이 후토마니 갤러리의 사진 12 확대 보기"><img src="assets/gallery/cat01_thumb12.jpg" alt="류타이 후토마니 갤러리의 사진 12" loading="lazy" /></button>
+</div>
+</div>
+<div class="gal-group">
+<h3 class="gal-cat">리벨서 갤러리</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img01.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 1 확대 보기"><img src="assets/gallery/cat02_thumb01.jpg" alt="리벨서 갤러리의 사진 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img02.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 2 확대 보기"><img src="assets/gallery/cat02_thumb02.jpg" alt="리벨서 갤러리의 사진 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img03.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 3 확대 보기"><img src="assets/gallery/cat02_thumb03.jpg" alt="리벨서 갤러리의 사진 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img04.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 4 확대 보기"><img src="assets/gallery/cat02_thumb04.jpg" alt="리벨서 갤러리의 사진 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img05.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 5 확대 보기"><img src="assets/gallery/cat02_thumb05.jpg" alt="리벨서 갤러리의 사진 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img06.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 6 확대 보기"><img src="assets/gallery/cat02_thumb06.jpg" alt="리벨서 갤러리의 사진 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img07.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 7 확대 보기"><img src="assets/gallery/cat02_thumb07.jpg" alt="리벨서 갤러리의 사진 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img08.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 8 확대 보기"><img src="assets/gallery/cat02_thumb08.jpg" alt="리벨서 갤러리의 사진 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img09.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 9 확대 보기"><img src="assets/gallery/cat02_thumb09.jpg" alt="리벨서 갤러리의 사진 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img10.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 10 확대 보기"><img src="assets/gallery/cat02_thumb10.jpg" alt="리벨서 갤러리의 사진 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img11.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 11 확대 보기"><img src="assets/gallery/cat02_thumb11.jpg" alt="리벨서 갤러리의 사진 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat02_img12.jpg" data-cat="리벨서 갤러리" aria-label="리벨서 갤러리의 사진 12 확대 보기"><img src="assets/gallery/cat02_thumb12.jpg" alt="리벨서 갤러리의 사진 12" loading="lazy" /></button>
+</div>
+</div>
+<div class="gal-group">
+<h3 class="gal-cat">류타마회 갤러리</h3>
+<div class="gal-grid">
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img01.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 1 확대 보기"><img src="assets/gallery/cat03_thumb01.jpg" alt="류타마회 갤러리의 사진 1" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img02.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 2 확대 보기"><img src="assets/gallery/cat03_thumb02.jpg" alt="류타마회 갤러리의 사진 2" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img03.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 3 확대 보기"><img src="assets/gallery/cat03_thumb03.jpg" alt="류타마회 갤러리의 사진 3" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img04.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 4 확대 보기"><img src="assets/gallery/cat03_thumb04.jpg" alt="류타마회 갤러리의 사진 4" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img05.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 5 확대 보기"><img src="assets/gallery/cat03_thumb05.jpg" alt="류타마회 갤러리의 사진 5" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img06.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 6 확대 보기"><img src="assets/gallery/cat03_thumb06.jpg" alt="류타마회 갤러리의 사진 6" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img07.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 7 확대 보기"><img src="assets/gallery/cat03_thumb07.jpg" alt="류타마회 갤러리의 사진 7" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img08.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 8 확대 보기"><img src="assets/gallery/cat03_thumb08.jpg" alt="류타마회 갤러리의 사진 8" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img09.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 9 확대 보기"><img src="assets/gallery/cat03_thumb09.jpg" alt="류타마회 갤러리의 사진 9" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img10.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 10 확대 보기"><img src="assets/gallery/cat03_thumb10.jpg" alt="류타마회 갤러리의 사진 10" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img11.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 11 확대 보기"><img src="assets/gallery/cat03_thumb11.jpg" alt="류타마회 갤러리의 사진 11" loading="lazy" /></button>
+<button class="gal-item" type="button" data-full="assets/gallery/cat03_img12.jpg" data-cat="류타마회 갤러리" aria-label="류타마회 갤러리의 사진 12 확대 보기"><img src="assets/gallery/cat03_thumb12.jpg" alt="류타마회 갤러리의 사진 12" loading="lazy" /></button>
+</div>
+</div>
+</section>
+
+<div class="dragon-divider" aria-hidden="true"><span class="rule-line"></span><span class="rule-mark"></span><span class="rule-line"></span></div>
+
+<!-- 인정 강사 일람 -->
+<section class="instructors" id="instructors">
+<div class="sec-head">
+<p class="sec-label">인 정 강 사</p>
+<h2>인정 강사 일람</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">전국 각지에서 강좌를 열고 있는 인정 강사분들입니다. 가까운 강사의 강좌에 대해서는 본부로 부담 없이 문의해 주세요.</p>
+<h3 class="inst-sub">류타이 후토마니서 ― 대룡사 · 룡사</h3>
+<div class="shi-grid">
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/okuzumi.jpg" alt="奥住啓祐 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【대룡사】</p><p class="shi-name">奥住啓祐</p><p class="shi-romaji">Keisuke Okuzumi</p><p class="shi-pref">후쿠오카현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/ikeuchi.jpg" alt="池内小百合 강사의 얼굴 사진" loading="lazy" style="object-position:66% 18%" /><p class="shi-rank">【룡사】</p><p class="shi-name">池内小百合</p><p class="shi-romaji">Sayuri Ikeuchi</p><p class="shi-pref">효고현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/watanabe-myouchou.jpg" alt="渡邉明澄 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">渡邉明澄</p><p class="shi-romaji">Myouchou Watanabe</p><p class="shi-pref">오이타현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/watanabe-mika.jpg" alt="渡邊美香 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">渡邊美香</p><p class="shi-romaji">Mika Watanabe</p><p class="shi-pref">이바라키현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/osawa.jpg" alt="大澤香里 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">大澤香里</p><p class="shi-romaji">Kaori Osawa</p><p class="shi-pref">히로시마현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/shibata.jpg" alt="柴田真由美 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">柴田真由美</p><p class="shi-romaji">Mayumi Shibata</p><p class="shi-pref">오이타현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/takada.jpg" alt="高田桂帆 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">高田桂帆</p><p class="shi-romaji">keihan Takada</p><p class="shi-pref">히로시마현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/kuroyama.jpg" alt="玄山英子 강사의 얼굴 사진" loading="lazy" style="object-position:68% 22%" /><p class="shi-rank">【룡사】</p><p class="shi-name">玄山英子</p><p class="shi-romaji">Eiko Kuroyama</p><p class="shi-pref">오사카부</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tachibana.jpg" alt="立花亜由美 강사의 얼굴 사진" loading="lazy" style="object-position:63% 18%" /><p class="shi-rank">【룡사】</p><p class="shi-name">立花亜由美</p><p class="shi-romaji">Ayumi Tachibana</p><p class="shi-pref">오사카부</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/wakamoto.jpg" alt="若本郁子 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">若本郁子</p><p class="shi-romaji">Ikuko Wakamoto</p><p class="shi-pref">히로시마현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tsugawa.jpg" alt="津川真由果 강사의 얼굴 사진" loading="lazy" style="object-position:79% 18%" /><p class="shi-rank">【룡사】</p><p class="shi-name">津川真由果</p><p class="shi-romaji">Mayuka Tsugawa</p><p class="shi-pref">히로시마현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/miyaki.jpg" alt="宮木ますみ 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">宮木ますみ</p><p class="shi-romaji">Masumi Miyaki</p><p class="shi-pref">효고현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/makizawa.jpg" alt="牧澤朋子 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">牧澤朋子</p><p class="shi-romaji">Tomoko Makizawa</p><p class="shi-pref">후쿠이현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/yoshida.jpg" alt="吉田亜貴 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">吉田亜貴</p><p class="shi-romaji">Aki Yoshida</p><p class="shi-pref">구마모토현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/fujimoto.jpg" alt="藤本真由美 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">藤本真由美</p><p class="shi-romaji">Mayumi Fujimoto</p><p class="shi-pref">구마모토현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/nakanose.jpg" alt="中ノ瀬啓子 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">中ノ瀬啓子</p><p class="shi-romaji">Keiko Nakanose</p><p class="shi-pref">후쿠오카현</p></div>
+<div class="shi-card"><img class="shi-photo" src="assets/instructors/tanaka.jpg" alt="田中早織 강사의 얼굴 사진" loading="lazy" /><p class="shi-rank">【룡사】</p><p class="shi-name">田中早織</p><p class="shi-romaji">Saori Tanaka</p><p class="shi-pref">교토부</p></div>
+</div>
+<h3 class="inst-sub">류타이 후토마니서 ― 인정 강사 (지역별)</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>미국</h4><p>木村牧古</p></div>
+<div class="pref-block"><h4>오키나와현</h4><p>星野洋子</p></div>
+<div class="pref-block"><h4>구마모토현</h4><p>清田恵子 / 藤本真由美<span class="rank-mark">룡사</span> / 吉田亜貴<span class="rank-mark">룡사</span></p></div>
+<div class="pref-block"><h4>사가현</h4><p>碇浩子 / 天川さと美 / 中原菊恵 / 峯順子</p></div>
+<div class="pref-block"><h4>오이타현</h4><p>今川奈緒美 / 柴田真由美<span class="rank-mark">룡사</span> / 田代裕子 / 渡邉明澄<span class="rank-mark">룡사</span> / 髙井千春</p></div>
+<div class="pref-block"><h4>나가사키현</h4><p>栗原ひろみ / 澤登舞 / 仲原英 / 林田あゆみ</p></div>
+<div class="pref-block"><h4>후쿠오카현</h4><p>大内田千恵三 / 奥住啓祐<span class="rank-mark">대룡사</span> / 白川さゆり / 髙村清子 / 塚崎ひとみ / 中ノ瀬啓子<span class="rank-mark">룡사</span> / 松田美由紀 / 東原敏江 / 酒見由香 / 池田小由里</p></div>
+<div class="pref-block"><h4>에히메현</h4><p>市川万里子</p></div>
+<div class="pref-block"><h4>야마구치현</h4><p>岩崎俊美 / 佐田暁子 / 藤本礼子 / 原田礼子</p></div>
+<div class="pref-block"><h4>히로시마현</h4><p>浅野裕美 / 荒井弘道 / 伊勢坊雅子 / 小桜恵子 / 大澤香里<span class="rank-mark">룡사</span> / 高田桂帆<span class="rank-mark">룡사</span> / 津川真由果<span class="rank-mark">룡사</span> / 中村景子 / 松田市子 / 三木あかね / 吉村由美子 / 白土亜希子 / 若本郁子<span class="rank-mark">룡사</span> / 山根真有美</p></div>
+<div class="pref-block"><h4>오카야마현</h4><p>大森恵子 / 武田美紀 / 難波江梨子 / 出射裕代 / 塩尻千夏</p></div>
+<div class="pref-block"><h4>효고현</h4><p>池内小百合<span class="rank-mark">룡사</span> / 長谷川遊子 / 宮木ますみ<span class="rank-mark">룡사</span> / 森田くるみ / 西村亜矢子</p></div>
+<div class="pref-block"><h4>시가현</h4><p>中島佳子</p></div>
+<div class="pref-block"><h4>와카야마현</h4><p>森玲子 / 塩路智佳子</p></div>
+<div class="pref-block"><h4>나라현</h4><p>大北友子</p></div>
+<div class="pref-block"><h4>교토부</h4><p>田中早織<span class="rank-mark">룡사</span> / 藤井智佳子</p></div>
+<div class="pref-block"><h4>오사카부</h4><p>Atrio Luce 瑠羽 / 玄山英子<span class="rank-mark">룡사</span> / 立花亜由美<span class="rank-mark">룡사</span> / 花岡真美 / 松岡美香 / 道尾崇代 / 三原玉美 / 太田祐子</p></div>
+<div class="pref-block"><h4>후쿠이현</h4><p>牧澤朋子<span class="rank-mark">룡사</span></p></div>
+<div class="pref-block"><h4>후쿠시마현</h4><p>遠藤栄子</p></div>
+<div class="pref-block"><h4>기후현</h4><p>翠渓院 / 山口香菜子</p></div>
+<div class="pref-block"><h4>아이치현</h4><p>麻野間宏衣 / 臼井君江 / 内柴清美 / 小倉有香子 / 尾畑清子 / 川澄明美 / 佐藤晶子 / 樽見加奈 / 平石東 / 藤井友子</p></div>
+<div class="pref-block"><h4>이시카와현</h4><p>三輪菜穂子</p></div>
+<div class="pref-block"><h4>시즈오카현</h4><p>加藤麻衣子</p></div>
+<div class="pref-block"><h4>군마현</h4><p>小林里恵子</p></div>
+<div class="pref-block"><h4>이바라키현</h4><p>石塚満子 / 太田ゆう子 / 鴨志田加代子 / 菊池智恵子 / 齋藤雅子 / 佐藤栄子 / 関口美紀 / 實川奈津江 / 戸塚恵美子 / 宮地玉美 / 渡邊美香<span class="rank-mark">룡사</span> / 市毛孝史 / 大津貴子</p></div>
+<div class="pref-block"><h4>가나가와현</h4><p>寺門智子 / 堀川幸子 / 脇田朱巳 / 湯山真理子</p></div>
+<div class="pref-block"><h4>지바현</h4><p>小野﨑弥生 / 中山陽子</p></div>
+<div class="pref-block"><h4>사이타마현</h4><p>三好美夏</p></div>
+<div class="pref-block"><h4>도쿄도</h4><p>木村直子 / 久保美香 / 小松七重 / サマンサエミリ / 清水淑子 / 守随好美 / 仙波恵美子</p></div>
+<div class="pref-block"><h4>야마가타현</h4><p>本間恵里子</p></div>
+<div class="pref-block"><h4>미야기현</h4><p>ちはや真杜華</p></div>
+</div>
+<h3 class="inst-sub">리벨서 ― 인정 강사</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>아이치현</h4><p>尾畑清子 / 臼井君江</p></div>
+<div class="pref-block"><h4>기후현</h4><p>木股広珠 / 山口香菜子</p></div>
+<div class="pref-block"><h4>미에현</h4><p>浅香晴美</p></div>
+<div class="pref-block"><h4>효고현</h4><p>宮木ますみ</p></div>
+<div class="pref-block"><h4>히로시마현</h4><p>絹羽伊久美</p></div>
+<div class="pref-block"><h4>후쿠오카현</h4><p>中ノ瀬啓子</p></div>
+</div>
+<h3 class="inst-sub">류타마 ― 인정 강사</h3>
+<div class="pref-list">
+<div class="pref-block"><h4>에히메현</h4><p>市川万里子</p></div>
+<div class="pref-block"><h4>구마모토현</h4><p>石黒直子</p></div>
+<div class="pref-block"><h4>사가현</h4><p>中原菊恵</p></div>
+<div class="pref-block"><h4>후쿠오카현</h4><p>奥住啓祐 / 中ノ瀬啓子 / 池田小由里</p></div>
+<div class="pref-block"><h4>야마구치현</h4><p>原田礼子</p></div>
+<div class="pref-block"><h4>효고현</h4><p>土生田祐子 / 西村亜矢子 / 宮木ますみ</p></div>
+<div class="pref-block"><h4>오사카부</h4><p>玄山英子 / 立花亜由美</p></div>
+<div class="pref-block"><h4>나라현</h4><p>大北友子</p></div>
+<div class="pref-block"><h4>시가현</h4><p>社納典子</p></div>
+<div class="pref-block"><h4>기후현</h4><p>木股広珠</p></div>
+<div class="pref-block"><h4>아이치현</h4><p>臼井君江</p></div>
+<div class="pref-block"><h4>지바현</h4><p>神谷江身子 / 清水恵子</p></div>
+<div class="pref-block"><h4>도쿄도</h4><p>奥津千恵子 / 佐藤真紀 / 守随好美 / 山田なな</p></div>
+<div class="pref-block"><h4>미야기현</h4><p>稲辺敦子</p></div>
+<div class="pref-block"><h4>후쿠시마현</h4><p>蒼璃里星</p></div>
+</div>
+<p class="inst-note" style="margin-top:1.4rem;">※강사명 · 지역 · 얼굴 사진은 현재 사이트의<a href="https://www.ryutai-f.com/instructor/" target="_blank" rel="noopener">인정 강사 일람</a>의 게재 내용을 바탕으로 하고 있습니다.</p>
+</section>
+
+<!-- 신청 · 문의 -->
+<div class="contact" id="contact">
+<div class="contact-inner">
+<h2>신청 · 문의</h2>
+<p>수강을 원하시는 분, 강좌에 대해 자세히 알고 싶으신 분은 부담 없이 연락해 주세요. 일정과 장소 상담도 가능합니다.</p>
+<div class="contact-btns">
+<a class="btn btn-gold" href="#apply">강좌 신청 폼으로</a>
+<a class="btn btn-ghost" href="mailto:ryu.y@ymail.ne.jp">이메일로 문의</a>
+<a class="btn btn-ghost" href="tel:08036337885">전화로 문의</a>
+</div>
+<p class="direct">
+이메일: <a href="mailto:ryu.y@ymail.ne.jp">ryu.y@ymail.ne.jp</a><br />
+전화: <a href="tel:08036337885">080-3633-7885</a>
+</p>
+<div class="sns">
+<p class="sns-lead">회의 최신 소식과 작품 소개는 Instagram과 공식 LINE에서도 전해 드리고 있습니다. 작품 · 상품 온라인 숍은 이곳에서 보실 수 있습니다.</p>
+<div class="sns-btns">
+<a class="btn btn-instagram" href="https://www.instagram.com/ryutaifutomani" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>Instagram 보기</a>
+<a class="btn btn-line" href="https://lin.ee/96I5RIv" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.34 8.03.32.07.77.21.88.49.09.22.06.57.03.8l-.13.79c-.04.24-.19.94.83.51 1.02-.43 5.5-3.24 7.5-5.54C21.36 14.6 22 12.93 22 11.13 22 6.64 17.52 3 12 3Z"/></svg>공식 LINE 친구 추가</a>
+<a class="btn btn-ghost" href="https://ryutaif.base.shop/" target="_blank" rel="noopener">온라인 숍</a>
+</div>
+</div>
+<div class="office" id="office">
+<h3>본부 정보</h3>
+<div class="office-grid">
+<div class="office-info">
+<dl>
+<dt>소재지</dt>
+<dd>〒460-0012<br />名古屋市中区千代田2-10-23</dd>
+<dt>이메일</dt>
+<dd><a href="mailto:ryu.y@ymail.ne.jp">ryu.y@ymail.ne.jp</a></dd>
+<dt>전화</dt>
+<dd><a href="tel:08036337885">080-3633-7885</a></dd>
+</dl>
+</div>
+<div class="map-side">
+<div class="map-frame">
+<iframe src="https://maps.google.com/maps?q=名古屋市中区千代田2-10-23&amp;z=16&amp;output=embed" title="류타이 후토마니 서예회 본부 지도 (〒460-0012 名古屋市中区千代田2-10-23)" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+<div class="map-btns">
+<a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%8D%83%E4%BB%A3%E7%94%B02-10-23" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg>Google 지도로 열기</a>
+<a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%90%8D%E5%8F%A4%E5%B1%8B%E5%B8%82%E4%B8%AD%E5%8C%BA%E5%8D%83%E4%BB%A3%E7%94%B02-10-23" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><path d="M8 18.5h7a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7h1"/></svg>길 안내 보기 (경로 안내)</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- 신청フォーム -->
+<section class="apply" id="apply">
+<div class="sec-head">
+<p class="sec-label">신청</p>
+<h2>강좌 신청 폼</h2>
+<div class="rule"></div>
+</div>
+<p class="sec-desc">
+원하시는 강좌를 선택하고 필요한 사항을 입력해 주세요. 강좌 카드의 「이 강좌로 신청하기」를 누르면, 그 강좌가 선택된 상태로 이 폼이 열립니다.
+</p>
+<div class="apply-card">
+<form id="applyForm" novalidate>
+<div class="field">
+<label for="f-course">희망 강좌<span class="badge badge-req">필수</span></label>
+<select id="f-course" name="course" required>
+<option value="">강좌를 선택해 주세요</option>
+<optgroup label="기본 강좌">
+<option>류타이 후토마니도</option>
+<option>류타이 후토마니 백룡도</option>
+<option>류타이 후토마니 천룡도</option>
+</optgroup>
+<optgroup label="소형 사이즈로 가볍게 체험">
+<option>류타이 후토마니도 (2L)</option>
+<option>류타이 후토마니도 (A4)</option>
+<option>달의 차고 기움</option>
+<option>붉은 후지산 미니</option>
+<option>보물선</option>
+<option>후토마니 코스터 3색 세트</option>
+<option>겹친 백룡 (미니)</option>
+</optgroup>
+<optgroup label="디자인 강좌">
+<option>원룡~연룡</option>
+<option>겹친 백룡</option>
+<option>용 곡옥 태극도</option>
+<option>용 곡옥 용봉도</option>
+<option>보물선 (프리미엄)</option>
+<option>붉은 후지산 (프리미엄)</option>
+<option>후토마니 원룡 연보도</option>
+<option>후토마니 삼체도</option>
+<option>후토마니 132 용봉도</option>
+<option>후토마니 이체 플라워 오브 라이프</option>
+<option>류타이 후토마니 팔각도</option>
+<option>류타이 후토마니 레무리아</option>
+<option>보물의 산</option>
+<option>이스즈 천룡도</option>
+<option>금룡 후토마니 삼체</option>
+<option>후토마니 삼체 용봉도</option>
+</optgroup>
+<optgroup label="만다라 · 특별 강좌">
+<option>류타이 문자의 태양 만다라</option>
+<option>류타이 후토마니 천보도</option>
+</optgroup>
+<optgroup label="리벨서">
+<option>리벨 서예 제작 강좌</option>
+<option>리벨 서예회 입회에 대하여</option>
+<option>보물 가득</option>
+</optgroup>
+<optgroup label="염색 체험">
+<option>리벨 염색 체험 강좌</option>
+</optgroup>
+<optgroup label="류타마 강좌">
+<option>화이트 에너지가 담긴 류타마 제작 강좌</option>
+<option>류타마 테라피스트 강좌</option>
+</optgroup>
+<optgroup label="팔대용왕 카드">
+<option>팔대용왕 카드</option>
+</optgroup>
+<optgroup label="기타">
+<option>아직 정하지 못함 · 상담하고 싶어요</option>
+</optgroup>
+</select>
+<p class="selected-note" id="selectedNote" aria-live="polite"></p>
+</div>
+<div class="field">
+<label for="f-name">성함<span class="badge badge-req">필수</span></label>
+<input id="f-name" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" required />
+</div>
+<div class="field">
+<label for="f-tel">전화번호<span class="badge badge-req">필수</span></label>
+<input id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="예: 090-0000-0000" required />
+</div>
+<div class="field">
+<label for="f-email">이메일 주소<span class="badge badge-req">필수</span></label>
+<input id="f-email" name="email" type="email" autocomplete="email" placeholder="예: example@example.jp" required />
+</div>
+<div class="field">
+<label for="f-date">희망일<span class="badge badge-opt">선택</span></label>
+<input id="f-date" name="date" type="date" />
+</div>
+<div class="field">
+<label for="f-message">메시지<span class="badge badge-opt">선택</span></label>
+<textarea id="f-message" name="message" placeholder="원하시는 안료(순금 / 펄 금), 인원, 장소 상담 등이 있으시면 적어 주세요"></textarea>
+</div>
+<p class="form-guide">전송 버튼을 누르면<strong>메일 앱이 열립니다. 그대로 전송해 주세요.</strong><br />입력하신 내용이 수신처(ryu.y@ymail.ne.jp) 앞으로의 메일 본문에 자동으로 들어갑니다.</p>
+<button class="btn btn-gold form-submit" type="submit">입력 내용을 이메일로 전송하기</button>
+<p class="form-note">메일 앱이 열리지 않는 경우, 번거로우시겠지만 ryu.y@ymail.ne.jp 으로 직접 연락해 주세요.</p>
+</form>
+</div>
+</section>
+
+<section class="dm-entry" aria-label="드래곤 마이스터 전용 로그인 입구">
+<div class="dm-entry-card">
+<p class="dm-entry-mark" aria-hidden="true">◆ ◆ ◆</p>
+<h2 class="dm-entry-title">드래곤 마이스터 전용 로그인</h2>
+<p class="dm-entry-note">드래곤 마이스터 여러분은 이곳에서 전용 페이지로 들어가 주세요.</p>
+<a class="btn btn-gold dm-entry-btn" href="login/index.ko.html">전용 페이지로 들어가기</a>
+</div>
+</section>
+
+<footer>
+<div class="f-logos">
+<figure><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE 로고 ― 공식 LINE 열기"><img class="ds" src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE 로고" loading="lazy" /></a></figure>
+<figure><a href="#courses" data-goto-tab="basic" aria-label="류타이 후토마니 로고 ― 강좌 일람의 「기본 강좌」로"><img class="rt" src="assets/ryutai-logo.jpg" alt="류타이 후토마니 로고 (용의 붓글씨)" loading="lazy" /></a></figure>
+</div>
+<p class="f-name">류타이 후토마니 서예회｜리벨 서예회｜류타마회</p>
+<p class="f-sns"><a href="https://www.instagram.com/ryutaifutomani" target="_blank" rel="noopener">Instagram</a>｜<a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener">공식 LINE</a>｜<a href="https://ryutaif.base.shop/" target="_blank" rel="noopener">온라인 숍</a></p>
+<p class="f-credit">HP 제작: <a href="https://kanki1214.github.io/kanki-card/" target="_blank" rel="noopener">HIROKO KANKI</a></p>
+</footer>
+
+<script>
+(function () {
+var btns = document.querySelectorAll(".tab-btn");
+var panels = document.querySelectorAll(".tab-panel");
+btns.forEach(function (btn) {
+btn.addEventListener("click", function () {
+btns.forEach(function (b) { b.setAttribute("aria-selected", "false");});
+btn.setAttribute("aria-selected", "true");
+panels.forEach(function (p) { p.classList.remove("active");});
+document.getElementById("panel-" + btn.getAttribute("data-tab")).classList.add("active");
+});
+});
+
+/* 3つの会の紹介カード：タップで対応するタブに切り替え、강좌 일람へ移動する */
+document.querySelectorAll("[data-goto-tab]").forEach(function (link) {
+link.addEventListener("click", function () {
+var target = document.querySelector('.tab-btn[data-tab="' + link.getAttribute("data-goto-tab") + '"]');
+if (target) target.click();
+});
+});
+
+/* 講座カードに「이 강좌로 신청하기」ボタンを追加し、選んだ講座をフォームに反映する */
+var courseSelect = document.getElementById("f-course");
+var selectedNote = document.getElementById("selectedNote");
+function showSelected() {
+if (courseSelect.value) {
+selectedNote.textContent = "「" + courseSelect.value + "」 선택 중입니다";
+selectedNote.classList.add("show");
+} else {
+selectedNote.textContent = "";
+selectedNote.classList.remove("show");
+}
+}
+courseSelect.addEventListener("change", showSelected);
+document.querySelectorAll(".card .card-body").forEach(function (body) {
+var h3 = body.querySelector("h3");
+if (!h3) return;
+var name = h3.textContent.trim();
+var a = document.createElement("a");
+a.className = "card-apply";
+a.href = "#apply";
+a.textContent = "이 강좌로 신청하기";
+a.addEventListener("click", function () {
+var found = false;
+for (var i = 0; i < courseSelect.options.length; i++) {
+if (courseSelect.options[i].text === name || courseSelect.options[i].value === name) { found = true; break; }
+}
+if (found) { courseSelect.value = name; showSelected(); }
+});
+body.appendChild(a);
+});
+
+/* 送信：入力内容を整形して이메일作成画面を開く */
+document.getElementById("applyForm").addEventListener("submit", function (e) {
+e.preventDefault();
+var form = e.target;
+if (!form.checkValidity()) { form.reportValidity(); return; }
+function val(id) { return document.getElementById(id).value.trim(); }
+var dateVal = val("f-date");
+var dateText = "지정 없음";
+if (dateVal) {
+var parts = dateVal.split("-");
+if (parts.length === 3) { dateText = parts[0] + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日"; }
+else { dateText = dateVal; }
+}
+var lines = [
+"강좌 신청입니다.",
+"",
+"【희망 강좌】" + val("f-course"),
+"【성함】" + val("f-name"),
+"【전화번호】" + val("f-tel"),
+"【이메일 주소】" + val("f-email"),
+"【희망일】" + dateText,
+"【메시지】" + (val("f-message") || "없음")
+];
+var url = "mailto:ryu.y@ymail.ne.jp"
++ "?subject=" + encodeURIComponent("강좌 신청")
++ "&body=" + encodeURIComponent(lines.join("\n"));
+window.location.href = url;
+});
+})();
+</script>
+<script>
+(function () {
+var opening = document.getElementById("opening");
+var video = document.getElementById("openingVideo");
+var skipBtn = document.getElementById("openingSkip");
+var tapHint = document.getElementById("openingTap");
+var soundBtn = document.getElementById("openingSound");
+var soundLabel = document.getElementById("openingSoundLabel");
+if (!opening || !video) { window.dispatchEvent(new Event("opening-closed")); return; }
+document.body.classList.add("opening-lock");
+var closed = false;
+var started = false;
+var retried = false;
+var fallbackTimer = null;
+function closeOpening() {
+if (closed) return;
+closed = true;
+if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+opening.classList.add("is-hidden");
+document.body.classList.remove("opening-lock");
+try { video.pause(); } catch (e) {}
+window.dispatchEvent(new Event("opening-closed"));
+setTimeout(function () { opening.style.display = "none"; }, 1000);
+}
+function tryPlay() {
+video.muted = true;
+var p = video.play();
+if (p && typeof p.catch === "function") {
+p.catch(function (err) {
+if (closed) return;
+if (err && err.name === "NotAllowedError") {
+/* 自動再生が許可されなかった端末では、閉じずにタップで再生できるようにする */
+if (tapHint) tapHint.hidden = false;
+} else if (!retried) {
+/* 読み込みが間に合わず中断された場合は、再生可能になってから一度だけ再試行する */
+retried = true;
+var retry = function () { video.removeEventListener("canplay", retry); tryPlay(); };
+video.addEventListener("canplay", retry);
+setTimeout(function () { video.removeEventListener("canplay", retry); }, 6000);
+}
+});
+}
+}
+function armFallback() {
+/* 再生位置から本編の残り長さ＋余裕で閉じる（読み込み待ちで先に閉じない） */
+if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+var remain = (isFinite(video.duration) && video.duration > 0) ? (video.duration - video.currentTime) * 1000 + 2500 : 13000;
+fallbackTimer = setTimeout(closeOpening, remain);
+}
+video.addEventListener("playing", function () {
+started = true;
+if (tapHint) tapHint.hidden = true;
+armFallback();
+});
+/* 金のボタン：タップで動画を最初から音声つきで再生する（スマホは音つき自動再生が
+   できないため、無音で始まったあとでもこのボタンで音を出せる）。もう一度押すと無音に戻る */
+if (soundBtn) {
+soundBtn.addEventListener("click", function (e) {
+e.stopPropagation();
+if (closed) return;
+if (video.muted) {
+video.muted = false;
+video.volume = 1;
+try { video.currentTime = 0; } catch (err) {}
+var p = video.play();
+if (p && typeof p.catch === "function") { p.catch(function () {}); }
+started = true;
+if (tapHint) tapHint.hidden = true;
+armFallback();
+soundBtn.setAttribute("aria-pressed", "true");
+if (soundLabel) soundLabel.textContent = "소리 끄기";
+} else {
+video.muted = true;
+soundBtn.setAttribute("aria-pressed", "false");
+if (soundLabel) soundLabel.textContent = "♪ 소리와 함께 보기";
+}
+});
+}
+skipBtn.addEventListener("click", closeOpening);
+video.addEventListener("ended", closeOpening);
+video.addEventListener("error", function () {
+if (closed) return;
+if (!retried) {
+retried = true;
+setTimeout(function () { try { video.load(); } catch (e) {} tryPlay(); }, 600);
+} else {
+setTimeout(closeOpening, 800);
+}
+}, true);
+/* 画面タップでも再生を始められるように（自動再生が止められた端末向け） */
+opening.addEventListener("click", function (e) {
+if (e.target === skipBtn || closed) return;
+if (!started) tryPlay();
+});
+/* 保険：再生が始まらないまま固まらないよう、最長25秒で必ずページへ */
+fallbackTimer = setTimeout(closeOpening, 25000);
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduced) { setTimeout(closeOpening, 1600); }
+tryPlay();
+})();
+</script>
+<script>
+(function () {
+/* ヒーロー動画：オープニングが終わってから読み込み・再生を始める（同じ動画ファイルを同時に読み込んで競合させない）。
+   ブラウザの仕様で自動再生は無音のみのため、音はボタンタップで出す */
+var video = document.getElementById("heroVideo");
+var btn = document.getElementById("soundBtn");
+var label = document.getElementById("soundBtnLabel");
+if (!video || !btn) return;
+var heroStarted = false;
+function startHero() {
+if (heroStarted) return;
+heroStarted = true;
+try { video.load(); } catch (e) {}
+var hp = video.play();
+if (hp && typeof hp.catch === "function") { hp.catch(function () {}); }
+}
+if (document.getElementById("opening")) {
+window.addEventListener("opening-closed", startHero);
+/* オープニング側が万一終わらない場合の保険 */
+setTimeout(startHero, 26000);
+} else {
+startHero();
+}
+btn.addEventListener("click", function () {
+if (video.muted) {
+video.muted = false;
+video.volume = 1;
+try { video.currentTime = 0; } catch (e) {}
+var pr = video.play();
+if (pr && typeof pr.catch === "function") { pr.catch(function () {}); }
+btn.setAttribute("aria-pressed", "true");
+if (label) label.textContent = "소리 끄기";
+} else {
+video.muted = true;
+btn.setAttribute("aria-pressed", "false");
+if (label) label.textContent = "소리와 함께 보기 (일본 북과 시노부에 음악)";
+}
+});
+})();
+</script>
+
+<!-- 갤러리拡大表示 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="갤러리 사진 확대 보기">
+<figure>
+<img id="lbImg" alt="" />
+<figcaption id="lbCap"></figcaption>
+</figure>
+<button class="lb-btn lb-close" id="lbClose" type="button">닫기 ✕</button>
+<button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="이전 사진">‹</button>
+<button class="lb-btn lb-next" id="lbNext" type="button" aria-label="다음 사진">›</button>
+</div>
+<script>
+(function () {
+var items = Array.prototype.slice.call(document.querySelectorAll(".gal-item"));
+var lb = document.getElementById("lightbox");
+var img = document.getElementById("lbImg");
+var cap = document.getElementById("lbCap");
+var closeBtn = document.getElementById("lbClose");
+var prevBtn = document.getElementById("lbPrev");
+var nextBtn = document.getElementById("lbNext");
+if (!items.length || !lb || !img) return;
+var current = 0;
+var lastFocus = null;
+function captionFor(i) {
+var cat = items[i].getAttribute("data-cat") || "갤러리";
+var siblings = items.filter(function (el) { return el.getAttribute("data-cat") === cat; });
+var n = siblings.indexOf(items[i]) + 1;
+return cat + "（" + n + " / " + siblings.length + "）";
+}
+function show(i) {
+current = (i + items.length) % items.length;
+var full = items[current].getAttribute("data-full");
+img.src = full;
+img.alt = items[current].getAttribute("aria-label") || "";
+cap.textContent = captionFor(current);
+}
+function openLb(i, el) {
+lastFocus = el || document.activeElement;
+show(i);
+lb.classList.add("open");
+document.body.classList.add("lb-lock");
+closeBtn.focus();
+}
+function closeLb() {
+lb.classList.remove("open");
+document.body.classList.remove("lb-lock");
+img.removeAttribute("src");
+if (lastFocus && typeof lastFocus.focus === "function") { lastFocus.focus(); }
+}
+items.forEach(function (el, i) {
+el.addEventListener("click", function () { openLb(i, el); });
+});
+closeBtn.addEventListener("click", closeLb);
+prevBtn.addEventListener("click", function () { show(current - 1); });
+nextBtn.addEventListener("click", function () { show(current + 1); });
+lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+document.addEventListener("keydown", function (e) {
+if (!lb.classList.contains("open")) return;
+if (e.key === "Escape") closeLb();
+else if (e.key === "ArrowLeft") show(current - 1);
+else if (e.key === "ArrowRight") show(current + 1);
+});
+})();
+</script>
+
+<!-- 龍のタップ演出：バナー／先生의 사진／蓮の龍の絵をタップすると、それぞれの龍動画が全画面で再生される -->
+<div class="dragon-theater" id="dragonTheater" role="dialog" aria-modal="true" aria-label="류타이 후토마니 천룡도의 영상" aria-hidden="true">
+<video id="theaterVideo" playsinline preload="none" poster="assets/senryu.jpg">
+<source src="assets/dragon-single.mp4" type="video/mp4" />
+</video>
+<p class="theater-title" id="theaterTitle" aria-hidden="true">천광흑룡대신</p>
+<p class="theater-bubble" id="theaterBubble" aria-hidden="true">사실, 제가 바로 용이랍니다</p>
+<p class="theater-caption">류타이 후토마니 천룡도</p>
+<button class="theater-close" id="theaterClose" type="button">닫기 ✕</button>
+</div>
+<script>
+(function () {
+var theater = document.getElementById("dragonTheater");
+var video = document.getElementById("theaterVideo");
+var tBubble = document.getElementById("theaterBubble");
+var tTitle = document.getElementById("theaterTitle");
+var banner = document.getElementById("storyBanner");
+var sensei = document.getElementById("senseiPhoto");
+var lotus = document.getElementById("lotusPhoto");
+var bubble = document.getElementById("senseiBubble");
+var heroVideo = document.getElementById("heroVideo");
+if (!theater || !video) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var open = false;
+var loaded = false;
+var heroWasPlaying = false;
+var endTimer = null;
+var bubbleTimer = null;
+var bubbleInTimer = null;
+var titleTimer = null;
+var currentSrc = "assets/dragon-single.mp4";
+var posters = {
+"assets/dragon-single.mp4": "assets/senryu.jpg",
+"assets/otsubo-morph-black.mp4": "assets/otsubo-sensei.jpg",
+"assets/lotus-dragon.mp4": "assets/dragon-lotus.webp"
+};
+
+function glow(el, ms) {
+el.classList.remove("is-glowing");
+void el.offsetWidth;
+el.classList.add("is-glowing");
+setTimeout(function () { el.classList.remove("is-glowing"); }, ms);
+}
+function showSenseiBubble(ms) {
+if (!bubble) return;
+bubble.classList.add("show");
+if (bubbleTimer) clearTimeout(bubbleTimer);
+bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, ms);
+}
+function openTheater(src, fromSensei) {
+if (open) return;
+open = true;
+/* タップした絵ごとに動画を切り替える */
+if (src && src !== currentSrc) {
+currentSrc = src;
+loaded = false;
+video.src = src;
+if (posters[src]) video.poster = posters[src];
+}
+theater.setAttribute("aria-hidden", "false");
+theater.classList.add("open");
+document.body.classList.add("theater-lock");
+/* ヒーロー動画が再生中なら一時停止して、音が重ならないようにする */
+heroWasPlaying = false;
+if (heroVideo) {
+heroWasPlaying = !heroVideo.paused;
+if (heroWasPlaying) { try { heroVideo.pause(); } catch (e) {} }
+}
+if (!loaded) { loaded = true; try { video.load(); } catch (e) {} }
+try { video.currentTime = 0; } catch (e) {}
+video.muted = false;
+video.volume = 1;
+var p = video.play();
+if (p && typeof p.catch === "function") {
+p.catch(function () {
+/* 音あり再生が許可されなかった場合は、無音で再生する */
+video.muted = true;
+var p2 = video.play();
+if (p2 && typeof p2.catch === "function") { p2.catch(function () {}); }
+});
+}
+/* 先生의 사진から開いたときだけ、吹き出しを控えめに添える */
+if (tBubble) {
+tBubble.classList.remove("show");
+if (bubbleInTimer) clearTimeout(bubbleInTimer);
+if (fromSensei) {
+bubbleInTimer = setTimeout(function () { if (open) tBubble.classList.add("show"); }, 900);
+}
+}
+/* 黒龍の動画のときだけ、後半で名前「천광흑룡대신」を金のタイトルとしてふわっと出す（吹き出しとは縦位置をずらして重ねない） */
+if (tTitle) {
+tTitle.classList.remove("show");
+if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+if (src === "assets/otsubo-morph-black.mp4") {
+var showTitle = function () {
+if (!open || currentSrc !== "assets/otsubo-morph-black.mp4") return;
+tTitle.classList.add("show");
+};
+var armTitle = function () {
+if (isFinite(video.duration) && video.duration > 0) {
+titleTimer = setTimeout(showTitle, Math.max(1200, video.duration * 450));
+} else {
+titleTimer = setTimeout(showTitle, 3000);
+}
+};
+if (isFinite(video.duration) && video.duration > 0) { armTitle(); }
+else {
+video.addEventListener("loadedmetadata", function onMeta() {
+video.removeEventListener("loadedmetadata", onMeta);
+armTitle();
+});
+titleTimer = setTimeout(showTitle, 3500);
+}
+}
+}
+/* ended が届かない場合の保険：動画の長さ＋余裕で閉じる */
+if (endTimer) clearTimeout(endTimer);
+var arm = function () {
+if (isFinite(video.duration) && video.duration > 0) {
+endTimer = setTimeout(closeTheater, video.duration * 1000 + 3000);
+}
+};
+if (isFinite(video.duration) && video.duration > 0) { arm(); }
+else { video.addEventListener("loadedmetadata", arm); }
+}
+function closeTheater() {
+if (!open) return;
+open = false;
+if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+if (bubbleInTimer) { clearTimeout(bubbleInTimer); bubbleInTimer = null; }
+if (titleTimer) { clearTimeout(titleTimer); titleTimer = null; }
+if (tBubble) tBubble.classList.remove("show");
+if (tTitle) tTitle.classList.remove("show");
+theater.classList.remove("open");
+theater.setAttribute("aria-hidden", "true");
+document.body.classList.remove("theater-lock");
+setTimeout(function () {
+try { video.pause(); } catch (e) {}
+try { video.currentTime = 0; } catch (e) {}
+}, 650);
+if (heroVideo && heroWasPlaying) {
+var hp = heroVideo.play();
+if (hp && typeof hp.catch === "function") { hp.catch(function () {}); }
+heroWasPlaying = false;
+}
+}
+video.addEventListener("timeupdate", function () {
+if (!open || !tTitle) return;
+if (currentSrc !== "assets/otsubo-morph-black.mp4") return;
+if (isFinite(video.duration) && video.duration > 0 && video.currentTime >= video.duration * 0.45) {
+tTitle.classList.add("show");
+}
+});
+video.addEventListener("ended", closeTheater);
+/* 再生中にもう一度タップしたら閉じる */
+theater.addEventListener("click", function () { closeTheater(); });
+document.addEventListener("keydown", function (e) {
+if (open && e.key === "Escape") closeTheater();
+});
+function onBanner() {
+if (banner) glow(banner, 2600);
+if (reduced) return;
+openTheater("assets/dragon-single.mp4", false);
+}
+function onSensei() {
+if (sensei) glow(sensei, 2600);
+if (reduced) { showSenseiBubble(2200); return; }
+openTheater("assets/otsubo-morph-black.mp4", true);
+}
+function onLotus() {
+if (lotus) glow(lotus, 2600);
+if (reduced) return;
+openTheater("assets/lotus-dragon.mp4", false);
+}
+if (banner) {
+banner.addEventListener("click", onBanner);
+banner.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onBanner(); }
+});
+}
+if (sensei) {
+sensei.addEventListener("click", onSensei);
+sensei.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onSensei(); }
+});
+}
+if (lotus) {
+lotus.addEventListener("click", onLotus);
+lotus.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onLotus(); }
+});
+}
+})();
+</script>
+
+<!-- 맨 위로龍ボタン（常駐）：龍をタップするとページの一番上へ戻ります -->
+<button class="top-dragon" id="topDragon" type="button" aria-label="페이지 맨 위로 돌아가기">
+<span class="top-dragon-img" aria-hidden="true"><img src="assets/dragon-banner.webp" alt="" /></span>
+<span class="top-dragon-label"><span class="td-arrow" aria-hidden="true">▲</span>맨 위로</span>
+</button>
+<script>
+(function () {
+var btn = document.getElementById("topDragon");
+if (!btn) return;
+var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function onScroll() {
+/* 最上部では控えめに、少しスクロールしたらはっきり表示する */
+if (window.scrollY > 260) { btn.classList.add("is-visible"); }
+else { btn.classList.remove("is-visible"); }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+btn.addEventListener("click", function () {
+window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+});
+})();
+</script>
+
+</body>
+</html>
