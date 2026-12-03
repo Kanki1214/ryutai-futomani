@@ -977,6 +977,41 @@ font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em;
 .words-btn[aria-selected="true"] { background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440; border-color: rgba(233,217,168,0.9); }
 @media (prefers-reduced-motion: reduce) { .words-quote { transition: none; } }
 
+/* ---------- 大坪先生の声（音声プレーヤー） ---------- */
+.voice-player { margin-top: 1.9rem; padding-top: 1.6rem; border-top: 1px solid rgba(201, 162, 39, 0.45); }
+.voice-btn {
+display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+width: 100%; max-width: 430px; min-height: 54px; margin: 0 auto;
+appearance: none; cursor: pointer; font-family: inherit;
+background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440;
+border: 1px solid rgba(233, 217, 168, 0.9); border-radius: 999px;
+font-size: 1rem; font-weight: 700; letter-spacing: 0.1em;
+box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+.voice-btn:hover, .voice-btn:focus { filter: brightness(1.07); }
+.voice-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+.voice-btn svg { flex: 0 0 auto; }
+.voice-btn .voice-icon-pause { display: none; }
+.voice-btn.is-playing .voice-icon-pause { display: block; }
+.voice-btn.is-playing .voice-icon-play { display: none; }
+.voice-progress {
+max-width: 430px; height: 4px; margin: 0.95rem auto 0;
+background: rgba(233, 217, 168, 0.25); border-radius: 999px; overflow: hidden;
+}
+.voice-progress-bar { display: block; height: 100%; width: 0%; background: var(--gold-bright); border-radius: 999px; }
+.voice-time { font-size: 0.78rem; letter-spacing: 0.14em; color: var(--gold-pale); margin: 0.45rem 0 0; font-variant-numeric: tabular-nums; }
+.voice-note { font-size: 0.84rem; line-height: 1.8; color: #cfc6ab; margin: 0.7rem auto 0; max-width: 34em; }
+@media (max-width: 480px) { .voice-btn { font-size: 0.92rem; letter-spacing: 0.05em; } }
+/* 紙面（明るい背景）用の声プレーヤー */
+.story-voice { margin-top: 2.4rem; padding-top: 1.9rem; border-top: 1px solid var(--line); text-align: center; }
+.story-voice-title { font-family: "Shippori Mincho B1", serif; font-size: 1.08rem; letter-spacing: 0.14em; color: var(--gold); margin: 0 0 0.5rem; }
+.story-voice-desc { font-size: 0.9rem; line-height: 1.9; color: var(--ink-soft); margin: 0 auto; max-width: 36em; }
+.story-voice .voice-player { margin-top: 1.2rem; padding-top: 0; border-top: none; }
+.story-voice .voice-progress { background: var(--price-bg); }
+.story-voice .voice-progress-bar { background: var(--gold); }
+.story-voice .voice-time { color: var(--ink-soft); }
+.story-voice .voice-note { color: var(--ink-soft); }
+
 /* ---------- ⑤ 数字で見る会 ---------- */
 .numbers-section { max-width: 1020px; margin: 0 auto; padding: 3.2rem 1.25rem 0.5rem; }
 .numbers-band {
@@ -1261,6 +1296,21 @@ font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5
 <p class="sign-name">創設者　大坪與七郎</p>
 <figure class="sign-logo"><a href="https://lin.ee/96I5RIv" target="_blank" rel="noopener" aria-label="DRAGON SQUARE ロゴ ― 公式LINEを開く"><img src="assets/dragon-square-logo.jpg" alt="DRAGON SQUARE ロゴ" loading="lazy" /></a></figure>
 </div>
+<div class="story-voice">
+<p class="story-voice-title">物語の終わりに ― 大坪先生の声</p>
+<p class="story-voice-desc">絵本とストーリーを読み終えたら、大坪先生ご本人の声も聞いてみてください。</p>
+<div class="voice-player" data-voice-player>
+<audio preload="none" src="assets/otsubo-voice.m4a"></audio>
+<button class="voice-btn" type="button" aria-label="大坪先生の声を再生する">
+<svg class="voice-icon-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg>
+<svg class="voice-icon-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.4" height="16" rx="1"/><rect x="13.6" y="4" width="4.4" height="16" rx="1"/></svg>
+<span class="voice-btn-label">♪ 大坪先生の声を聞く</span>
+</button>
+<div class="voice-progress" aria-hidden="true"><span class="voice-progress-bar"></span></div>
+<p class="voice-time" aria-hidden="true"><span class="voice-current">0:00</span> / 0:25</p>
+<p class="voice-note">集まりでお話しされた際の、先生ご本人の声です（約25秒）。もう一度押すと止まります。</p>
+</div>
+</div>
 </div>
 </section>
 
@@ -1283,6 +1333,17 @@ font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5
 <button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。">言葉 2</button>
 <button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。">言葉 3</button>
 <button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。">言葉 4</button>
+</div>
+<div class="voice-player" data-voice-player>
+<audio preload="none" src="assets/otsubo-voice.m4a"></audio>
+<button class="voice-btn" type="button" aria-label="大坪先生の声を再生する">
+<svg class="voice-icon-play" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.25 1.25 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg>
+<svg class="voice-icon-pause" width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.4" height="16" rx="1"/><rect x="13.6" y="4" width="4.4" height="16" rx="1"/></svg>
+<span class="voice-btn-label">♪ 大坪先生の声を聞く</span>
+</button>
+<div class="voice-progress" aria-hidden="true"><span class="voice-progress-bar"></span></div>
+<p class="voice-time" aria-hidden="true"><span class="voice-current">0:00</span> / 0:25</p>
+<p class="voice-note">言葉とあわせて、先生ご本人の声をお聞きください。集まりでお話しされた際の録音です（約25秒）。もう一度押すと止まります。</p>
 </div>
 </div>
 </div>
@@ -2935,6 +2996,58 @@ if (en.isIntersecting) { animate(en.target); io.unobserve(en.target); }
 });
 }, { threshold: 0.45 });
 counters.forEach(function (el) { io.observe(el); });
+})();
+</script>
+
+<script>
+(function () {
+/* 大坪先生の声：再生／停止プレーヤー（言葉セクション・物語の終わり 共通） */
+var players = Array.prototype.slice.call(document.querySelectorAll("[data-voice-player]"));
+if (!players.length) return;
+function fmt(sec) {
+sec = Math.max(0, Math.floor(sec || 0));
+return Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+}
+players.forEach(function (box) {
+var audio = box.querySelector("audio");
+var btn = box.querySelector(".voice-btn");
+var label = box.querySelector(".voice-btn-label");
+var bar = box.querySelector(".voice-progress-bar");
+var cur = box.querySelector(".voice-current");
+if (!audio || !btn) return;
+function setPlaying(on) {
+btn.classList.toggle("is-playing", on);
+btn.setAttribute("aria-label", on ? "大坪先生の声を止める" : "大坪先生の声を再生する");
+if (label) label.textContent = on ? "声を止める" : "♪ 大坪先生の声を聞く";
+}
+audio.addEventListener("play", function () {
+/* 同時に鳴るのは1つだけ：他のプレーヤーは止める */
+players.forEach(function (other) {
+var oa = other.querySelector("audio");
+if (oa && oa !== audio && !oa.paused) oa.pause();
+});
+setPlaying(true);
+});
+audio.addEventListener("pause", function () { setPlaying(false); });
+audio.addEventListener("ended", function () {
+setPlaying(false);
+if (bar) bar.style.width = "0%";
+if (cur) cur.textContent = "0:00";
+});
+audio.addEventListener("timeupdate", function () {
+if (!audio.duration) return;
+if (bar) bar.style.width = (audio.currentTime / audio.duration * 100) + "%";
+if (cur) cur.textContent = fmt(audio.currentTime);
+});
+btn.addEventListener("click", function () {
+if (audio.paused) {
+var p = audio.play();
+if (p && p.catch) p.catch(function () { setPlaying(false); });
+} else {
+audio.pause();
+}
+});
+});
 })();
 </script>
 
