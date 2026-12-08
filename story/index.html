@@ -123,6 +123,15 @@
         background: var(--indigo-deep);
         transform: translate(5px, 5px);
       }
+      /* 小さい表示（HPへの埋め込み＝幅330〜360pxを含む）では、
+         ページ自体を縦長にして、文字・イラストを縮小しなくても
+         最終行とページ番号まで収まる高さを確保する。
+         高さは実測で決定：幅330px・元の文字サイズのままでは
+         最も窮屈なページ（絵が縦長で本文3段のページ）で
+         約42pxはみ出したため、縦横比2.05で約11pxの余裕を持たせた */
+      @media (max-width: 520px) {
+        .book { aspect-ratio: 3 / 6.15; }
+      }
       .sheet {
         position: absolute;
         inset: 0;
