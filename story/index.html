@@ -440,6 +440,49 @@
         .final-body .sign-name { font-size: 1.08rem; }
         html[lang="en"] .final-body .sign-name { font-size: .98rem; }
       }
+      /* ---------- auto-fit: はみ出すページだけ文字と絵の高さを自動調整し、全文を表示する ---------- */
+      .face { --fit: 1; --artf: 1; }
+      .art { flex-basis: calc(44% * var(--artf, 1)); }
+      .art.tall { flex-basis: calc(55% * var(--artf, 1)); }
+      .body p { font-size: calc(.95rem * var(--fit, 1)); }
+      .sec-head h2 { font-size: calc(1.18rem * var(--fit, 1)); }
+      .photo-cap { font-size: calc(.78rem * var(--fit, 1)) !important; }
+      .cover-art { flex-basis: calc(56% * var(--artf, 1)); }
+      .cover-kicker { font-size: calc(.8rem * var(--fit, 1)); }
+      .cover-title { font-size: calc(clamp(2rem, 9vw, 2.7rem) * var(--fit, 1)); }
+      .cover-sub { font-size: calc(.98rem * var(--fit, 1)); }
+      .cover-by { font-size: calc(.8rem * var(--fit, 1)); }
+      .final-art { flex-basis: calc(33% * var(--artf, 1)); }
+      .final-body .sensei-photo { width: calc(92px * var(--fit, 1)); height: calc(92px * var(--fit, 1)); }
+      .final-body .sensei-name { font-size: calc(.85rem * var(--fit, 1)); }
+      .final-body .sign-catch { font-size: calc(1.08rem * var(--fit, 1)); }
+      .final-body .sign-academy { font-size: calc(.82rem * var(--fit, 1)); }
+      .final-body .sign-name { font-size: calc(1.22rem * var(--fit, 1)); }
+      .final-body .owari { font-size: calc(.88rem * var(--fit, 1)); }
+      html[lang="en"] .cover-title { font-size: calc(clamp(1.5rem, 7vw, 2rem) * var(--fit, 1)); }
+      html[lang="en"] .body p { font-size: calc(.86rem * var(--fit, 1)); }
+      html[lang="en"] .sec-head h2 { font-size: calc(1rem * var(--fit, 1)); }
+      html[lang="en"] .final-body .sign-name { font-size: calc(1.08rem * var(--fit, 1)); }
+      html[lang="ko"] .cover-title, html[lang="zh-CN"] .cover-title { font-size: calc(clamp(1.65rem, 8vw, 2.25rem) * var(--fit, 1)); }
+      html[lang="ko"] .body p, html[lang="zh-CN"] .body p { font-size: calc(.9rem * var(--fit, 1)); }
+      @media (max-width: 480px) {
+        .body p { font-size: calc(.9rem * var(--fit, 1)); }
+        html[lang="en"] .body p { font-size: calc(.8rem * var(--fit, 1)); }
+        html[lang="ko"] .body p, html[lang="zh-CN"] .body p { font-size: calc(.85rem * var(--fit, 1)); }
+        .sec-head h2 { font-size: calc(1.05rem * var(--fit, 1)); }
+        html[lang="en"] .sec-head h2 { font-size: calc(.92rem * var(--fit, 1)); }
+        .cover-art { flex-basis: calc(47% * var(--artf, 1)); }
+        .cover-title { font-size: calc(1.85rem * var(--fit, 1)); }
+        html[lang="en"] .cover-title { font-size: calc(1.45rem * var(--fit, 1)); }
+        html[lang="ko"] .cover-title, html[lang="zh-CN"] .cover-title { font-size: calc(1.6rem * var(--fit, 1)); }
+        .cover-sub { font-size: calc(.88rem * var(--fit, 1)); }
+        .cover-by { font-size: calc(.72rem * var(--fit, 1)); }
+        .cover-kicker { font-size: calc(.72rem * var(--fit, 1)); }
+        .final-body .sensei-photo { width: calc(76px * var(--fit, 1)); height: calc(76px * var(--fit, 1)); }
+        .final-body .sign-name { font-size: calc(1.08rem * var(--fit, 1)); }
+        html[lang="en"] .final-body .sign-name { font-size: calc(.98rem * var(--fit, 1)); }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .sheet { transition-duration: .3s; }
         .curl { animation: none; }
@@ -1136,6 +1179,100 @@
           }
         } catch (e) {}
         if (initial !== 'ja') applyLang(initial);
+      })();
+    </script>
+
+    <script>
+      // ============================================================
+      // 全文表示のための自動調整：
+      // ページごとに本文のはみ出しを測り、はみ出すページだけ
+      //  1) 文字を少しずつ小さく → 2) 絵の高さを少しずつ低く
+      //  → 3) さらに文字を小さく、の順で全文が収まるよう調整する。
+      // 収まっているページは --fit / --artf ともに 1 のまま（見た目不変）。
+      // 言語切り替え・画面サイズ変更・フォント読み込み後に再判定する。
+      // ============================================================
+      (function () {
+        var faces = Array.prototype.slice.call(document.querySelectorAll('.face.front'));
+        var book = document.getElementById('book');
+        var fitting = false;
+        var queued = false;
+
+        function overflows(box) {
+          if (!box) return false;
+          if (box.scrollHeight > box.clientHeight + 1) return true;
+          // 表紙・最終ページは中央寄せのため上にはみ出す場合がある。
+          // 子要素の高さ合計でも判定する（本文ページは margin-top:auto の
+          // ページ番号があるため scrollHeight の判定のみを使う）。
+          if (!box.classList.contains('cover-body') && !box.classList.contains('final-body')) return false;
+          var cs = window.getComputedStyle(box);
+          var total = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+          var gap = parseFloat(cs.rowGap) || 0;
+          var kids = box.children;
+          for (var i = 0; i < kids.length; i++) {
+            var kcs = window.getComputedStyle(kids[i]);
+            total += kids[i].offsetHeight + (parseFloat(kcs.marginTop) || 0) + (parseFloat(kcs.marginBottom) || 0);
+          }
+          if (kids.length > 1) total += gap * (kids.length - 1);
+          return total > box.clientHeight + 1;
+        }
+
+        function fitFace(face) {
+          var box = face.querySelector('.body, .cover-body, .final-body');
+          if (!box) return;
+          face.style.setProperty('--fit', '1');
+          face.style.setProperty('--artf', '1');
+          if (!overflows(box)) return;
+          var v;
+          // 1) 文字を少しずつ小さくする
+          for (v = 0.96; v >= 0.78; v -= 0.03) {
+            face.style.setProperty('--fit', v.toFixed(2));
+            if (!overflows(box)) return;
+          }
+          face.style.setProperty('--fit', '0.78');
+          // 2) 絵の高さを少しずつ低くして、本文の場所を広げる
+          for (v = 0.9; v >= 0.55; v -= 0.05) {
+            face.style.setProperty('--artf', v.toFixed(2));
+            if (!overflows(box)) return;
+          }
+          face.style.setProperty('--artf', '0.55');
+          // 3) それでも収まらなければ、文字をさらに小さくする
+          for (v = 0.75; v >= 0.56; v -= 0.03) {
+            face.style.setProperty('--fit', v.toFixed(2));
+            if (!overflows(box)) return;
+          }
+          face.style.setProperty('--fit', '0.56');
+        }
+
+        function fitAll() {
+          if (fitting) { queued = true; return; }
+          fitting = true;
+          try { faces.forEach(fitFace); } catch (e) {}
+          fitting = false;
+          if (queued) { queued = false; fitAll(); }
+        }
+
+        var timer = null;
+        function schedule() {
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(fitAll, 80);
+        }
+
+        window.addEventListener('load', fitAll);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAll(); });
+        window.addEventListener('resize', schedule);
+        window.addEventListener('orientationchange', schedule);
+        if (window.ResizeObserver && book) {
+          var lastW = 0;
+          new ResizeObserver(function (entries) {
+            var w = entries[0].contentRect.width;
+            if (Math.abs(w - lastW) > 0.5) { lastW = w; schedule(); }
+          }).observe(book);
+        }
+        // 言語切り替えで本文が差し替わったら再判定する
+        if (window.MutationObserver && book) {
+          new MutationObserver(schedule).observe(book, { childList: true, characterData: true, subtree: true });
+        }
+        fitAll();
       })();
     </script>
 
