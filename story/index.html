@@ -349,33 +349,6 @@
         color: var(--gold); font-weight: 700; font-size: .88rem;
       }
 
-      /* ---------- voice (final page): custom button + native player ---------- */
-      .voice-panel[hidden] { display: none; }
-      .voice-panel {
-        margin-top: 12px;
-        display: flex; flex-direction: column; align-items: center; gap: 10px;
-        max-width: 92vw;
-      }
-      .voice-btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-        background: var(--indigo);
-        color: var(--gold-pale);
-        border: 1.5px solid var(--gold);
-        border-radius: 999px;
-        padding: 10px 22px;
-        font-family: inherit; font-weight: 700; font-size: .92rem; letter-spacing: .04em;
-        cursor: pointer; min-height: 46px;
-        box-shadow: 0 6px 14px rgba(14,26,51,.25);
-        transition: transform .15s ease, background .2s ease;
-      }
-      .voice-btn:hover { background: var(--indigo-soft); }
-      .voice-btn:active { transform: scale(.96); }
-      .voice-btn .voice-stop { display: none; }
-      .voice-btn.playing .voice-play { display: none; }
-      .voice-btn.playing .voice-stop { display: inline; }
-      .voice-btn.playing { background: var(--indigo-soft); }
-      .voice-audio { width: min(320px, 88vw); height: 44px; }
-
       /* ---------- controls ---------- */
       .controls {
         margin-top: 2px;
@@ -733,13 +706,6 @@
     </div>
     <div class="page-label" id="pageLabel" aria-live="polite"></div>
     <button class="restart" id="restartBtn" type="button" data-t="restartBtn" hidden>↺ 表紙にもどる</button>
-    <div class="voice-panel" id="voicePanel" hidden>
-      <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false">
-        <span class="voice-play" data-t="voiceBtn">♪ 大坪先生の声を聞く</span>
-        <span class="voice-stop" data-t="voiceStop">■ とめる</span>
-      </button>
-      <audio class="voice-audio" id="voiceAudio" src="assets/otsubo-voice.m4a" preload="metadata" controls></audio>
-    </div>
 
     <script>
       (function () {
@@ -752,12 +718,10 @@
           var savedPage = parseInt(sessionStorage.getItem('ehon-page'), 10);
           if (!isNaN(savedPage) && savedPage >= 0 && savedPage <= maxState) state = savedPage;
         } catch (e) {}
-        window.__ehonGetPage = function () { return state; };
         var book = document.getElementById('book');
         var prevBtn = document.getElementById('prevBtn');
         var nextBtn = document.getElementById('nextBtn');
         var restartBtn = document.getElementById('restartBtn');
-        var voicePanelEl = document.getElementById('voicePanel');
         var label = document.getElementById('pageLabel');
         var dotsWrap = document.getElementById('dots');
 
@@ -785,7 +749,6 @@
           prevBtn.disabled = state === 0;
           nextBtn.disabled = state === maxState;
           restartBtn.hidden = state !== maxState;
-          if (voicePanelEl) voicePanelEl.hidden = state !== maxState;
           book.classList.toggle('done', state > 0);
           try { sessionStorage.setItem('ehon-page', String(state)); } catch (e) {}
         }
@@ -898,8 +861,6 @@
             signCatch: '〜龍とともに、世界をひとつに〜',
             signName: '創設者　大坪與七郎',
             owari: 'おわり',
-            voiceBtn: '♪ 大坪先生の声を聞く',
-            voiceStop: '■ とめる',
             prevBtn: '‹ まえへ',
             nextBtn: 'つぎへ ›',
             restartBtn: '↺ 表紙にもどる',
@@ -964,8 +925,6 @@
             signCatch: '— With the Dragon, One World —',
             signName: 'Founder · Yoshichiro Otsubo',
             owari: 'The End',
-            voiceBtn: '♪ Hear Mr. Otsubo’s voice',
-            voiceStop: '■ Stop',
             prevBtn: '‹ Back',
             nextBtn: 'Next ›',
             restartBtn: '↺ Back to the cover',
@@ -1030,8 +989,6 @@
             signCatch: '〜용과 함께, 세계를 하나로〜',
             signName: '창설자 오쓰보 요시치로',
             owari: '끝',
-            voiceBtn: '♪ 오쓰보 선생님의 목소리 듣기',
-            voiceStop: '■ 멈추기',
             prevBtn: '‹ 이전으로',
             nextBtn: '다음으로 ›',
             restartBtn: '↺ 표지로 돌아가기',
@@ -1096,8 +1053,6 @@
             signCatch: '〜与龙同行，让世界成为一体〜',
             signName: '创立者 大坪与七郎',
             owari: '完',
-            voiceBtn: '♪ 聆听大坪先生的声音',
-            voiceStop: '■ 停止',
             prevBtn: '‹ 上一页',
             nextBtn: '下一页 ›',
             restartBtn: '↺ 回到封面',
@@ -1184,51 +1139,6 @@
       })();
     </script>
 
-    <script>
-      // 最終ページ：大坪先生本人の声を再生する。
-      // カスタムボタンと、ブラウザ標準の audio コントロール（controls）の
-      // 両方から同じ音声を再生できる二重の仕組みにする。
-      // iPhone Safari ではユーザー操作（タップ）の流れの中で play() を
-      // 呼ぶ必要があるため、ボタンの click ハンドラ内で直接 play() する。
-      (function () {
-        var btn = document.getElementById('voiceBtn');
-        var audio = document.getElementById('voiceAudio');
-        if (!btn || !audio) return;
-
-        // パネル上のタップが本のページめくり判定に届かないようにする
-        ['pointerdown', 'pointerup'].forEach(function (type) {
-          btn.addEventListener(type, function (e) { e.stopPropagation(); });
-          audio.addEventListener(type, function (e) { e.stopPropagation(); });
-        });
-
-        function sync() {
-          var playing = !audio.paused && !audio.ended;
-          btn.classList.toggle('playing', playing);
-          btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-        }
-        btn.addEventListener('click', function () {
-          if (audio.paused || audio.ended) {
-            if (audio.ended) { try { audio.currentTime = 0; } catch (e) {} }
-            var p = audio.play();
-            if (p && typeof p.catch === 'function') p.catch(function () { sync(); });
-          } else {
-            audio.pause();
-          }
-          sync();
-        });
-        audio.addEventListener('play', sync);
-        audio.addEventListener('pause', sync);
-        audio.addEventListener('ended', sync);
-        sync();
-
-        // 最終ページから離れたら再生を止める
-        setInterval(function () {
-          if (!audio.paused && typeof window.__ehonGetPage === 'function' && window.__ehonGetPage() !== 14) {
-            audio.pause();
-          }
-        }, 400);
-      })();
-    </script>
   <script data-goatcounter="https://ryutai-futomani.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
