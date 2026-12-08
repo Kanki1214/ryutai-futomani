@@ -964,17 +964,22 @@ transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .words-quote.is-fading { opacity: 0; transform: translateY(8px); }
 .words-source { font-size: 0.82rem; letter-spacing: 0.22em; color: var(--gold-pale); margin: 1.1rem 0 0; }
-.words-nav { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: center; margin-top: 1.7rem; position: relative; z-index: 1; }
-.words-btn {
+/* 先生の声 再生ボタン（金の主役ボタン） */
+.voice-play-btn {
 appearance: none; cursor: pointer; font-family: inherit;
-min-height: 44px; min-width: 44px; padding: 0.45rem 0.95rem;
-background: rgba(255,255,255,0.04); color: #e9d9a8;
-border: 1px solid rgba(201,162,39,0.75); border-radius: 999px;
-font-size: 0.84rem; font-weight: 700; letter-spacing: 0.1em;
+display: inline-flex; align-items: center; justify-content: center;
+min-height: 54px; padding: 0.75rem 1.7rem; margin: 0.2rem 0 0.9rem;
+background: linear-gradient(180deg, #dcb84e, #b28c26);
+color: #1d2440;
+border: 1px solid rgba(233,217,168,0.95); border-radius: 999px;
+box-shadow: 0 8px 22px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.45);
+font-size: 1.02rem; font-weight: 700; letter-spacing: 0.12em;
+transition: filter 0.2s ease, transform 0.2s ease;
 }
-.words-btn:hover, .words-btn:focus { background: rgba(233,217,168,0.16); }
-.words-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
-.words-btn[aria-selected="true"] { background: linear-gradient(180deg, #d9b64a, #b28c26); color: #1d2440; border-color: rgba(233,217,168,0.9); }
+.voice-play-btn:hover, .voice-play-btn:focus { filter: brightness(1.08); }
+.voice-play-btn:active { transform: translateY(1px); }
+.voice-play-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+.voice-play-btn[aria-pressed="true"] { background: linear-gradient(180deg, #c8a83e, #9c7c22); }
 @media (prefers-reduced-motion: reduce) { .words-quote { transition: none; } }
 
 /* ---------- 大坪先生の声（音声プレーヤー） ---------- */
@@ -1304,23 +1309,18 @@ font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5
 <h2>大坪先生の言葉</h2>
 <div class="rule"></div>
 </div>
-<p class="sec-desc">大坪與七郎ストーリーの中にある、先生ご自身の言葉です。番号を選ぶと、言葉が切り替わります。</p>
+<p class="sec-desc">大坪與七郎ストーリーの中にある、先生ご自身の言葉です。</p>
 <div class="words-stage">
 <div class="words-stage-inner">
 <p class="words-mark" aria-hidden="true">◆ ◆ ◆</p>
 <blockquote class="words-quote" id="wordsQuote">龍に導かれ、龍とともに歩む</blockquote>
 <p class="words-source" id="wordsSource">― 大坪與七郎ストーリーより ―</p>
-<div class="words-nav" role="tablist" aria-label="言葉を選ぶ">
-<button class="words-btn" type="button" role="tab" aria-selected="true" data-quote="龍に導かれ、龍とともに歩む">言葉 1</button>
-<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="目に見える形を作るだけではなく、その作品にどのような想いを込めるのか。私はそこを大切にしてきました。">言葉 2</button>
-<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍は、国や民族、文化の違いを超えて、多くの人々の心に描かれてきた存在です。">言葉 3</button>
-<button class="words-btn" type="button" role="tab" aria-selected="false" data-quote="龍とのご縁に感謝し、龍の心を伝え、次の世代へとつないでいく。">言葉 4</button>
-</div>
 <div class="voice-message">
 <img class="voice-photo" src="assets/otsubo-sensei.jpg" alt="大坪與七郎 代表" loading="lazy" />
 <div class="voice-body">
 <p class="voice-title">大坪與七郎 代表からのメッセージ</p>
-<audio controls preload="metadata" src="assets/otsubo-message.m4a" aria-label="大坪與七郎 代表からのメッセージ（音声）">お使いのブラウザでは音声を再生できません。</audio>
+<button class="voice-play-btn" type="button" id="voicePlayBtn" aria-pressed="false"><span class="voice-play-label">▶ 先生の声を聞く</span></button>
+<audio controls preload="metadata" id="voiceAudio" src="assets/otsubo-message.m4a" aria-label="大坪與七郎 代表からのメッセージ（音声）">お使いのブラウザでは音声を再生できません。</audio>
 </div>
 </div>
 </div>
@@ -2925,25 +2925,28 @@ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onLotus(); }
 
 <script>
 (function () {
-/* ③ 大坪先生の言葉：切り替え表示 */
-var quoteEl = document.getElementById("wordsQuote");
-var wordBtns = Array.prototype.slice.call(document.querySelectorAll(".words-btn"));
-if (quoteEl && wordBtns.length) {
-var reducedW = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-wordBtns.forEach(function (btn) {
-btn.addEventListener("click", function () {
-if (btn.getAttribute("aria-selected") === "true") return;
-wordBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
-btn.setAttribute("aria-selected", "true");
-var text = btn.getAttribute("data-quote") || "";
-if (reducedW) { quoteEl.textContent = text; return; }
-quoteEl.classList.add("is-fading");
-setTimeout(function () {
-quoteEl.textContent = text;
-quoteEl.classList.remove("is-fading");
-}, 240);
+/* 先生の声 再生ボタン：タップで再生／停止、標準プレーヤーとも連動 */
+var voiceAudio = document.getElementById("voiceAudio");
+var voiceBtn = document.getElementById("voicePlayBtn");
+if (voiceAudio && voiceBtn) {
+var voiceLabel = voiceBtn.querySelector(".voice-play-label");
+function syncVoiceBtn() {
+var playing = !voiceAudio.paused && !voiceAudio.ended;
+if (voiceLabel) voiceLabel.textContent = playing ? "■ とめる" : "▶ 先生の声を聞く";
+voiceBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+}
+voiceBtn.addEventListener("click", function () {
+if (voiceAudio.paused || voiceAudio.ended) {
+var p = voiceAudio.play();
+if (p && p.catch) p.catch(function () {});
+} else {
+voiceAudio.pause();
+}
 });
-});
+voiceAudio.addEventListener("play", syncVoiceBtn);
+voiceAudio.addEventListener("pause", syncVoiceBtn);
+voiceAudio.addEventListener("ended", syncVoiceBtn);
+syncVoiceBtn();
 }
 /* ⑤ 数字で見る会：スクロールで数字が増えるカウンター */
 var counters = Array.prototype.slice.call(document.querySelectorAll(".count-up"));
