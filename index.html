@@ -473,9 +473,22 @@ border: 1px solid var(--gold); padding: 7px;
 background: var(--surface); box-shadow: var(--shadow);
 }
 .story-book-frame iframe {
-width: 100%; height: clamp(500px, 80vh, 680px);
+width: 100%; height: 1020px;
 border: 0; display: block; background: var(--surface);
 }
+/* 絵本は幅520px以下で縦横比2.05の縦長ページになるため、埋め込み先の
+   実高さ（言語ボタン＋案内文＋ページ＋まえへ／つぎへボタン＋ドット＋
+   ページ名）に合わせ、画面幅ごとに枠の高さを切り替える。
+   紙面の余白が広がる640px付近では枠が細くなる分、逆に高さが要る。 */
+@media (max-width: 725px) { .story-book-frame iframe { height: 1080px; } }
+@media (max-width: 672px) { .story-book-frame iframe { height: 1370px; } }
+@media (max-width: 639px) { .story-book-frame iframe { height: 1070px; } }
+@media (max-width: 624px) { .story-book-frame iframe { height: 1370px; } }
+@media (max-width: 559px) { .story-book-frame iframe { height: 1280px; } }
+@media (max-width: 479px) { .story-book-frame iframe { height: 1140px; } }
+@media (max-width: 430px) { .story-book-frame iframe { height: 1060px; } }
+@media (max-width: 393px) { .story-book-frame iframe { height: 1030px; } }
+@media (max-width: 360px) { .story-book-frame iframe { height: 940px; } }
 .story-book .book-open { margin-top: 1.3rem; }
 
 /* ---------- 龍のタップ演出（バナー・先生の写真） ---------- */
