@@ -1197,23 +1197,33 @@
         var fitting = false;
         var queued = false;
 
-        function overflows(box) {
+        function overflows(box, face) {
           if (!box) return false;
           if (box.scrollHeight > box.clientHeight + 1) return true;
-          // 表紙・最終ページは中央寄せのため上にはみ出す場合がある。
-          // 子要素の高さ合計でも判定する（本文ページは margin-top:auto の
-          // ページ番号があるため scrollHeight の判定のみを使う）。
-          if (!box.classList.contains('cover-body') && !box.classList.contains('final-body')) return false;
-          var cs = window.getComputedStyle(box);
-          var total = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-          var gap = parseFloat(cs.rowGap) || 0;
           var kids = box.children;
+          if (!kids.length) return false;
+          // 本文はフレックス縦並びのため、はみ出すと各段落（フレックス項目）が
+          // 縮んで文字だけが下にはみ出すことがあり、その場合 .body 自体の
+          // scrollHeight は増えない（特にモバイル Safari）。
+          // そこで子要素自身のはみ出しも見る。
           for (var i = 0; i < kids.length; i++) {
-            var kcs = window.getComputedStyle(kids[i]);
-            total += kids[i].offsetHeight + (parseFloat(kcs.marginTop) || 0) + (parseFloat(kcs.marginBottom) || 0);
+            if (kids[i].scrollHeight > kids[i].clientHeight + 1) return true;
           }
-          if (kids.length > 1) total += gap * (kids.length - 1);
-          return total > box.clientHeight + 1;
+          // さらに、子要素の実際の配置位置（offsetTop）でも判定する。
+          // .body / .cover-body / .final-body とその子はすべて同じ
+          // offsetParent（.face）を共有するので直接比べられる。
+          var cs = window.getComputedStyle(box);
+          var contentTop = box.offsetTop + (parseFloat(cs.paddingTop) || 0);
+          var first = kids[0];
+          var last = kids[kids.length - 1];
+          if (first.offsetTop < contentTop - 2) return true;
+          // 下端は本文ボックスではなくページ（.face）基準で見る。
+          // 本文ボックス自体がページより高く伸びてしまう場合があり、
+          // そのときはボックス内では収まって見えても、末尾の要素
+          // （ページ番号など）がページの外へ押し出されて切れるため。
+          // 通常時は末尾要素の下端はページ下端より 18px 以上内側にある。
+          if (last.offsetTop + last.offsetHeight > face.clientHeight - 10) return true;
+          return false;
         }
 
         function fitFace(face) {
@@ -1221,26 +1231,26 @@
           if (!box) return;
           face.style.setProperty('--fit', '1');
           face.style.setProperty('--artf', '1');
-          if (!overflows(box)) return;
+          if (!overflows(box, face)) return;
           var v;
           // 1) 文字を少しずつ小さくする
           for (v = 0.96; v >= 0.78; v -= 0.03) {
             face.style.setProperty('--fit', v.toFixed(2));
-            if (!overflows(box)) return;
+            if (!overflows(box, face)) return;
           }
           face.style.setProperty('--fit', '0.78');
           // 2) 絵の高さを少しずつ低くして、本文の場所を広げる
-          for (v = 0.9; v >= 0.55; v -= 0.05) {
+          for (v = 0.9; v >= 0.5; v -= 0.05) {
             face.style.setProperty('--artf', v.toFixed(2));
-            if (!overflows(box)) return;
+            if (!overflows(box, face)) return;
           }
-          face.style.setProperty('--artf', '0.55');
+          face.style.setProperty('--artf', '0.5');
           // 3) それでも収まらなければ、文字をさらに小さくする
-          for (v = 0.75; v >= 0.56; v -= 0.03) {
+          for (v = 0.75; v >= 0.52; v -= 0.03) {
             face.style.setProperty('--fit', v.toFixed(2));
-            if (!overflows(box)) return;
+            if (!overflows(box, face)) return;
           }
-          face.style.setProperty('--fit', '0.56');
+          face.style.setProperty('--fit', '0.52');
         }
 
         function fitAll() {
