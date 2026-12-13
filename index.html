@@ -1034,6 +1034,7 @@ background: var(--surface); border: 1px solid var(--line); border-top: 3px solid
 box-shadow: var(--shadow); padding: 1.9rem 1.2rem 2rem;
 }
 .numbers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+@media (max-width: 759px) { .numbers-grid .num-item:last-child { grid-column: 1 / -1; } }
 @media (min-width: 760px) { .numbers-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
 .num-item { text-align: center; padding: 0 0.4rem; }
 a.num-item {
