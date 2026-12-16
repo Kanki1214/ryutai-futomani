@@ -958,6 +958,45 @@ border-color: rgba(233, 217, 168, 0.9);
 .lang-btn { font-size: 0.76rem; padding: 0.3rem 0.7rem;}
 }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap" />
+
+<style>
+/* ---- 大坪旗店 しかけ（書・今昔スライダー・のれん・藍染め） ---- */
+.dye-zone { margin: 2rem auto; padding: 1.4rem 1rem 1.6rem; border-radius: 14px; background-color: rgb(248,243,230); }
+.dye-zone .story-bnr { margin: 0.4rem auto 1.2rem; width: min(430px, 100%); }
+.sho-title { text-align: center; font-family: "Yuji Syuku", "Shippori Mincho B1", serif; font-size: clamp(2rem, 8.5vw, 3.2rem); letter-spacing: 0.32em; text-indent: 0.32em; color: #33302a; margin: 0.2rem 0 0.8rem; line-height: 1.25; }
+.sho-title span { display: inline-block; opacity: 0; }
+.sho-title.inview span { animation: shoIn 0.55s cubic-bezier(.2,.7,.3,1) forwards; }
+.sho-title.inview span:nth-child(2) { animation-delay: 0.35s; }
+.sho-title.inview span:nth-child(3) { animation-delay: 0.7s; }
+.sho-title.inview span:nth-child(4) { animation-delay: 1.05s; }
+@keyframes shoIn { 0% { opacity: 0; transform: scale(1.3) rotate(-3deg); filter: blur(5px); } 60% { opacity: 1; filter: blur(1px); } 100% { opacity: 1; transform: scale(1) rotate(0deg); filter: blur(0); } }
+.ba-wrap { position: relative; overflow: hidden; aspect-ratio: 3 / 2; --ba: 50%; background: #ddd6c4; }
+.ba-img { position: absolute; inset: 0; width: 100% !important; height: 100%; object-fit: cover; }
+.ba-now { object-position: 50% 18%; }
+.ba-then { clip-path: inset(0 calc(100% - var(--ba)) 0 0); }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: var(--ba); width: 2px; margin-left: -1px; background: #d4af37; box-shadow: 0 0 6px rgba(0,0,0,.35); pointer-events: none; }
+.ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(30,28,24,.85); color: #f5d67b; border: 1px solid rgba(245,214,123,.8); border-radius: 999px; font-size: 0.72rem; padding: 0.28rem 0.5rem; letter-spacing: 0.08em; white-space: nowrap; }
+.ba-tag { position: absolute; top: 8px; font-size: 0.72rem; letter-spacing: 0.08em; color: #fff; background: rgba(30,28,24,.66); padding: 0.18rem 0.55rem; border-radius: 999px; pointer-events: none; z-index: 2; }
+.ba-tag-then { left: 8px; } .ba-tag-now { right: 8px; }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; z-index: 3; }
+.noren-box { width: min(430px, 100%); margin: 0 auto; text-align: center; }
+.noren-stage { position: relative; overflow: hidden; border-radius: 8px; background: #f6efdb; border: 1px solid var(--line); min-height: 178px; display: flex; align-items: center; justify-content: center; }
+.noren-stage::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 9px; background: linear-gradient(#8a6b42, #6f5433); z-index: 4; }
+.noren-msg { padding: 1.7rem 1.3rem 1.4rem; }
+.noren-quote { font-family: "Shippori Mincho B1", serif; font-size: 0.98rem; line-height: 1.9; color: var(--ink); margin: 0 0 0.7rem; }
+.noren-sign { font-size: 0.8rem; color: var(--ink-soft); letter-spacing: 0.08em; margin: 0; }
+.noren-curtain { position: absolute; inset: 0; display: flex; z-index: 2; }
+.noren-curtain .np { flex: 1; background: linear-gradient(180deg, #2e4a7d, #22365e); color: #fdfdf8; font-family: "Yuji Syuku", "Shippori Mincho B1", serif; font-size: 1.9rem; display: flex; justify-content: center; padding-top: 1.05rem; border-right: 1px dashed rgba(255,255,255,.28); transition: transform 0.85s cubic-bezier(.6,.05,.3,1); }
+.noren-curtain .np:last-child { border-right: none; }
+.noren-stage.open .np:nth-child(1) { transform: translateX(-106%); }
+.noren-stage.open .np:nth-child(2) { transform: translateX(-212%); }
+.noren-stage.open .np:nth-child(3) { transform: translateX(212%); }
+.noren-stage.open .np:nth-child(4) { transform: translateX(106%); }
+.noren-stage.open .noren-curtain { pointer-events: none; }
+.noren-btn { margin-top: 0.9rem; background: transparent; border: 1px solid var(--gold); color: var(--ink); font-family: "Shippori Mincho B1", serif; letter-spacing: 0.12em; padding: 0.55rem 1.5rem; border-radius: 999px; cursor: pointer; font-size: 0.92rem; }
+.noren-btn:hover { background: rgba(201,162,39,.12); }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
@@ -1124,10 +1163,27 @@ border-color: rgba(233, 217, 168, 0.9);
 <p>만들기의 세계에서 길러 온 경험과 감성은 이윽고 용을 표현하는 독자적인 창작으로 이어졌습니다.</p>
 <p>류타이 문자, 후토마니 도, 그리고 용을 그리는 글씨.</p>
 <p>눈에 보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담을 것인가. 저는 그 점을 소중히 여겨 왔습니다.</p>
+<div class="dye-zone" id="dyeZone">
+<div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
 <figure class="story-bnr">
-<img src="assets/otsubo-hata.jpg" alt="오쓰보 하타텐 ― 창업 1910년, 손염색 노렌 전문점. 젊은 시절의 오쓰보 요시치로" loading="lazy" />
+<div class="ba-wrap" id="baWrap">
+<img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="오쓰보 요시치로 선생님 소개 사진" loading="lazy" />
+<img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="오쓰보 하타텐 ― 창업 1910년, 손염색 노렌 전문점. 젊은 시절의 오쓰보 요시치로" loading="lazy" />
+<div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div>
+<span class="ba-tag ba-tag-then">젊은 시절</span>
+<span class="ba-tag ba-tag-now">지금</span>
+<input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="젊은 시절과 지금의 사진을 비교하는 슬라이더" />
+</div>
 <figcaption>창업 1910년(메이지 43년)　손염색 노렌 전문점 「오쓰보 하타텐(大坪旗店)」</figcaption>
 </figure>
+<div class="noren-box">
+<div class="noren-stage" id="norenStage">
+<div class="noren-msg"><p class="noren-quote">보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담을 것인가. 저는 그 점을 소중히 여겨 왔습니다.</p><p class="noren-sign">― 오쓰보 요시치로</p></div>
+<div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
+</div>
+<button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="노렌 지나가기" data-close="노렌 닫기">노렌 지나가기</button>
+</div>
+</div>
 <h3>용과의 대화, 그리고 새로운 창작으로</h3>
 <p>용과의 인연을 깊이 의식하게 된 무렵부터 용의 존재를 가까이 느끼게 되었습니다.</p>
 <p>그 인연 속에서 태어난 것이 류타이 후토마니 서예와 개운룡서(開運龍書)입니다.</p>
@@ -2660,5 +2716,45 @@ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 </script>
 
 <script data-goatcounter="https://ryutai-futomani.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function () {
+  var zone = document.getElementById('dyeZone');
+  if (!zone) return;
+  var sho = document.getElementById('shoTitle');
+  if (sho) {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { sho.classList.add('inview'); io.disconnect(); } });
+      }, { threshold: 0.4 });
+      io.observe(sho);
+    } else { sho.classList.add('inview'); }
+  }
+  var wrap = document.getElementById('baWrap'), range = document.getElementById('baRange');
+  if (wrap && range) {
+    range.addEventListener('input', function () { wrap.style.setProperty('--ba', range.value + '%'); });
+  }
+  var btn = document.getElementById('norenBtn'), stage = document.getElementById('norenStage');
+  if (btn && stage) {
+    btn.addEventListener('click', function () {
+      var open = stage.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? btn.getAttribute('data-close') : btn.getAttribute('data-open');
+    });
+  }
+  var c1 = [248, 243, 230], c2 = [203, 217, 240];
+  function dye() {
+    var r = zone.getBoundingClientRect();
+    var vh = window.innerHeight || 700;
+    var p = (vh * 0.9 - r.top) / (r.height + vh * 0.45);
+    p = Math.max(0, Math.min(1, p));
+    var c = c1.map(function (v, i) { return Math.round(v + (c2[i] - v) * p); });
+    zone.style.backgroundColor = 'rgb(' + c.join(',') + ')';
+  }
+  window.addEventListener('scroll', dye, { passive: true });
+  window.addEventListener('resize', dye);
+  dye();
+})();
+</script>
 </body>
 </html>
