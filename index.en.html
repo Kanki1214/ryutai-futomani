@@ -1008,6 +1008,12 @@ border-color: rgba(233, 217, 168, 0.9);
 .noren-quote { color: #f4efe0; }
 .noren-sign { color: rgba(244,239,224,.72); }
 </style>
+
+<style>
+/* ---- のれんの中に今昔スライダー ---- */
+.ba-in-noren { width: min(320px, 100%); margin: 0 auto; aspect-ratio: 4 / 3; border: 2px solid #d4af37; outline: 1px solid rgba(212,175,55,.45); outline-offset: 4px; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+.noren-name { color: #f5d67b; font-family: "Shippori Mincho B1", serif; letter-spacing: 0.22em; text-indent: 0.22em; margin: 0.65rem 0 0.7rem; font-size: 0.95rem; text-align: center; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
@@ -1174,19 +1180,12 @@ Our courses are for anyone who wishes to express themselves authentically and fo
 <div class="dye-zone" id="dyeZone">
 <div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
 <figure class="story-bnr">
-<div class="ba-wrap" id="baWrap">
-<img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="Portrait of Yoshichiro Otsubo" loading="lazy" />
-<img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="Otsubo Hataten — founded in 1910, a specialist in hand-dyed noren curtains. Yoshichiro Otsubo in his youth" loading="lazy" />
-<div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div>
-<span class="ba-tag ba-tag-then">Then</span>
-<span class="ba-tag ba-tag-now">Now</span>
-<input class="ba-range" id="baRange" type="range" min="0" max="100" value="100" aria-label="Slider comparing photos of his youth and today" />
-</div>
+<img src="assets/otsubo-hata.jpg" alt="Otsubo Hataten — founded in 1910, a specialist in hand-dyed noren curtains. Yoshichiro Otsubo in his youth" loading="lazy" />
 <figcaption>Founded in 1910 — Otsubo Hataten, Specialists in Hand-Dyed Noren Curtains</figcaption>
 </figure>
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
-<div class="noren-msg"><figure class="noren-photo"><img src="assets/otsubo-sensei.jpg" alt="Portrait of Yoshichiro Otsubo" loading="lazy" /><figcaption>Yoshichiro Otsubo</figcaption></figure><p class="noren-quote">I have always valued not only the visible form of a work, but also the feelings placed into it.</p><p class="noren-sign">― Yoshichiro Otsubo</p></div>
+<div class="noren-msg"><div class="ba-wrap ba-in-noren" id="baWrap2"><img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="Portrait of Yoshichiro Otsubo" loading="lazy" /><img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="Otsubo Hataten — founded in 1910, a specialist in hand-dyed noren curtains. Yoshichiro Otsubo in his youth" loading="lazy" /><div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div><span class="ba-tag ba-tag-then">Then</span><span class="ba-tag ba-tag-now">Now</span><input class="ba-range" id="baRange2" type="range" min="0" max="100" value="100" aria-label="Slider comparing photos of his youth and today" /></div><p class="noren-name">Yoshichiro Otsubo</p><p class="noren-quote">I have always valued not only the visible form of a work, but also the feelings placed into it.</p><p class="noren-sign">― Yoshichiro Otsubo</p></div>
 <div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
 </div>
 <button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="Step through the noren" data-close="Close the noren">Step through the noren</button>
@@ -2761,6 +2760,10 @@ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   window.addEventListener('resize', dye);
   dye();
 })();
+</script>
+
+<script>
+(function(){var w=document.getElementById('baWrap2'),r=document.getElementById('baRange2');if(w&&r){r.addEventListener('input',function(){w.style.setProperty('--ba',r.value+'%');});}})();
 </script>
 </body>
 </html>

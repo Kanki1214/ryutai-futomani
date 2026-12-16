@@ -1008,6 +1008,12 @@ border-color: rgba(233, 217, 168, 0.9);
 .noren-quote { color: #f4efe0; }
 .noren-sign { color: rgba(244,239,224,.72); }
 </style>
+
+<style>
+/* ---- のれんの中に今昔スライダー ---- */
+.ba-in-noren { width: min(320px, 100%); margin: 0 auto; aspect-ratio: 4 / 3; border: 2px solid #d4af37; outline: 1px solid rgba(212,175,55,.45); outline-offset: 4px; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+.noren-name { color: #f5d67b; font-family: "Shippori Mincho B1", serif; letter-spacing: 0.22em; text-indent: 0.22em; margin: 0.65rem 0 0.7rem; font-size: 0.95rem; text-align: center; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龙图から龍が飛び出す -->
@@ -1177,19 +1183,12 @@ border-color: rgba(233, 217, 168, 0.9);
 <div class="dye-zone" id="dyeZone">
 <div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
 <figure class="story-bnr">
-<div class="ba-wrap" id="baWrap">
-<img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="大坪与七郎老师的介绍照片" loading="lazy" />
-<img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="大坪旗店 ― 创业于明治四十三年，手染门帘专卖店。年轻时的大坪与七郎" loading="lazy" />
-<div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div>
-<span class="ba-tag ba-tag-then">年轻时</span>
-<span class="ba-tag ba-tag-now">现在</span>
-<input class="ba-range" id="baRange" type="range" min="0" max="100" value="100" aria-label="对比年轻时与现在照片的滑块" />
-</div>
+<img src="assets/otsubo-hata.jpg" alt="大坪旗店 ― 创业于明治四十三年，手染门帘专卖店。年轻时的大坪与七郎" loading="lazy" />
 <figcaption>创业于明治四十三年　手染门帘专卖店「大坪旗店」</figcaption>
 </figure>
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
-<div class="noren-msg"><figure class="noren-photo"><img src="assets/otsubo-sensei.jpg" alt="大坪与七郎老师的介绍照片" loading="lazy" /><figcaption>大坪与七郎</figcaption></figure><p class="noren-quote">我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p><p class="noren-sign">― 大坪与七郎</p></div>
+<div class="noren-msg"><div class="ba-wrap ba-in-noren" id="baWrap2"><img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="大坪与七郎老师的介绍照片" loading="lazy" /><img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="大坪旗店 ― 创业于明治四十三年，手染门帘专卖店。年轻时的大坪与七郎" loading="lazy" /><div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div><span class="ba-tag ba-tag-then">年轻时</span><span class="ba-tag ba-tag-now">现在</span><input class="ba-range" id="baRange2" type="range" min="0" max="100" value="100" aria-label="对比年轻时与现在照片的滑块" /></div><p class="noren-name">大坪与七郎</p><p class="noren-quote">我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p><p class="noren-sign">― 大坪与七郎</p></div>
 <div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
 </div>
 <button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="穿过门帘" data-close="合上门帘">穿过门帘</button>
@@ -2766,6 +2765,10 @@ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
   window.addEventListener('resize', dye);
   dye();
 })();
+</script>
+
+<script>
+(function(){var w=document.getElementById('baWrap2'),r=document.getElementById('baRange2');if(w&&r){r.addEventListener('input',function(){w.style.setProperty('--ba',r.value+'%');});}})();
 </script>
 </body>
 </html>
