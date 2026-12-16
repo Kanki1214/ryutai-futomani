@@ -1189,6 +1189,12 @@ font-size: 0.95rem; letter-spacing: 0.06em; color: var(--navy); line-height: 1.5
 .dye-zone.brushed .np:nth-child(3) .np-ch { animation-delay: 0.7s; }
 .dye-zone.brushed .np:nth-child(4) .np-ch { animation-delay: 1.05s; }
 </style>
+
+<style>
+/* ---- のれん文字の表示修正（常時表示＋筆アニメーション） ---- */
+.np-ch { opacity: 1; clip-path: none; }
+.dye-zone.brushed .np-ch { animation: shoIn 0.7s ease both; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
