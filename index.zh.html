@@ -996,6 +996,18 @@ border-color: rgba(233, 217, 168, 0.9);
 .noren-btn { margin-top: 0.9rem; background: transparent; border: 1px solid var(--gold); color: var(--ink); font-family: "Shippori Mincho B1", serif; letter-spacing: 0.12em; padding: 0.55rem 1.5rem; border-radius: 999px; cursor: pointer; font-size: 0.92rem; }
 .noren-btn:hover { background: rgba(201,162,39,.12); }
 </style>
+
+<style>
+/* ---- のれん改良：くぐると先生のお写真 ---- */
+.noren-stage { background: linear-gradient(180deg, #1d2b47, #131e33); border: 1px solid var(--gold); box-shadow: 0 10px 26px rgba(20,30,55,.28); min-height: 200px; }
+.noren-msg { opacity: 0; transform: scale(.965); transition: opacity .7s ease .3s, transform .7s ease .3s; padding: 1.9rem 1.3rem 1.5rem; }
+.noren-stage.open .noren-msg { opacity: 1; transform: none; }
+.noren-photo { margin: 0 auto 0.9rem; text-align: center; }
+.noren-photo img { width: 168px; height: 212px; object-fit: cover; object-position: 50% 15%; border: 2px solid #d4af37; outline: 1px solid rgba(212,175,55,.45); outline-offset: 4px; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
+.noren-photo figcaption { color: #f5d67b; font-family: "Shippori Mincho B1", serif; letter-spacing: 0.22em; text-indent: 0.22em; margin-top: 0.6rem; font-size: 0.95rem; }
+.noren-quote { color: #f4efe0; }
+.noren-sign { color: rgba(244,239,224,.72); }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龙图から龍が飛び出す -->
@@ -1177,7 +1189,7 @@ border-color: rgba(233, 217, 168, 0.9);
 </figure>
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
-<div class="noren-msg"><p class="noren-quote">我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p><p class="noren-sign">― 大坪与七郎</p></div>
+<div class="noren-msg"><figure class="noren-photo"><img src="assets/otsubo-sensei.jpg" alt="大坪与七郎老师的介绍照片" loading="lazy" /><figcaption>大坪与七郎</figcaption></figure><p class="noren-quote">我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p><p class="noren-sign">― 大坪与七郎</p></div>
 <div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
 </div>
 <button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="穿过门帘" data-close="合上门帘">穿过门帘</button>
