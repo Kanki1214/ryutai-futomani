@@ -1014,6 +1014,14 @@ border-color: rgba(233, 217, 168, 0.9);
 .ba-in-noren { width: min(320px, 100%); margin: 0 auto; aspect-ratio: 4 / 3; border: 2px solid #d4af37; outline: 1px solid rgba(212,175,55,.45); outline-offset: 4px; border-radius: 4px; box-shadow: 0 12px 28px rgba(0,0,0,.45); }
 .noren-name { color: #f5d67b; font-family: "Shippori Mincho B1", serif; letter-spacing: 0.22em; text-indent: 0.22em; margin: 0.65rem 0 0.7rem; font-size: 0.95rem; text-align: center; }
 </style>
+
+<style>
+/* ---- のれんに龍の抜染もよう ---- */
+.noren-curtain .np { background-image: url("assets/noren-dragon.png"), linear-gradient(180deg, #2e4a7d, #22365e); background-size: 400% auto, cover; background-repeat: no-repeat, no-repeat; background-position: 0% 62%, 0 0; }
+.noren-curtain .np:nth-child(2) { background-position: 33.33% 62%, 0 0; }
+.noren-curtain .np:nth-child(3) { background-position: 66.67% 62%, 0 0; }
+.noren-curtain .np:nth-child(4) { background-position: 100% 62%, 0 0; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龙图から龍が飛び出す -->
@@ -1182,10 +1190,7 @@ border-color: rgba(233, 217, 168, 0.9);
 <p>我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p>
 <div class="dye-zone" id="dyeZone">
 <div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
-<figure class="story-bnr">
-<img src="assets/otsubo-hata.jpg" alt="大坪旗店 ― 创业于明治四十三年，手染门帘专卖店。年轻时的大坪与七郎" loading="lazy" />
-<figcaption>创业于明治四十三年　手染门帘专卖店「大坪旗店」</figcaption>
-</figure>
+
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
 <div class="noren-msg"><div class="ba-wrap ba-in-noren" id="baWrap2"><img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="大坪与七郎老师的介绍照片" loading="lazy" /><img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="大坪旗店 ― 创业于明治四十三年，手染门帘专卖店。年轻时的大坪与七郎" loading="lazy" /><div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div><span class="ba-tag ba-tag-then">年轻时</span><span class="ba-tag ba-tag-now">现在</span><input class="ba-range" id="baRange2" type="range" min="0" max="100" value="100" aria-label="对比年轻时与现在照片的滑块" /></div><p class="noren-name">大坪与七郎</p><p class="noren-quote">我所重视的，不只是制作出看得见的形态，更在于为作品倾注怎样的心意。</p><p class="noren-sign">― 大坪与七郎</p></div>
