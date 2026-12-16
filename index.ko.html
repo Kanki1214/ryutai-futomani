@@ -1023,6 +1023,16 @@ border-color: rgba(233, 217, 168, 0.9);
 .noren-curtain .np:nth-child(3) { background-position: 66.67% 62%, 0 0; }
 .noren-curtain .np:nth-child(4) { background-position: 100% 62%, 0 0; }
 </style>
+
+<style>
+/* ---- のれんの文字を書の筆文字に ---- */
+.noren-curtain .np { font-family: "Yuji Syuku", "Shippori Mincho B1", serif; font-size: 2.35rem; }
+.np-ch { display: inline-block; opacity: 0; clip-path: inset(0 100% 0 0); }
+.dye-zone.brushed .np-ch { animation: shoIn 0.7s ease forwards; }
+.dye-zone.brushed .np:nth-child(2) .np-ch { animation-delay: 0.35s; }
+.dye-zone.brushed .np:nth-child(3) .np-ch { animation-delay: 0.7s; }
+.dye-zone.brushed .np:nth-child(4) .np-ch { animation-delay: 1.05s; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
@@ -1190,12 +1200,12 @@ border-color: rgba(233, 217, 168, 0.9);
 <p>류타이 문자, 후토마니 도, 그리고 용을 그리는 글씨.</p>
 <p>눈에 보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담을 것인가. 저는 그 점을 소중히 여겨 왔습니다.</p>
 <div class="dye-zone" id="dyeZone">
-<div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
+
 
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
 <div class="noren-msg"><div class="ba-wrap ba-in-noren" id="baWrap2"><img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="오쓰보 요시치로 선생님 소개 사진" loading="lazy" /><img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="오쓰보 하타텐 ― 창업 1910년, 손염색 노렌 전문점. 젊은 시절의 오쓰보 요시치로" loading="lazy" /><div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div><span class="ba-tag ba-tag-then">젊은 시절</span><span class="ba-tag ba-tag-now">지금</span><input class="ba-range" id="baRange2" type="range" min="0" max="100" value="100" aria-label="젊은 시절과 지금의 사진을 비교하는 슬라이더" /></div><p class="noren-name">오쓰보 요시치로</p><p class="noren-quote">보이는 형태를 만드는 것뿐만 아니라, 그 작품에 어떤 마음을 담을 것인가. 저는 그 점을 소중히 여겨 왔습니다.</p><p class="noren-sign">― 오쓰보 요시치로</p></div>
-<div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
+<div class="noren-curtain" aria-hidden="true"><span class="np"><span class="np-ch">大</span></span><span class="np"><span class="np-ch">坪</span></span><span class="np"><span class="np-ch">旗</span></span><span class="np"><span class="np-ch">店</span></span></div>
 </div>
 <button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="노렌 지나가기" data-close="노렌 닫기">노렌 지나가기</button>
 </div>
@@ -2775,6 +2785,10 @@ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 
 <script>
 (function(){var w=document.getElementById('baWrap2'),r=document.getElementById('baRange2');if(w&&r){r.addEventListener('input',function(){w.style.setProperty('--ba',r.value+'%');});}})();
+</script>
+
+<script>
+(function(){var z=document.querySelector('.dye-zone');if(z&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){z.classList.add('brushed');}});},{threshold:0.35}).observe(z);}else if(z){z.classList.add('brushed');}})();
 </script>
 </body>
 </html>

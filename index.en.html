@@ -1022,6 +1022,16 @@ border-color: rgba(233, 217, 168, 0.9);
 .noren-curtain .np:nth-child(3) { background-position: 66.67% 62%, 0 0; }
 .noren-curtain .np:nth-child(4) { background-position: 100% 62%, 0 0; }
 </style>
+
+<style>
+/* ---- のれんの文字を書の筆文字に ---- */
+.noren-curtain .np { font-family: "Yuji Syuku", "Shippori Mincho B1", serif; font-size: 2.35rem; }
+.np-ch { display: inline-block; opacity: 0; clip-path: inset(0 100% 0 0); }
+.dye-zone.brushed .np-ch { animation: shoIn 0.7s ease forwards; }
+.dye-zone.brushed .np:nth-child(2) .np-ch { animation-delay: 0.35s; }
+.dye-zone.brushed .np:nth-child(3) .np-ch { animation-delay: 0.7s; }
+.dye-zone.brushed .np:nth-child(4) .np-ch { animation-delay: 1.05s; }
+</style>
 </head>
 <body>
 <!-- オープニング：開いた瞬間、千龍図から龍が飛び出す -->
@@ -1186,12 +1196,12 @@ Our courses are for anyone who wishes to express themselves authentically and fo
 <p>Ryutai characters, Futomani diagrams, and calligraphy depicting dragons.</p>
 <p>I have always valued not only the visible form of a work, but also the feelings placed into it.</p>
 <div class="dye-zone" id="dyeZone">
-<div class="sho-title" id="shoTitle" aria-hidden="true"><span>大</span><span>坪</span><span>旗</span><span>店</span></div>
+
 
 <div class="noren-box">
 <div class="noren-stage" id="norenStage">
 <div class="noren-msg"><div class="ba-wrap ba-in-noren" id="baWrap2"><img class="ba-img ba-now" src="assets/otsubo-sensei.jpg" alt="Portrait of Yoshichiro Otsubo" loading="lazy" /><img class="ba-img ba-then" src="assets/otsubo-hata.jpg" alt="Otsubo Hataten — founded in 1910, a specialist in hand-dyed noren curtains. Yoshichiro Otsubo in his youth" loading="lazy" /><div class="ba-handle" aria-hidden="true"><span class="ba-knob">&#9666;&#9656;</span></div><span class="ba-tag ba-tag-then">Then</span><span class="ba-tag ba-tag-now">Now</span><input class="ba-range" id="baRange2" type="range" min="0" max="100" value="100" aria-label="Slider comparing photos of his youth and today" /></div><p class="noren-name">Yoshichiro Otsubo</p><p class="noren-quote">I have always valued not only the visible form of a work, but also the feelings placed into it.</p><p class="noren-sign">― Yoshichiro Otsubo</p></div>
-<div class="noren-curtain" aria-hidden="true"><span class="np">大</span><span class="np">坪</span><span class="np">旗</span><span class="np">店</span></div>
+<div class="noren-curtain" aria-hidden="true"><span class="np"><span class="np-ch">大</span></span><span class="np"><span class="np-ch">坪</span></span><span class="np"><span class="np-ch">旗</span></span><span class="np"><span class="np-ch">店</span></span></div>
 </div>
 <button class="noren-btn" id="norenBtn" type="button" aria-expanded="false" data-open="Step through the noren" data-close="Close the noren">Step through the noren</button>
 </div>
@@ -2769,6 +2779,10 @@ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
 
 <script>
 (function(){var w=document.getElementById('baWrap2'),r=document.getElementById('baRange2');if(w&&r){r.addEventListener('input',function(){w.style.setProperty('--ba',r.value+'%');});}})();
+</script>
+
+<script>
+(function(){var z=document.querySelector('.dye-zone');if(z&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){z.classList.add('brushed');}});},{threshold:0.35}).observe(z);}else if(z){z.classList.add('brushed');}})();
 </script>
 </body>
 </html>
